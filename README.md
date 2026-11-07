@@ -1,58 +1,90 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Landing Page PT. Halal Pro Indonesia
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website *one-page* berbasis **Bento Grid & Glassmorphism** untuk **PT. Halal Pro Indonesia**, dirancang khusus untuk mengonversi pengunjung menjadi percakapan konsultasi WhatsApp secara cepat, aksesibel, dan terukur.
 
-## About Laravel
+## Stack Teknologi
+- **Backend:** PHP 8.3+ · Laravel 13 (`laravel/framework` ^13.0) · Blade SSR
+- **Frontend:** Tailwind CSS v4 · CSS Custom Properties (`resources/css/app.css`) · Alpine.js + `@alpinejs/collapse` · Vanilla ES Modules · Vite 8
+- **Ikon Vektor:** Phosphor Icons (`codeat3/blade-phosphor-icons` v2 — inline SVG via Blade Icons)
+- **Database:** MySQL / MariaDB (`halalpro`)
+- **Kualitas Kode:** Laravel Pint (PSR-12) · PHPUnit 12
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Setup Lokal (Windows / XAMPP + PHP 8.3+)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+> Catatan lingkungan lokal: apabila `php` default di `PATH` masih menunjuk ke PHP 8.2 XAMPP, gunakan binary PHP 8.3+ (misalnya `C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```powershell
+# 1. Pastikan layanan MySQL/MariaDB aktif & buat database halalpro
+C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE IF NOT EXISTS halalpro CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
-## Learning Laravel
+# 2. Salin konfigurasi environment & buat application key
+Copy-Item .env.example .env
+php artisan key:generate
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+# 3. Pasang dependensi PHP & Node.js
+composer install
+npm.cmd install
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# 4. Jalankan migrasi database & build aset produksi
+php artisan migrate
+npm.cmd run build
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+# 5. Jalankan server lokal
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `http://127.0.0.1:8000` di browser.
 
-## Contributing
+## Variabel `.env` Utama
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Variabel | Fungsi | Contoh |
+|---|---|---|
+| `HALALPRO_COMPANY_NAME` | Nama resmi perusahaan | `"PT. Halal Pro Indonesia"` |
+| `HALALPRO_WHATSAPP_NUMBER` | Nomor WA tujuan (otomatis dinormalisasi ke `62...`) | `6281297697484` |
+| `HALALPRO_CONTACT_EMAIL` | Email resmi yang tampil di halaman | `indonesiahalalpro@gmail.com` |
+| `HALALPRO_ADMIN_EMAIL` | Email penerima notifikasi lead & login admin | `indonesiahalalpro@gmail.com` |
+| `HALALPRO_BPJPH_REG` | Keterangan registrasi P3H / LP3H / BPJPH | `"No Reg BPJPH: 2507000255"` |
+| `HALALPRO_ADMIN_PASSWORD` | Kata sandi masuk panel `/admin` | *(atur kata sandi kuat di produksi)* |
 
-## Code of Conduct
+## Panduan Mengubah Konten Teks & Gambar
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. **Teks halaman & FAQ:** Seluruh salinan teks landing page, layanan, alur kerja, FAQ, dan kebijakan privasi terpusat di `lang/id/landing.php`. Edit file tersebut tanpa perlu mengubah logika Controller atau struktur Blade.
+2. **Data kontak & legalitas:** Ubah langsung melalui `.env` atau `config/halalpro.php`.
+3. **Gambar kegiatan & profil konsultan:** Ganti file WebP di `public/images/` (`activity-1.webp` s.d. `activity-3.webp`, `consultant-placeholder.webp`). Pastikan hanya memakai foto dengan izin publikasi resmi.
 
-## Security Vulnerabilities
+## Rute Aplikasi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Rute | Keterangan |
+|---|---|
+| `GET /` | Landing page utama (11 section) |
+| `POST /lead` | Validasi form, simpan DB, antrekan email admin, lalu redirect ke `wa.me` |
+| `GET /wa/{source}` | Mencatat klik tombol WhatsApp ke `wa_clicks` lalu redirect ke `wa.me` |
+| `GET /kebijakan-privasi` | Halaman Kebijakan Privasi (acuan UU PDP No. 27/2022) |
+| `GET /terima-kasih` | Halaman konfirmasi & tombol WhatsApp cadangan |
+| `GET /sitemap.xml` & `/robots.txt` | Kebutuhan indeksasi SEO |
+| `GET /admin` | Panel ringkasan lead, klik WhatsApp per sumber, & ekspor CSV (`/admin/leads/export`) |
 
-## License
+## Pengujian & Pemeriksaan Kualitas
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```powershell
+# Format & cek standar kode PSR-12
+php ./vendor/bin/pint --test
+
+# Jalankan seluruh Unit & Feature tests
+php artisan test
+
+# Build aset frontend produksi
+npm.cmd run build
+```
+
+## Langkah Deploy Produksi (VPS)
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+php artisan migrate --force
+php artisan optimize
+php artisan icons:cache
+```
+
+Pastikan `APP_ENV=production`, `APP_DEBUG=false`, HTTPS aktif, serta worker antrean (`php artisan queue:work`) berjalan untuk pengiriman email notifikasi lead.

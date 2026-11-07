@@ -1,0 +1,119 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use Tests\TestCase;
+
+class LandingAndSeoTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_landing_page_loads_all_sections_disclaimer_legality_and_seo(): void
+    {
+        $response = $this->get('/?utm_source=google&utm_medium=cpc&utm_campaign=halal2026');
+
+        $response->assertOk();
+        $response->assertHeader('X-Content-Type-Options', 'nosniff');
+        $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+        // Disclaimer & Company Data
+        $response->assertSee('Kami penyedia jasa pendampingan swasta, bukan instansi pemerintah dan bukan penerbit sertifikat halal.');
+        $response->assertSee('PT. Halal Pro Indonesia');
+        $response->assertSee('AHU-012781.AH.01.30.Tahun 2026');
+        $response->assertSee('1104260071054');
+        $response->assertSee('No Reg BPJPH: 2507000255');
+        $response->assertSee('WAHID, S.IP., MH');
+
+        // Section anchors & JSON-LD
+        $response->assertSee('id="jalur"', false);
+        $response->assertSee('id="layanan"', false);
+        $response->assertSee('id="alur"', false);
+        $response->assertSee('id="keunggulan"', false);
+        $response->assertSee('id="kegiatan"', false);
+        $response->assertSee('id="legalitas"', false);
+        $response->assertSee('id="layanan-lain"', false);
+        $response->assertSee('id="faq"', false);
+        $response->assertSee('id="penawaran"', false);
+        $response->assertSee('"@type":"ProfessionalService"', false);
+
+        // UTM prefilled into form hidden inputs
+        $response->assertSee('name="utm_source" value="google"', false);
+        $response->assertSee('name="utm_campaign" value="halal2026"', false);
+    }
+
+    public function test_privacy_thank_you_sitemap_robots_and_branded_404_work(): void
+    {
+        $this->get('/kebijakan-privasi')
+            ->assertOk()
+            ->assertSee('Kebijakan Privasi')
+            ->assertSee('UU No. 27 Tahun 2022');
+
+        $this->get('/terima-kasih')
+            ->assertOk()
+            ->assertSee('Terima kasih, data konsultasi Anda sudah kami terima.');
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('<urlset', false);
+
+        $this->get('/robots.txt')
+            ->assertOk()
+            ->assertSee('Sitemap:');
+
+        $this->get('/rute-yang-tidak-tersedia-404')
+            ->assertNotFound()
+            ->assertSee('Maaf, halaman yang Anda tuju tidak tersedia.');
+    }
+
+    public function test_ui_templates_and_language_files_contain_no_emojis_or_prohibited_guarantees(): void
+    {
+        $pathsToScan = [
+            resource_path('views'),
+            lang_path('id'),
+        ];
+
+        // Match common emoji Unicode blocks
+        $emojiPattern = '/[\x{1F300}-\x{1F9FF}\x{2600}-\x{26FF}\x{2700}-\x{27BF}]/u';
+        $forbiddenPhrases = ['pasti terbit', 'pasti lolos', 'dijamin lolos', 'dijamin terbit'];
+
+        foreach ($pathsToScan as $dir) {
+            $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir));
+            foreach ($iterator as $file) {
+                if (! $file->isFile()) {
+                    continue;
+                }
+                $contents = (string) file_get_contents($file->getPathname());
+
+                $this->assertDoesNotMatchRegularExpression(
+                    $emojiPattern,
+                    $contents,
+                    'Emoji ditemukan pada file: '.$file->getPathname()
+                );
+
+                $lower = mb_strtolower($contents);
+                foreach ($forbiddenPhrases as $phrase) {
+                    $this->assertStringNotContainsString(
+                        $phrase,
+                        $lower,
+                        "Kata jaminan terlarang '{$phrase}' ditemukan pada file: ".$file->getPathname()
+                    );
+                }
+
+                // Ensure no inline style attributes in Blade views (PRD Section 12)
+                if (str_ends_with($file->getFilename(), '.blade.php')) {
+                    $this->assertDoesNotMatchRegularExpression(
+                        '/\sstyle\s*=/i',
+                        $contents,
+                        'Inline style ditemukan pada file Blade: '.$file->getPathname()
+                    );
+                }
+            }
+        }
+    }
+}
