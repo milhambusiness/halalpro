@@ -1,0 +1,86 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+
+class HomeController extends Controller
+{
+    public function index(Request $request): View
+    {
+        foreach (['utm_source', 'utm_medium', 'utm_campaign'] as $utmKey) {
+            if ($request->filled($utmKey)) {
+                $request->session()->put($utmKey, substr((string) $request->query($utmKey), 0, 120));
+            }
+        }
+
+        return view('pages.home', [
+            'utm' => [
+                'utm_source' => $request->query('utm_source', $request->session()->get('utm_source')),
+                'utm_medium' => $request->query('utm_medium', $request->session()->get('utm_medium')),
+                'utm_campaign' => $request->query('utm_campaign', $request->session()->get('utm_campaign')),
+            ],
+        ]);
+    }
+
+    public function privacy(): View
+    {
+        return view('pages.privacy');
+    }
+
+    public function thankYou(Request $request): View
+    {
+        $backupWaUrl = (string) $request->session()->get(
+            'last_wa_url',
+            route('wa.redirect', ['source' => 'terima-kasih'])
+        );
+
+        return view('pages.thank-you', [
+            'backupWaUrl' => $backupWaUrl,
+        ]);
+    }
+
+    public function sitemap(): Response
+    {
+        $urls = [
+            [
+                'loc' => route('home'),
+                'lastmod' => '2026-11-07',
+                'changefreq' => 'weekly',
+                'priority' => '1.0',
+            ],
+            [
+                'loc' => route('privacy'),
+                'lastmod' => '2026-11-07',
+                'changefreq' => 'monthly',
+                'priority' => '0.5',
+            ],
+        ];
+
+        $content = view('pages.sitemap', ['urls' => $urls])->render();
+
+        return response($content, 200, [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+        ]);
+    }
+
+    public function robots(): Response
+    {
+        $lines = [
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /admin',
+            'Disallow: /terima-kasih',
+            '',
+            'Sitemap: '.route('sitemap'),
+        ];
+
+        return response(implode("\n", $lines)."\n", 200, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+        ]);
+    }
+}
