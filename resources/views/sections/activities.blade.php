@@ -28,7 +28,7 @@
             <article class="bento-card activity-card reveal-item {{ $staggerClass }} flex flex-col overflow-hidden">
                 <div class="relative aspect-[16/10] overflow-hidden bg-brand-100">
                     <img
-                        src="{{ asset("images/activity-{$imgNumber}.webp") }}"
+                        src="{{ asset("images/activity-{$imgNumber}.webp") }}?v={{ @filemtime(public_path("images/activity-{$imgNumber}.webp")) ?: 1 }}"
                         alt="{{ $item['title'] }}"
                         width="800"
                         height="500"

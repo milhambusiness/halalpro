@@ -46,7 +46,7 @@
         <article class="lg:col-span-5 bento-card spotlight-surface reveal-item stagger-2 p-6 sm:p-9 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center gap-5">
             <div class="relative shrink-0">
                 <img
-                    src="{{ asset('images/consultant-placeholder.webp') }}"
+                    src="{{ asset('images/consultant-placeholder.webp') }}?v={{ @filemtime(public_path('images/consultant-placeholder.webp')) ?: 1 }}"
                     alt="{{ config('halalpro.consultant.name') }}"
                     width="112"
                     height="112"

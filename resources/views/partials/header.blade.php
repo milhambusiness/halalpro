@@ -11,7 +11,7 @@
     @keydown.escape.window="closeServices(true); closeMobile()"
     class="site-header-shell sticky top-3 sm:top-4 z-40 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-1"
 >
-    <div class="site-header-pill glass-blur px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+    <div class="site-header-pill relative z-50 glass-blur px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
         <!-- Brand Lockup -->
         <x-brand-logo />
 
@@ -51,32 +51,32 @@
                     x-transition:leave="transition ease-in duration-150"
                     x-transition:leave-start="opacity-100 translate-y-0"
                     x-transition:leave-end="opacity-0 translate-y-2"
-                    class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[44rem]"
+                    class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[46rem] max-w-[calc(100vw-2rem)] z-50"
                 >
-                    <div class="glass-blur rounded-3xl border border-brand-200/90 p-5 shadow-xl">
+                    <div class="glass-dropdown-panel rounded-3xl p-5 max-h-[calc(100dvh-6rem)] overflow-y-auto">
                         <div class="grid grid-cols-12 gap-5">
                             <!-- Core Halal Services -->
                             <div class="col-span-8">
                                 <p class="px-2.5 pb-2 text-xs font-extrabold tracking-wider uppercase text-brand-700">
                                     {{ __('landing.nav.mega_halal_heading') }}
                                 </p>
-                                <ul class="grid grid-cols-2 gap-1.5">
+                                <ul class="grid grid-cols-2 gap-1">
                                     @foreach ($halalServices as $srv)
                                         <li>
                                             <a
                                                 href="{{ $prefix }}#layanan-{{ $srv['slug'] }}"
                                                 @click="closeServices(false)"
-                                                class="mega-item flex items-start gap-3 p-2.5"
+                                                class="mega-item flex items-start gap-2.5 p-2"
                                             >
                                                 <x-icon-morph
                                                     :name="$srv['icon']"
-                                                    size-class="size-7 shrink-0 mt-0.5"
+                                                    size-class="size-6 shrink-0 mt-0.5"
                                                 />
-                                                <span class="block">
-                                                    <span class="block text-sm font-bold text-brand-900">
+                                                <span class="min-w-0 block">
+                                                    <span class="block text-sm font-bold text-brand-900 leading-snug">
                                                         {{ $srv['short_title'] }}
                                                     </span>
-                                                    <span class="block text-xs text-brand-900/70 line-clamp-1">
+                                                    <span class="block text-xs text-brand-900/70 truncate">
                                                         {{ $srv['description'] }}
                                                     </span>
                                                 </span>
@@ -177,7 +177,7 @@
             <!-- Mobile Hamburger Button (>= 44px touch target, FR-20) -->
             <button
                 type="button"
-                @click="mobileOpen = !mobileOpen"
+                @click.stop="mobileOpen = !mobileOpen"
                 :aria-expanded="mobileOpen ? 'true' : 'false'"
                 aria-controls="mobile-nav-drawer"
                 :aria-label="mobileOpen ? '{{ __('landing.nav.menu_close') }}' : '{{ __('landing.nav.menu_open') }}'"
@@ -189,7 +189,22 @@
         </div>
     </div>
 
-    <!-- Mobile Navigation Drawer with Layanan Accordion (FR-20) -->
+    <!-- Mobile Backdrop Scrim (prevents visual clutter & closes drawer on tap outside without shifting layout) -->
+    <div
+        x-show="mobileOpen"
+        x-cloak
+        @click="closeMobile()"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        aria-hidden="true"
+        class="lg:hidden fixed inset-0 z-40 bg-brand-900/25"
+    ></div>
+
+    <!-- Mobile Navigation Overlay Drawer with Layanan Accordion (FR-20, overlays main layout with zero shift) -->
     <div
         id="mobile-nav-drawer"
         x-show="mobileOpen"
@@ -201,7 +216,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-2"
-        class="lg:hidden mt-2 glass-blur rounded-3xl border border-brand-200 p-4 shadow-xl"
+        class="lg:hidden absolute left-4 right-4 sm:left-6 sm:right-6 top-full mt-2 z-50 glass-dropdown-panel rounded-3xl p-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
     >
         <nav aria-label="Navigasi seluler" class="space-y-1">
             <div>
