@@ -87,4 +87,4 @@ php artisan optimize
 php artisan icons:cache
 ```
 
-Pastikan `APP_ENV=production`, `APP_DEBUG=false`, HTTPS aktif, serta worker antrean (`php artisan queue:work`) berjalan untuk pengiriman email notifikasi lead.
+Pastikan `APP_ENV=production`, `APP_DEBUG=false`, HTTPS aktif, serta worker antrean (`php artisan queue:work`) berjalan untuk pengiriman email notifikasi lead. Panduan operasional lengkap (backup/restore, rollback, daftar akses, dan verifikasi lisensi) tersedia di `docs/SERAH-TERIMA.md`.

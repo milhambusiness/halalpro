@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\Faq;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -69,6 +70,36 @@ class LandingAndSeoTest extends TestCase
         $this->get('/rute-yang-tidak-tersedia-404')
             ->assertNotFound()
             ->assertSee('Maaf, halaman yang Anda tuju tidak tersedia.');
+    }
+
+    public function test_active_database_faqs_override_default_lang_faqs_in_sort_order(): void
+    {
+        Faq::query()->create([
+            'question' => 'Pertanyaan Aktif Kedua',
+            'answer' => 'Jawaban Aktif Kedua.',
+            'sort_order' => 2,
+            'is_active' => true,
+        ]);
+
+        Faq::query()->create([
+            'question' => 'Pertanyaan Aktif Pertama',
+            'answer' => 'Jawaban Aktif Pertama.',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        Faq::query()->create([
+            'question' => 'Pertanyaan Nonaktif Tersembunyi',
+            'answer' => 'Tidak boleh tampil.',
+            'sort_order' => 0,
+            'is_active' => false,
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Pertanyaan Aktif Pertama', 'Pertanyaan Aktif Kedua']);
+        $response->assertDontSee('Pertanyaan Nonaktif Tersembunyi');
     }
 
     public function test_ui_templates_and_language_files_contain_no_emojis_or_prohibited_guarantees(): void

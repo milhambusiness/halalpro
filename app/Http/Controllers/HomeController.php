@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\Faq;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Schema;
 
 class HomeController extends Controller
 {
@@ -18,7 +20,24 @@ class HomeController extends Controller
             }
         }
 
+        $faqs = [];
+        if (Schema::hasTable('faqs')) {
+            $faqs = Faq::query()
+                ->activeOrdered()
+                ->get(['question', 'answer'])
+                ->map(fn (Faq $faq): array => [
+                    'question' => $faq->question,
+                    'answer' => $faq->answer,
+                ])
+                ->all();
+        }
+
+        if ($faqs === []) {
+            $faqs = (array) __('landing.faq.items');
+        }
+
         return view('pages.home', [
+            'faqs' => $faqs,
             'utm' => [
                 'utm_source' => $request->query('utm_source', $request->session()->get('utm_source')),
                 'utm_medium' => $request->query('utm_medium', $request->session()->get('utm_medium')),

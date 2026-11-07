@@ -27,3 +27,4 @@ Sumber kebenaran: `prd.md`. Jangan ubah lingkup tanpa persetujuan.
 ## Kebiasaan Kerja
 - Selalu jelaskan apa yang sudah diuji dan apa yang belum diuji secara manual.
 - Minta izin sebelum menambah dependensi baru di luar yang disetujui.
+- Efisiensi histori Git: apabila ada perubahan/perbaikan kecil lanjutan yang masih berada dalam satu konteks/area dengan commit lokal terbaru (yang belum di-push), gabungkan ke commit terbaru tersebut (`git commit --amend`) dan rinci setiap poin perubahannya menggunakan *bullet points* pada deksripsi/body commit.

@@ -1,5 +1,5 @@
 @php
-    $faqs = (array) __('landing.faq.items');
+    $faqs = isset($faqs) && is_array($faqs) && count($faqs) > 0 ? $faqs : (array) __('landing.faq.items');
 @endphp
 
 <section
