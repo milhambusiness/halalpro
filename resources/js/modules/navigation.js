@@ -95,6 +95,83 @@ export function registerNavigationAndForm(Alpine) {
         },
     }));
 
+    Alpine.data('schemeExplorer', () => ({
+        openSelf: false,
+        openReguler: false,
+        pulseSelf: false,
+        pulseReguler: false,
+        timers: [],
+
+        clearTimers() {
+            this.timers.forEach((id) => clearTimeout(id));
+            this.timers = [];
+        },
+
+        triggerSpotlight() {
+            this.clearTimers();
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const container = this.$el;
+            const rect = container.getBoundingClientRect();
+            const headerOffset = window.innerWidth >= 1024 ? 96 : 88;
+            const targetScrollY = Math.max(0, Math.round(window.scrollY + rect.top - headerOffset));
+            const scrollDelta = Math.abs(window.scrollY - targetScrollY);
+
+            if (scrollDelta > 8) {
+                window.scrollTo({
+                    top: targetScrollY,
+                    behavior: reducedMotion ? 'auto' : 'smooth',
+                });
+            }
+
+            this.pulseSelf = false;
+            this.pulseReguler = false;
+
+            if (reducedMotion) {
+                this.timers.push(
+                    setTimeout(() => {
+                        this.pulseSelf = true;
+                        this.pulseReguler = true;
+                    }, 30),
+                );
+                this.timers.push(
+                    setTimeout(() => {
+                        this.pulseSelf = false;
+                        this.pulseReguler = false;
+                    }, 1200),
+                );
+                return;
+            }
+
+            const startDelay =
+                scrollDelta > 8 ? Math.min(420, Math.max(220, Math.round(scrollDelta * 0.5))) : 35;
+
+            this.timers.push(
+                setTimeout(() => {
+                    this.pulseSelf = true;
+                }, startDelay),
+            );
+
+            this.timers.push(
+                setTimeout(() => {
+                    this.pulseReguler = true;
+                }, startDelay + 160),
+            );
+
+            this.timers.push(
+                setTimeout(() => {
+                    this.pulseSelf = false;
+                }, startDelay + 2250),
+            );
+
+            this.timers.push(
+                setTimeout(() => {
+                    this.pulseReguler = false;
+                }, startDelay + 2410),
+            );
+        },
+    }));
+
     Alpine.data('leadFormState', (initialValues = {}) => ({
         name: initialValues.name || '',
         whatsapp: initialValues.whatsapp || '',

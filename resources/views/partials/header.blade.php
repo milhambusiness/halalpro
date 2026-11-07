@@ -117,7 +117,11 @@
                                     </p>
                                     <a
                                         href="{{ $prefix }}#jalur"
-                                        @click="closeServices(false)"
+                                        @if ($isHome)
+                                            @click.prevent="closeServices(false); $dispatch('check-schemes')"
+                                        @else
+                                            @click="closeServices(false)"
+                                        @endif
                                         class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-500"
                                     >
                                         <span>{{ __('landing.nav.mega_cta_action') }}</span>

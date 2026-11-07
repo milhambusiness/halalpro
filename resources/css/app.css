@@ -225,13 +225,15 @@ body {
     }
 }
 
-/* Bento Card System */
+/* Bento Card System (inset resting ring avoids 1px padding-box offset on ::after hover border) */
 .bento-card {
     position: relative;
     border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid rgba(231, 204, 240, 0.7);
-    box-shadow: 0 12px 32px -14px rgba(63, 10, 74, 0.08), 0 2px 6px rgba(63, 10, 74, 0.025);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 0 0 1px rgba(231, 204, 240, 0.85),
+        0 12px 32px -14px rgba(63, 10, 74, 0.08),
+        0 2px 6px rgba(63, 10, 74, 0.025);
     overflow: hidden;
     transition: transform var(--dur-base) var(--ease);
 }
@@ -240,9 +242,10 @@ body {
     position: relative;
     border-radius: 1.5rem;
     background: linear-gradient(140deg, #9122A6 0%, #7A0F8C 52%, #5D0B6B 100%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
     color: var(--white);
-    box-shadow: 0 18px 38px -14px rgba(122, 15, 140, 0.36);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+        0 18px 38px -14px rgba(122, 15, 140, 0.36);
     overflow: hidden;
     transition: transform var(--dur-base) var(--ease);
 }
@@ -290,7 +293,7 @@ body {
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--dur-base) var(--ease);
-    z-index: 0;
+    z-index: 1;
 }
 
 .bento-card-purple.spotlight-surface::before,
@@ -303,20 +306,303 @@ body {
     z-index: 2;
 }
 
-/* Glowing border overlay using opacity only */
+/* Diagonal hover outline (top-left & bottom-right purple highlight, zero mask-composite corner artifacts) */
 .bento-interactive::after {
     content: '';
     position: absolute;
     inset: 0;
+    box-sizing: border-box;
     border-radius: inherit;
-    padding: 1.5px;
-    background: linear-gradient(135deg, rgba(162, 61, 184, 0.65), rgba(231, 204, 240, 0.2), rgba(122, 15, 140, 0.55));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    border: 2px solid transparent;
+    background:
+        linear-gradient(#FDF9FE, #FDF9FE) padding-box,
+        linear-gradient(
+            135deg,
+            #A23DB8 0%,
+            #D7ACE6 24%,
+            #EFE1F6 50%,
+            #CE9CE0 76%,
+            #7A0F8C 100%
+        ) border-box;
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--dur-base) var(--ease);
+    z-index: 0;
+}
+
+.bento-card-purple.bento-interactive::after {
+    background:
+        linear-gradient(140deg, #9122A6 0%, #7A0F8C 52%, #5D0B6B 100%) padding-box,
+        linear-gradient(
+            135deg,
+            #FFFFFF 0%,
+            #D8A6E6 24%,
+            #8E24A2 50%,
+            #D49CE3 76%,
+            #F5E8FA 100%
+        ) border-box;
+}
+
+.activity-card.bento-interactive::after {
+    border: 0;
+    background: none;
+    box-shadow: inset 0 0 0 2px rgba(245, 232, 250, 0.75);
+    z-index: 20;
+}
+
+/* "Cek jalur saya" scroll & highlight: outer radiant glow ("bersinar") + travelling border light-line ("kilauan garis cahaya") */
+@keyframes schemeStageFloat {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    24% {
+        transform: translateY(-4px) scale(1.012);
+    }
+    76% {
+        transform: translateY(-2px) scale(1.005);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes schemeAuraGlow {
+    0% {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    18% {
+        opacity: 1;
+        transform: scale(1.01);
+    }
+    76% {
+        opacity: 0.9;
+        transform: scale(1.005);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.99);
+    }
+}
+
+@keyframes schemeLightLineFade {
+    0% {
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    82% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes schemeLightLineOrbit {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(540deg);
+    }
+}
+
+@keyframes schemeSurfaceSheen {
+    0% {
+        transform: translateX(-155%) rotate(22deg);
+        opacity: 0;
+    }
+    18% {
+        opacity: 1;
+    }
+    78% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(235%) rotate(22deg);
+        opacity: 0;
+    }
+}
+
+@keyframes schemeIconFloat {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    35% {
+        transform: translateY(-2px) scale(1.1);
+    }
+    75% {
+        transform: translateY(-1px) scale(1.03);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+.scheme-card-stage {
+    position: relative;
+    border-radius: 1.5rem;
+}
+
+.scheme-card-stage > article {
+    position: relative;
+    z-index: 2;
+}
+
+.scheme-card-stage > .bento-card {
+    background: #FDF9FE;
+}
+
+.scheme-aura-glow {
+    position: absolute;
+    inset: -4px;
+    border-radius: calc(1.5rem + 4px);
+    background: linear-gradient(
+        135deg,
+        rgba(192, 38, 211, 0.42) 0%,
+        rgba(162, 61, 184, 0.18) 50%,
+        rgba(122, 15, 140, 0.42) 100%
+    );
+    box-shadow:
+        0 0 26px 4px rgba(192, 38, 211, 0.36),
+        0 14px 36px -6px rgba(122, 15, 140, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.scheme-card-stage-purple .scheme-aura-glow {
+    background: linear-gradient(
+        135deg,
+        rgba(232, 121, 249, 0.6) 0%,
+        rgba(192, 38, 211, 0.28) 50%,
+        rgba(217, 70, 239, 0.6) 100%
+    );
+    box-shadow:
+        0 0 30px 6px rgba(217, 70, 239, 0.48),
+        0 16px 40px -6px rgba(122, 15, 140, 0.44);
+}
+
+.scheme-light-line {
+    position: absolute;
+    inset: -2.5px;
+    border-radius: calc(1.5rem + 2.5px);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.scheme-light-line::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 250%;
+    aspect-ratio: 1 / 1;
+    background: conic-gradient(
+        from 0deg,
+        rgba(162, 61, 184, 0.24) 0deg,
+        rgba(162, 61, 184, 0.24) 30deg,
+        #9333EA 66deg,
+        #E879F9 102deg,
+        #FFFFFF 118deg,
+        #C026D3 128deg,
+        rgba(162, 61, 184, 0.24) 140deg,
+        rgba(162, 61, 184, 0.24) 210deg,
+        #9333EA 246deg,
+        #E879F9 282deg,
+        #FFFFFF 298deg,
+        #C026D3 308deg,
+        rgba(162, 61, 184, 0.24) 320deg,
+        rgba(162, 61, 184, 0.24) 360deg
+    );
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.scheme-card-stage-purple .scheme-light-line::before {
+    background: conic-gradient(
+        from 0deg,
+        rgba(232, 121, 249, 0.32) 0deg,
+        rgba(232, 121, 249, 0.32) 30deg,
+        #D946EF 66deg,
+        #F5D0FE 98deg,
+        #FFFFFF 118deg,
+        #F0ABFC 128deg,
+        rgba(232, 121, 249, 0.32) 140deg,
+        rgba(232, 121, 249, 0.32) 210deg,
+        #D946EF 246deg,
+        #F5D0FE 278deg,
+        #FFFFFF 298deg,
+        #F0ABFC 308deg,
+        rgba(232, 121, 249, 0.32) 320deg,
+        rgba(232, 121, 249, 0.32) 360deg
+    );
+}
+
+.scheme-surface-sheen {
+    position: absolute;
+    top: -45%;
+    bottom: -45%;
+    left: 0;
+    width: 68%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(217, 70, 239, 0.14) 38%,
+        rgba(255, 255, 255, 0.78) 50%,
+        rgba(162, 61, 184, 0.14) 62%,
+        transparent 100%
+    );
+    transform: translateX(-155%) rotate(22deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.bento-card-purple .scheme-surface-sheen {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.12) 36%,
+        rgba(255, 255, 255, 0.42) 50%,
+        rgba(245, 232, 250, 0.12) 64%,
+        transparent 100%
+    );
+}
+
+.is-scheme-highlighted {
+    animation: schemeStageFloat 2200ms var(--ease) both;
+}
+
+.is-scheme-highlighted .scheme-aura-glow {
+    animation: schemeAuraGlow 2200ms var(--ease) both;
+}
+
+.is-scheme-highlighted .scheme-light-line {
+    animation: schemeLightLineFade 2200ms var(--ease) both;
+}
+
+.is-scheme-highlighted .scheme-light-line::before {
+    animation: schemeLightLineOrbit 2200ms cubic-bezier(0.22, 0.85, 0.36, 1) both;
+}
+
+.is-scheme-highlighted .scheme-surface-sheen {
+    animation: schemeSurfaceSheen 1350ms var(--ease) 80ms both;
+}
+
+.is-scheme-highlighted .bento-icon-wrap {
+    animation: schemeIconFloat 1400ms var(--ease) 100ms both;
+}
+
+.is-scheme-highlighted .bento-icon-wrap .icon-duotone {
+    opacity: 0;
+}
+
+.is-scheme-highlighted .bento-icon-wrap .icon-fill {
+    opacity: 1;
 }
 
 /* Icon duotone -> fill swap & subtle motion */
@@ -842,8 +1128,22 @@ html.js-ready .reveal-item.is-revealed {
         display: none !important;
     }
 
-    .btn-wa::after {
+    .btn-wa::after,
+    .scheme-light-line,
+    .scheme-surface-sheen {
         display: none !important;
+    }
+
+    .is-scheme-highlighted,
+    .is-scheme-highlighted .bento-icon-wrap {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .is-scheme-highlighted .scheme-aura-glow,
+    .is-scheme-highlighted .bento-interactive::after {
+        animation: none !important;
+        opacity: 1 !important;
     }
 
     html.js-ready .reveal-item:not(.is-revealed) {
