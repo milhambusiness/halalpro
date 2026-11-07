@@ -30,8 +30,8 @@ return [
     ],
 
     'hero' => [
-        'eyebrow' => 'FASILITASI SERTIFIKASI HALAL',
-        'title' => 'Reguler & Self Declare, didampingi dari awal.',
+        'title_main' => 'Fasilitasi Sertifikasi Halal',
+        'title_highlight' => 'Reguler & Self Declare',
         'subtitle' => 'Profesional dalam pendampingan. Berintegritas dalam pelayanan. Kami membantu pelaku usaha menyiapkan dokumen, audit, hingga proses sertifikat.',
         'cta_primary' => 'Konsultasi via WhatsApp',
         'cta_secondary' => 'Cek jalur saya',

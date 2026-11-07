@@ -5,21 +5,30 @@
 
 <section aria-labelledby="hero-heading" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-        <!-- Main Hero Bento Card (7 columns on desktop, Mockup Page 1 & 3) -->
-        <div class="lg:col-span-7 bento-card glass-blur spotlight-surface p-6 sm:p-10 lg:p-11 flex flex-col justify-between">
-            <div class="relative z-10 space-y-5">
-                <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
-                    {{ __('landing.hero.eyebrow') }}
-                </p>
+        <!-- Main Hero Bento Card: Purple Duotone Photo (7 columns on desktop, Opsi C) -->
+        <div class="lg:col-span-7 bento-card-duotone spotlight-surface p-6 sm:p-10 lg:p-11 flex flex-col justify-between">
+            <img
+                src="{{ asset('images/hero-bg.webp') }}?v={{ @filemtime(public_path('images/hero-bg.webp')) ?: 1 }}"
+                alt=""
+                width="1024"
+                height="449"
+                fetchpriority="high"
+                decoding="async"
+                aria-hidden="true"
+                class="absolute inset-0 size-full object-cover object-[64%_center] select-none pointer-events-none"
+            />
+            <div class="hero-duotone-scrim" aria-hidden="true"></div>
 
+            <div class="relative z-10 space-y-5">
                 <h1
                     id="hero-heading"
-                    class="text-3xl sm:text-5xl lg:text-[3.3rem] font-extrabold tracking-tight text-brand-900 leading-[1.1]"
+                    class="text-3xl sm:text-4xl lg:text-[2.95rem] font-extrabold tracking-tight text-white leading-[1.14]"
                 >
-                    {{ __('landing.hero.title') }}
+                    <span class="block">{{ __('landing.hero.title_main') }}</span>
+                    <span class="block text-brand-200 mt-1">{{ __('landing.hero.title_highlight') }}</span>
                 </h1>
 
-                <p class="text-base sm:text-lg text-brand-900/80 leading-relaxed max-w-2xl">
+                <p class="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
                     {{ __('landing.hero.subtitle') }}
                 </p>
             </div>
@@ -36,7 +45,7 @@
 
                 <a
                     href="#jalur"
-                    class="btn-outline-brand px-6 py-3.5 text-base"
+                    class="btn-outline-light px-6 py-3.5 text-base"
                 >
                     <span>{{ __('landing.hero.cta_secondary') }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
@@ -217,7 +226,7 @@
             class="lg:col-span-4 bento-card bento-interactive activity-card reveal-item stagger-3 relative min-h-44 flex items-end p-5 group"
         >
             <img
-                src="{{ asset('images/activity-1.webp') }}"
+                src="{{ asset('images/activity-1.webp') }}?v={{ @filemtime(public_path('images/activity-1.webp')) ?: 1 }}"
                 alt="{{ __('landing.highlights.activity_preview.caption') }}"
                 width="800"
                 height="500"

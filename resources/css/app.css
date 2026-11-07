@@ -118,15 +118,30 @@ body {
 
 @supports (backdrop-filter: blur(1px)) {
     .glass-blur {
-        background: rgba(255, 255, 255, 0.66);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
     }
 }
 
 @supports not (backdrop-filter: blur(1px)) {
     .glass-blur {
-        background: rgba(255, 255, 255, 0.96);
+        background: rgba(255, 255, 255, 0.97);
+    }
+}
+
+/* High-opacity frosted surface for floating dropdowns & mobile overlay drawer */
+.glass-dropdown-panel {
+    background: rgba(253, 250, 255, 0.97);
+    border: 1px solid rgba(213, 166, 230, 0.9);
+    box-shadow: 0 24px 52px -12px rgba(63, 10, 74, 0.24), 0 4px 14px rgba(63, 10, 74, 0.08);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+    .glass-dropdown-panel {
+        background: rgba(253, 250, 255, 0.96);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
     }
 }
 
@@ -232,6 +247,30 @@ body {
     transition: transform var(--dur-base) var(--ease);
 }
 
+.bento-card-duotone {
+    position: relative;
+    border-radius: 1.5rem;
+    background-color: #360842;
+    border: 1px solid rgba(231, 204, 240, 0.35);
+    color: var(--white);
+    box-shadow: 0 20px 42px -14px rgba(63, 10, 74, 0.42);
+    overflow: hidden;
+    transition: transform var(--dur-base) var(--ease);
+}
+
+.hero-duotone-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        rgba(46, 6, 56, 0.9) 0%,
+        rgba(78, 11, 92, 0.8) 46%,
+        rgba(122, 15, 140, 0.48) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
 /* Spotlight cursor effect (active only on fine pointer devices) */
 .spotlight-surface {
     --mx: 50%;
@@ -254,12 +293,14 @@ body {
     z-index: 0;
 }
 
-.bento-card-purple.spotlight-surface::before {
+.bento-card-purple.spotlight-surface::before,
+.bento-card-duotone.spotlight-surface::before {
     background: radial-gradient(
-        380px circle at var(--mx) var(--my),
+        420px circle at var(--mx) var(--my),
         rgba(255, 255, 255, 0.16),
         transparent 65%
     );
+    z-index: 2;
 }
 
 /* Glowing border overlay using opacity only */
@@ -485,6 +526,49 @@ body {
 }
 
 .btn-outline-brand:active {
+    transform: scale(0.98);
+}
+
+.btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.7rem 1.4rem;
+    border-radius: 9999px;
+    background-color: rgba(63, 10, 74, 0.28);
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+        background-color var(--dur-fast) var(--ease);
+}
+
+.btn-outline-light .btn-arrow {
+    transition: transform var(--dur-fast) var(--ease);
+}
+
+.btn-outline-light:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--white);
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-outline-light:hover {
+        transform: translateY(-2px);
+        border-color: var(--white);
+        background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-outline-light:hover .btn-arrow {
+        transform: translateX(3px);
+    }
+}
+
+.btn-outline-light:active {
     transform: scale(0.98);
 }
 
