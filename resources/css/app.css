@@ -977,6 +977,12 @@ html.js-ready .reveal-item.is-revealed {
 .stagger-4 { --stagger-delay: 240ms; }
 .stagger-5 { --stagger-delay: 300ms; }
 .stagger-6 { --stagger-delay: 360ms; }
+.stagger-7 { --stagger-delay: 420ms; }
+.stagger-8 { --stagger-delay: 480ms; }
+.stagger-9 { --stagger-delay: 540ms; }
+.stagger-10 { --stagger-delay: 600ms; }
+.stagger-11 { --stagger-delay: 660ms; }
+.stagger-12 { --stagger-delay: 720ms; }
 
 /* Floating Label Form Inputs */
 .floating-group {
@@ -1106,6 +1112,49 @@ html.js-ready .reveal-item.is-revealed {
 
 .caret-rotate.is-open {
     transform: rotate(180deg);
+}
+
+/* Airbnb-style Horizontal Activity Carousel */
+.carousel-track-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.carousel-track-no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(212, 174, 226, 0.9);
+    background-color: #FFFFFF;
+    color: var(--purple-900);
+    box-shadow: 0 2px 6px rgba(63, 10, 74, 0.06);
+    transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+
+.carousel-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .carousel-nav-btn:not(:disabled):hover {
+        transform: scale(1.06);
+    }
+
+    .carousel-square-card:hover .carousel-square-img {
+        transform: scale(1.06);
+    }
+}
+
+.carousel-square-img {
+    transition: transform var(--dur-slow) var(--ease);
 }
 
 /* Reduced Motion Accessibility Override (AC-10) */

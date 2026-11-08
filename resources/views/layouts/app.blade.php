@@ -83,14 +83,10 @@
 
     @include('partials.header')
 
-    <main id="konten-utama" class="relative z-10 flex-1 pb-24 md:pb-12">
+    <main id="konten-utama" class="relative z-10 flex-1 pb-14">
         {{ $slot }}
     </main>
 
     @include('partials.footer')
-
-    @unless ($hideFloatingWa)
-        @include('partials.floating-wa')
-    @endunless
 </body>
 </html>

@@ -17,7 +17,8 @@ Sumber kebenaran: `prd.md`. Jangan ubah lingkup tanpa persetujuan.
 - Tanpa kata jaminan hasil ("pasti lolos", "pasti terbit", "dijamin") dan tanpa klaim angka klien/testimoni tanpa bukti.
 - Animasi hanya `transform` dan `opacity`; hormati `prefers-reduced-motion: reduce`; bungkus efek hover dengan `@media (hover: hover) and (pointer: fine)`.
 - Seluruh teks konten terpusat di `lang/id/landing.php` dan konfigurasi perusahaan di `config/halalpro.php`.
-- Semua tautan WhatsApp mengarah ke rute `/wa/{source}` untuk pencatatan `wa_clicks` sebelum redirect ke `wa.me`.
+- Navigasi publik mencakup Beranda (`/`), Layanan (`/layanan`), Galeri (`/galeri`), Tentang Kami (`/tentang-kami`), dan Kebijakan Privasi (`/kebijakan-privasi`).
+- Semua tautan konversi WhatsApp mengarah ke rute `/wa/{source}` untuk pencatatan `wa_clicks` sebelum redirect ke `wa.me` (tanpa *floating button*, karena CTA WhatsApp utama sudah tersedia di *sticky header*).
 
 ## Dilarang
 - `php artisan migrate:fresh` atau `db:wipe` pada database berisi data

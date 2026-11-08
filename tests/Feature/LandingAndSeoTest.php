@@ -28,12 +28,10 @@ class LandingAndSeoTest extends TestCase
         $response->assertSee('AHU-012781.AH.01.30.Tahun 2026');
         $response->assertSee('1104260071054');
         $response->assertSee('No Reg BPJPH: 2507000255');
-        $response->assertSee('WAHID, S.IP., MH');
 
         // Section anchors & JSON-LD
         $response->assertSee('id="jalur"', false);
         $response->assertSee('id="layanan"', false);
-        $response->assertSee('id="alur"', false);
         $response->assertSee('id="keunggulan"', false);
         $response->assertSee('id="kegiatan"', false);
         $response->assertSee('id="legalitas"', false);
@@ -45,6 +43,33 @@ class LandingAndSeoTest extends TestCase
         // UTM prefilled into form hidden inputs
         $response->assertSee('name="utm_source" value="google"', false);
         $response->assertSee('name="utm_campaign" value="halal2026"', false);
+
+        // Floating WhatsApp button is removed in favor of sticky header CTA
+        $response->assertDontSee('floating-wa-anchor', false);
+    }
+
+    public function test_dedicated_services_gallery_and_about_pages_render_properly(): void
+    {
+        $this->get('/layanan')
+            ->assertOk()
+            ->assertSee('Panduan lengkap pendampingan sertifikasi halal')
+            ->assertSee('id="skema-self-declare"', false)
+            ->assertSee('id="skema-reguler"', false)
+            ->assertSee('id="layanan-gap-analysis"', false)
+            ->assertSee('id="legalitas-merek-djki"', false);
+
+        $this->get('/galeri')
+            ->assertOk()
+            ->assertSee('Rekam kegiatan sosialisasi, edukasi, dan pendampingan lapangan')
+            ->assertSee('Parungkuda, Kab. Sukabumi')
+            ->assertSee('14 Agustus 2026');
+
+        $this->get('/tentang-kami')
+            ->assertOk()
+            ->assertSee('Mitra pendampingan teknis sertifikasi halal yang profesional')
+            ->assertSee('No Reg BPJPH: 2507000255')
+            ->assertSee('AHU-012781.AH.01.30.Tahun 2026')
+            ->assertSee('WAHID, S.IP., MH');
     }
 
     public function test_privacy_thank_you_sitemap_robots_and_branded_404_work(): void
@@ -61,7 +86,10 @@ class LandingAndSeoTest extends TestCase
         $this->get('/sitemap.xml')
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
-            ->assertSee('<urlset', false);
+            ->assertSee('<urlset', false)
+            ->assertSee('/layanan', false)
+            ->assertSee('/galeri', false)
+            ->assertSee('/tentang-kami', false);
 
         $this->get('/robots.txt')
             ->assertOk()

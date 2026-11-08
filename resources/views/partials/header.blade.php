@@ -1,5 +1,8 @@
 @php
     $isHome = request()->routeIs('home');
+    $isServices = request()->routeIs('services');
+    $isGallery = request()->routeIs('gallery');
+    $isAbout = request()->routeIs('about');
     $prefix = $isHome ? '' : route('home');
     $halalServices = (array) __('landing.services.items');
     $otherServices = (array) __('landing.other_services.items');
@@ -30,7 +33,7 @@
                     @click="toggleServices()"
                     :aria-expanded="servicesOpen ? 'true' : 'false'"
                     aria-controls="mega-menu-layanan"
-                    :class="{ 'is-active': servicesOpen || activeSection === 'layanan' }"
+                    :class="{ 'is-active': servicesOpen || activeSection === 'layanan' || {{ $isServices ? 'true' : 'false' }} }"
                     class="nav-link-item cursor-pointer"
                 >
                     <span>{{ __('landing.nav.services') }}</span>
@@ -56,34 +59,47 @@
                     <div class="glass-dropdown-panel rounded-3xl p-5 max-h-[calc(100dvh-6rem)] overflow-y-auto">
                         <div class="grid grid-cols-12 gap-5">
                             <!-- Core Halal Services -->
-                            <div class="col-span-8">
-                                <p class="px-2.5 pb-2 text-xs font-extrabold tracking-wider uppercase text-brand-700">
-                                    {{ __('landing.nav.mega_halal_heading') }}
-                                </p>
-                                <ul class="grid grid-cols-2 gap-1">
-                                    @foreach ($halalServices as $srv)
-                                        <li>
-                                            <a
-                                                href="{{ $prefix }}#layanan-{{ $srv['slug'] }}"
-                                                @click="closeServices(false)"
-                                                class="mega-item flex items-start gap-2.5 p-2"
-                                            >
-                                                <x-icon-morph
-                                                    :name="$srv['icon']"
-                                                    size-class="size-6 shrink-0 mt-0.5"
-                                                />
-                                                <span class="min-w-0 block">
-                                                    <span class="block text-sm font-bold text-brand-900 leading-snug">
-                                                        {{ $srv['short_title'] }}
+                            <div class="col-span-8 flex flex-col justify-between">
+                                <div>
+                                    <p class="px-2.5 pb-2 text-xs font-extrabold tracking-wider uppercase text-brand-700">
+                                        {{ __('landing.nav.mega_halal_heading') }}
+                                    </p>
+                                    <ul class="grid grid-cols-2 gap-1">
+                                        @foreach ($halalServices as $srv)
+                                            <li>
+                                                <a
+                                                    href="{{ route('services') }}#layanan-{{ $srv['slug'] }}"
+                                                    @click="closeServices(false)"
+                                                    class="mega-item flex items-start gap-2.5 p-2"
+                                                >
+                                                    <x-icon-morph
+                                                        :name="$srv['icon']"
+                                                        size-class="size-6 shrink-0 mt-0.5"
+                                                    />
+                                                    <span class="min-w-0 block">
+                                                        <span class="block text-sm font-bold text-brand-900 leading-snug">
+                                                            {{ $srv['short_title'] }}
+                                                        </span>
+                                                        <span class="block text-xs text-brand-900/70 truncate">
+                                                            {{ $srv['description'] }}
+                                                        </span>
                                                     </span>
-                                                    <span class="block text-xs text-brand-900/70 truncate">
-                                                        {{ $srv['description'] }}
-                                                    </span>
-                                                </span>
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+
+                                <div class="mt-3 pt-2.5 border-t border-brand-200/70 px-2.5">
+                                    <a
+                                        href="{{ route('services') }}"
+                                        @click="closeServices(false)"
+                                        class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-700 hover:text-brand-500"
+                                    >
+                                        <span>{{ __('landing.nav.services_all') }}</span>
+                                        <x-phosphor-arrow-right-bold class="size-3.5" aria-hidden="true" />
+                                    </a>
+                                </div>
                             </div>
 
                             <!-- Additional Legality Services -->
@@ -96,7 +112,7 @@
                                         @foreach ($otherServices as $other)
                                             <li>
                                                 <a
-                                                    href="{{ $prefix }}#layanan-lain"
+                                                    href="{{ route('services') }}#legalitas-{{ $other['slug'] }}"
                                                     @click="closeServices(false)"
                                                     class="mega-item flex items-center gap-2.5 p-2 text-sm font-semibold text-brand-900"
                                                 >
@@ -116,7 +132,7 @@
                                         {{ __('landing.nav.mega_cta_label') }}
                                     </p>
                                     <a
-                                        href="{{ $prefix }}#jalur"
+                                        href="{{ $isHome ? '#jalur' : route('services') . '#perbandingan-skema' }}"
                                         @if ($isHome)
                                             @click.prevent="closeServices(false); $dispatch('check-schemes')"
                                         @else
@@ -135,11 +151,17 @@
             </div>
 
             <a
-                href="{{ $prefix }}#alur"
-                :class="{ 'is-active': activeSection === 'alur' }"
-                class="nav-link-item"
+                href="{{ route('gallery') }}"
+                class="nav-link-item {{ $isGallery ? 'is-active' : '' }}"
             >
-                {{ __('landing.nav.workflow') }}
+                {{ __('landing.nav.gallery') }}
+            </a>
+
+            <a
+                href="{{ route('about') }}"
+                class="nav-link-item {{ $isAbout ? 'is-active' : '' }}"
+            >
+                {{ __('landing.nav.about') }}
             </a>
 
             <a
@@ -148,14 +170,6 @@
                 class="nav-link-item"
             >
                 {{ __('landing.nav.advantages') }}
-            </a>
-
-            <a
-                href="{{ $prefix }}#legalitas"
-                :class="{ 'is-active': activeSection === 'legalitas' }"
-                class="nav-link-item"
-            >
-                {{ __('landing.nav.about') }}
             </a>
 
             <a
@@ -229,7 +243,7 @@
                     @click="mobileServicesOpen = !mobileServicesOpen"
                     :aria-expanded="mobileServicesOpen ? 'true' : 'false'"
                     aria-controls="mobile-services-accordion"
-                    class="w-full min-h-11 px-3 py-2.5 rounded-2xl flex items-center justify-between text-left font-bold text-brand-900"
+                    class="w-full min-h-11 px-3 py-2.5 rounded-2xl flex items-center justify-between text-left font-bold {{ $isServices ? 'bg-brand-100/80 text-brand-700' : 'text-brand-900' }}"
                 >
                     <span>{{ __('landing.nav.services') }}</span>
                     <span class="caret-rotate inline-flex" :class="{ 'is-open': mobileServicesOpen }">
@@ -238,9 +252,17 @@
                 </button>
 
                 <div id="mobile-services-accordion" x-show="mobileServicesOpen" x-collapse class="pl-2 pr-1 pb-2 space-y-1">
+                    <a
+                        href="{{ route('services') }}"
+                        @click="closeMobile()"
+                        class="min-h-11 px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-extrabold text-brand-700 active:bg-brand-100"
+                    >
+                        <x-phosphor-squares-four-duotone class="size-5 shrink-0" aria-hidden="true" />
+                        <span>{{ __('landing.nav.services_all') }}</span>
+                    </a>
                     @foreach ($halalServices as $srv)
                         <a
-                            href="{{ $prefix }}#layanan-{{ $srv['slug'] }}"
+                            href="{{ route('services') }}#layanan-{{ $srv['slug'] }}"
                             @click="closeMobile()"
                             class="min-h-11 px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-semibold text-brand-900/90 active:bg-brand-100"
                         >
@@ -249,7 +271,7 @@
                         </a>
                     @endforeach
                     <a
-                        href="{{ $prefix }}#layanan-lain"
+                        href="{{ route('services') }}#legalitas-pendukung"
                         @click="closeMobile()"
                         class="min-h-11 px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-bold text-brand-700 active:bg-brand-100"
                     >
@@ -260,11 +282,19 @@
             </div>
 
             <a
-                href="{{ $prefix }}#alur"
+                href="{{ route('gallery') }}"
                 @click="closeMobile()"
-                class="min-h-11 px-3 py-2.5 rounded-2xl flex items-center font-bold text-brand-900 active:bg-brand-100"
+                class="min-h-11 px-3 py-2.5 rounded-2xl flex items-center font-bold {{ $isGallery ? 'bg-brand-100/80 text-brand-700' : 'text-brand-900' }} active:bg-brand-100"
             >
-                {{ __('landing.nav.workflow') }}
+                {{ __('landing.nav.gallery') }}
+            </a>
+
+            <a
+                href="{{ route('about') }}"
+                @click="closeMobile()"
+                class="min-h-11 px-3 py-2.5 rounded-2xl flex items-center font-bold {{ $isAbout ? 'bg-brand-100/80 text-brand-700' : 'text-brand-900' }} active:bg-brand-100"
+            >
+                {{ __('landing.nav.about') }}
             </a>
 
             <a
@@ -273,14 +303,6 @@
                 class="min-h-11 px-3 py-2.5 rounded-2xl flex items-center font-bold text-brand-900 active:bg-brand-100"
             >
                 {{ __('landing.nav.advantages') }}
-            </a>
-
-            <a
-                href="{{ $prefix }}#legalitas"
-                @click="closeMobile()"
-                class="min-h-11 px-3 py-2.5 rounded-2xl flex items-center font-bold text-brand-900 active:bg-brand-100"
-            >
-                {{ __('landing.nav.about') }}
             </a>
 
             <a

@@ -7,8 +7,8 @@
 
 ## 1. Panduan Mengubah Konten & Konfigurasi (Tanpa Menyentuh Logika Kode)
 
-### A. Mengubah Teks Halaman, Layanan, Alur, & FAQ
-Seluruh teks yang tampil di halaman beranda, tombol, formulir, kebijakan privasi, halaman terima kasih, dan 404 terpusat di:
+### A. Mengubah Teks Halaman, Layanan, Galeri, Tentang Kami, & FAQ
+Seluruh teks yang tampil di halaman beranda (`/`), halaman rincian layanan (`/layanan`), halaman galeri dokumentasi (`/galeri`), halaman profil & legalitas (`/tentang-kami`), tombol, formulir, kebijakan privasi (`/kebijakan-privasi`), halaman terima kasih (`/terima-kasih`), dan 404 terpusat di:
 - `lang/id/landing.php`
 
 > **Aturan konten wajib:** Hindari penggunaan emoji, hindari klaim angka klien/testimoni tanpa bukti tertulis, jangan gunakan kata jaminan hasil (*"pasti lolos"*, *"pasti terbit"*, *"dijamin"*), dan tulis durasi proses sebagai *"menyesuaikan ketentuan regulasi"*.
@@ -27,10 +27,16 @@ HALALPRO_BPJPH_REG="No Reg BPJPH: 2507000255"
 HALALPRO_ADMIN_PASSWORD="GantiDenganSandiKuatProduksi!"
 ```
 
-### C. Mengganti Foto Kegiatan Sosialisasi & Foto Konsultan
-Ganti berkas gambar WebP di folder `public/images/` dengan nama yang sama:
-- `public/images/activity-1.webp` s.d. `activity-3.webp` (rasio ideal `16:10`, mis. `800×500` px)
-- `public/images/consultant-placeholder.webp` (rasio `1:1`, mis. `320×320` px)
+### C. Mengganti & Menambah Foto Dokumentasi Kegiatan serta Foto Konsultan
+1. Simpan berkas gambar WebP di folder `public/images/`:
+   - `public/images/activity-1.webp` s.d. `activity-3.webp` (atau berkas tambahan mis. `activity-4.webp`, rasio ideal `16:10`, `800×500` px)
+   - `public/images/consultant-placeholder.webp` (rasio `1:1`, `320×320` px)
+2. Untuk menambah kartu dokumentasi baru pada halaman `/galeri`, tambahkan entri baru pada `gallery_page['items']` di `lang/id/landing.php` yang memuat:
+   - `image`: path gambar (mis. `'images/activity-4.webp'`)
+   - `title`: judul kegiatan
+   - `caption`: deskripsi singkat kegiatan
+   - `place`: tempat pelaksanaan kegiatan
+   - `date`: tanggal pelaksanaan kegiatan
 
 Sistem secara otomatis menambahkan parameter versi berbasis waktu ubah berkas (`?v=filemtime`) sehingga browser pengunjung langsung memuat gambar terbaru. Pastikan seluruh foto dokumentasi memiliki izin publikasi dari penyelenggara dan peserta, serta tidak menampilkan logo instansi pemerintah.
 

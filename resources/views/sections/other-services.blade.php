@@ -46,10 +46,10 @@
 
                 <div class="relative z-10 pt-3 border-t border-brand-200/60">
                     <a
-                        href="{{ route('wa.redirect', ['source' => 'layanan-lain', 'service' => $item['title']]) }}"
+                        href="{{ route('services') }}#legalitas-{{ $item['slug'] }}"
                         class="min-h-11 inline-flex items-center gap-2 text-sm font-bold text-brand-700 hover:text-brand-500"
                     >
-                        <x-phosphor-whatsapp-logo-duotone class="size-5 shrink-0" aria-hidden="true" />
+                        <x-phosphor-file-text-duotone class="size-5 shrink-0" aria-hidden="true" />
                         <span>{{ __('landing.other_services.cta') }}</span>
                         <x-phosphor-arrow-right-bold class="size-3.5 shrink-0" aria-hidden="true" />
                     </a>

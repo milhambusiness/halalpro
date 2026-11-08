@@ -1,6 +1,6 @@
-# Landing Page PT. Halal Pro Indonesia
+# Website Korporat & Pendampingan Sertifikasi Halal — PT. Halal Pro Indonesia
 
-Website *one-page* berbasis **Bento Grid & Glassmorphism** untuk **PT. Halal Pro Indonesia**, dirancang khusus untuk mengonversi pengunjung menjadi percakapan konsultasi WhatsApp secara cepat, aksesibel, dan terukur.
+Website korporat multi-halaman berbasis **Bento Grid & Glassmorphism** untuk **PT. Halal Pro Indonesia**, dirancang khusus untuk menyajikan informasi skema sertifikasi halal, rincian layanan, dokumentasi lapangan, serta mengonversi pengunjung menjadi percakapan konsultasi WhatsApp secara terarah, aksesibel, dan terukur.
 
 ## Stack Teknologi
 - **Backend:** PHP 8.3+ · Laravel 13 (`laravel/framework` ^13.0) · Blade SSR
@@ -48,20 +48,24 @@ Buka `http://127.0.0.1:8000` di browser.
 
 ## Panduan Mengubah Konten Teks & Gambar
 
-1. **Teks halaman & FAQ:** Seluruh salinan teks landing page, layanan, alur kerja, FAQ, dan kebijakan privasi terpusat di `lang/id/landing.php`. Edit file tersebut tanpa perlu mengubah logika Controller atau struktur Blade.
-2. **Data kontak & legalitas:** Ubah langsung melalui `.env` atau `config/halalpro.php`.
-3. **Gambar kegiatan & profil konsultan:** Ganti file WebP di `public/images/` (`activity-1.webp` s.d. `activity-3.webp`, `consultant-placeholder.webp`). Pastikan hanya memakai foto dengan izin publikasi resmi.
+1. **Teks halaman, layanan, galeri, & FAQ:** Seluruh salinan teks beranda, halaman rincian layanan (`/layanan`), halaman galeri dokumentasi (`/galeri`), halaman profil & legalitas (`/tentang-kami`), alur kerja, FAQ, dan kebijakan privasi terpusat di `lang/id/landing.php`. Edit file tersebut tanpa perlu mengubah logika Controller atau struktur Blade.
+2. **Menambah dokumentasi kegiatan (`/galeri`):** Tambahkan item pada array `gallery_page.items` di `lang/id/landing.php` dengan atribut `image`, `title`, `caption` (deskripsi singkat), `place` (tempat), dan `date` (tanggal). Lima item teratas otomatis tampil pada carousel **Aktivitas Terbaru** di halaman beranda.
+3. **Data kontak & legalitas:** Ubah langsung melalui `.env` atau `config/halalpro.php`.
+4. **Gambar kegiatan, latar gedung, & profil konsultan:** Ganti file WebP di `public/images/` (`activity-1.webp` s.d. `activity-3.webp`, `building-bg.webp`, `consultant-placeholder.webp`). Pastikan hanya memakai foto dengan izin publikasi resmi.
 
 ## Rute Aplikasi
 
 | Rute | Keterangan |
 |---|---|
-| `GET /` | Landing page utama (11 section) |
+| `GET /` | Halaman Beranda (Hero + Skema Jalur, Sorotan Kewajiban & Pendampingan, Carousel Aktivitas Terbaru, Layanan & Legalitas Pendukung Terpadu, Keunggulan, Banner Profil Perusahaan Duotone, FAQ, & Form Penawaran) |
+| `GET /layanan` | Halaman Rincian Layanan & Komparasi Skema (`Self Declare` vs `Reguler`, 7 tahap pendampingan halal, & 4 layanan legalitas pendukung) |
+| `GET /galeri` | Halaman Galeri Dokumentasi Kegiatan terpadu (foto, deskripsi singkat, tempat & tanggal, beserta pratinjau *lightbox*) |
+| `GET /tentang-kami` | Halaman Profil Perusahaan, Nilai Layanan, Konsultan, & Legalitas Resmi (`No Reg BPJPH: 2507000255`) |
 | `POST /lead` | Validasi form, simpan DB, antrekan email admin, lalu redirect ke `wa.me` |
 | `GET /wa/{source}` | Mencatat klik tombol WhatsApp ke `wa_clicks` lalu redirect ke `wa.me` |
 | `GET /kebijakan-privasi` | Halaman Kebijakan Privasi (acuan UU PDP No. 27/2022) |
 | `GET /terima-kasih` | Halaman konfirmasi & tombol WhatsApp cadangan |
-| `GET /sitemap.xml` & `/robots.txt` | Kebutuhan indeksasi SEO |
+| `GET /sitemap.xml` & `/robots.txt` | Kebutuhan indeksasi SEO seluruh halaman publik |
 | `GET /admin` | Panel ringkasan lead, klik WhatsApp per sumber, & ekspor CSV (`/admin/leads/export`) |
 
 ## Pengujian & Pemeriksaan Kualitas

@@ -9,6 +9,9 @@ use App\Http\Controllers\WhatsAppRedirectController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/layanan', [HomeController::class, 'services'])->name('services');
+Route::get('/galeri', [HomeController::class, 'gallery'])->name('gallery');
+Route::get('/tentang-kami', [HomeController::class, 'about'])->name('about');
 Route::get('/kebijakan-privasi', [HomeController::class, 'privacy'])->name('privacy');
 Route::get('/terima-kasih', [HomeController::class, 'thankYou'])->name('thank-you');
 

@@ -46,6 +46,21 @@ class HomeController extends Controller
         ]);
     }
 
+    public function services(): View
+    {
+        return view('pages.services');
+    }
+
+    public function gallery(): View
+    {
+        return view('pages.gallery');
+    }
+
+    public function about(): View
+    {
+        return view('pages.about');
+    }
+
     public function privacy(): View
     {
         return view('pages.privacy');
@@ -68,13 +83,31 @@ class HomeController extends Controller
         $urls = [
             [
                 'loc' => route('home'),
-                'lastmod' => '2026-11-07',
+                'lastmod' => '2026-11-08',
                 'changefreq' => 'weekly',
                 'priority' => '1.0',
             ],
             [
+                'loc' => route('services'),
+                'lastmod' => '2026-11-08',
+                'changefreq' => 'weekly',
+                'priority' => '0.9',
+            ],
+            [
+                'loc' => route('gallery'),
+                'lastmod' => '2026-11-08',
+                'changefreq' => 'weekly',
+                'priority' => '0.8',
+            ],
+            [
+                'loc' => route('about'),
+                'lastmod' => '2026-11-08',
+                'changefreq' => 'monthly',
+                'priority' => '0.8',
+            ],
+            [
                 'loc' => route('privacy'),
-                'lastmod' => '2026-11-07',
+                'lastmod' => '2026-11-08',
                 'changefreq' => 'monthly',
                 'priority' => '0.5',
             ],

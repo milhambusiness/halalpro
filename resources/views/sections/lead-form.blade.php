@@ -1,42 +1,61 @@
 @php
     $productOptions = (array) __('landing.form.product_options');
     $schemeOptions = (array) __('landing.form.scheme_options');
+    $calloutPoints = (array) __('landing.form.callout_points');
 @endphp
 
 <section
     id="penawaran"
     aria-labelledby="lead-form-heading"
-    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-10 scroll-mt-24"
+    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-12 scroll-mt-24"
 >
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-        <!-- Left Purple Callout Bento Card (5 columns, Mockup Page 2 & 6) -->
-        <div class="lg:col-span-5 bento-card-purple spotlight-surface p-7 sm:p-10 flex flex-col justify-between gap-8">
-            <div class="relative z-10 space-y-4">
-                <h2 id="lead-form-heading" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                    {{ __('landing.form.card_title') }}
-                </h2>
-                <p class="text-sm sm:text-base text-white/90 leading-relaxed">
-                    {{ __('landing.form.card_subtitle') }}
+    <!-- Section Header -->
+    <div class="max-w-3xl space-y-2 mb-7 sm:mb-9">
+        <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
+            {{ __('landing.form.eyebrow') }}
+        </p>
+        <h2 id="lead-form-heading" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-brand-900 leading-tight">
+            {{ __('landing.form.card_title') }}
+        </h2>
+        <p class="text-sm sm:text-base text-brand-900/75 leading-relaxed">
+            {{ __('landing.form.card_subtitle') }}
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+        <!-- Left Purple Value & Motivation Card (5 columns, Engaging & Clean) -->
+        <div class="lg:col-span-5 bento-card-purple spotlight-surface p-7 sm:p-10 flex flex-col justify-between gap-6 shadow-xl">
+            <div class="relative z-10 space-y-3">
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                    {{ __('landing.form.callout_title') }}
+                </h3>
+                <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+                    {{ __('landing.form.callout_subtitle') }}
                 </p>
             </div>
 
-            <div class="relative z-10 pt-6 border-t border-white/20 space-y-3">
-                <p class="text-xs sm:text-sm text-brand-200 font-medium">
-                    {{ __('landing.form.direct_wa_hint') }}
+            <!-- 3 Clean Highlight Points -->
+            <ul class="relative z-10 space-y-3">
+                @foreach ($calloutPoints as $point)
+                    <li class="flex items-center gap-3">
+                        <x-phosphor-check-circle-fill class="size-5 text-brand-200 shrink-0" aria-hidden="true" />
+                        <span class="text-xs sm:text-sm font-bold text-white leading-snug">
+                            {{ $point }}
+                        </span>
+                    </li>
+                @endforeach
+            </ul>
+
+            <!-- Bottom Note -->
+            <div class="relative z-10 pt-4 border-t border-white/20">
+                <p class="text-xs text-brand-200/90 leading-relaxed">
+                    {{ __('landing.form.callout_footer') }}
                 </p>
-                <a
-                    href="{{ route('wa.redirect', ['source' => 'bento']) }}"
-                    class="min-h-11 inline-flex items-center gap-2 text-sm sm:text-base font-extrabold text-white underline decoration-brand-200 underline-offset-4"
-                >
-                    <x-phosphor-whatsapp-logo-fill class="size-5 text-wa shrink-0" aria-hidden="true" />
-                    <span>{{ __('landing.form.direct_wa_cta') }}</span>
-                    <x-phosphor-arrow-up-right-bold class="size-4 shrink-0" aria-hidden="true" />
-                </a>
             </div>
         </div>
 
-        <!-- Right Lead Form Bento Card (7 columns, Mockup Page 2, FR-03..FR-08, FR-18) -->
-        <div class="lg:col-span-7 bento-card p-6 sm:p-9">
+        <!-- Right Lead Form Bento Card (7 columns, FR-03..FR-08, FR-18) -->
+        <div class="lg:col-span-7 bento-card p-6 sm:p-8 shadow-xl border border-brand-200/70">
             @if ($errors->any())
                 <div role="alert" class="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
                     <div class="flex items-start gap-2.5">
@@ -297,11 +316,6 @@
                     <span>{{ __('landing.form.submit') }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
                 </button>
-
-                <!-- Mandatory Form Section Disclaimer (FR-10) -->
-                <p class="pt-1 text-xs text-brand-900/65 leading-relaxed">
-                    {{ __('landing.disclaimer') }}
-                </p>
             </form>
         </div>
     </div>

@@ -16,7 +16,7 @@ export function registerNavigationAndForm(Alpine) {
             window.addEventListener('scroll', onScroll, { passive: true });
 
             // Scroll-spy for landing sections
-            const trackedIds = ['layanan', 'alur', 'keunggulan', 'legalitas', 'faq', 'penawaran'];
+            const trackedIds = ['layanan', 'keunggulan', 'legalitas', 'faq', 'penawaran'];
             const sections = trackedIds
                 .map((id) => document.getElementById(id))
                 .filter(Boolean);
@@ -169,6 +169,45 @@ export function registerNavigationAndForm(Alpine) {
                     this.pulseReguler = false;
                 }, startDelay + 2410),
             );
+        },
+    }));
+
+    Alpine.data('activityCarousel', () => ({
+        activeItem: null,
+        canScrollPrev: false,
+        canScrollNext: true,
+
+        init() {
+            this.$nextTick(() => this.updateArrows());
+        },
+
+        updateArrows() {
+            const track = this.$refs.track;
+            if (!track) {
+                return;
+            }
+            this.canScrollPrev = track.scrollLeft > 6;
+            this.canScrollNext = track.scrollLeft + track.clientWidth < track.scrollWidth - 6;
+        },
+
+        scrollTrack(direction) {
+            const track = this.$refs.track;
+            if (!track) {
+                return;
+            }
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            track.scrollBy({
+                left: 164 * direction,
+                behavior: reducedMotion ? 'auto' : 'smooth',
+            });
+        },
+
+        openPopover(item) {
+            this.activeItem = item;
+        },
+
+        closePopover() {
+            this.activeItem = null;
         },
     }));
 

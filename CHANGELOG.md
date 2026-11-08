@@ -2,6 +2,19 @@
 
 Seluruh perubahan penting pada proyek website **PT. Halal Pro Indonesia** didokumentasikan pada berkas ini.
 
+## [1.1.0] - 2026-11-08 (Multi-Page Corporate Navigation & CTA Optimization)
+
+### Ditambahkan & Disempurnakan
+- **Navigasi Multi-Halaman Korporat:**
+  - Halaman **Rincian Layanan (`/layanan`)**: Komparasi mendalam jalur *Self Declare* vs *Reguler*, rincian ruang lingkup & output 7 tahapan pendampingan sertifikasi halal, serta rincian persyaratan 4 layanan legalitas usaha pendukung.
+  - Halaman **Galeri Dokumentasi (`/galeri`)**: Tampilan grid dokumentasi kegiatan terpadu (tanpa pemisahan kategori) yang memuat foto kegiatan, judul, deskripsi singkat, serta tempat & tanggal pelaksanaan, dilengkapi pratinjau *lightbox* aksesibel.
+  - Halaman **Tentang Kami (`/tentang-kami`)**: Profil perusahaan, komitmen integritas pendampingan, rincian legalitas resmi (`No Reg BPJPH: 2507000255`, SK Kemenkumham, NIB, KBLI), profil konsultan, dan jam layanan kantor operasional.
+- **Efisiensi CTA WhatsApp & Restrukturisasi Beranda:**
+  - Menghapus tombol WhatsApp mengambang (*floating button*) karena sudah terwakili secara konsisten oleh tombol WhatsApp pada *Sticky Header*.
+  - Menggabungkan kartu *Kewajiban* dan *Pendampingan* menjadi 1 kartu terpadu (`7 kolom`) berdampingan dengan *Horizontal Carousel* **Aktivitas Terbaru** (`5 kolom`) yang dilengkapi *popover* detail dokumentasi.
+  - Mengintegrasikan **7 Tahapan Layanan Sertifikasi Halal** dan **4 Layanan Legalitas Pendukung** ke dalam 1 section terpadu yang kompak di layar seluler (`2 kolom`) maupun desktop, serta menghapus duplikasi section *Alur Kerja* dan *Galeri Bawah* dari beranda.
+  - Mengemas section profil & legalitas di beranda menjadi **Banner Korporat Duotone Gedung (`building-bg.webp`)** yang menampilkan **PT. Halal Pro Indonesia**, badge **`No Reg BPJPH: 2507000255`**, ringkasan profil, serta tombol **Selengkapnya** menuju `/tentang-kami`.
+
 ## [1.0.0] - 2026-11-07 (M5 Release Ready)
 
 ### Ditambahkan & Disempurnakan

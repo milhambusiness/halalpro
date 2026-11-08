@@ -13,11 +13,14 @@ return [
     'disclaimer' => 'Kami penyedia jasa pendampingan swasta, bukan instansi pemerintah dan bukan penerbit sertifikat halal.',
 
     'nav' => [
+        'home' => 'Beranda',
         'services' => 'Layanan',
         'services_subtitle' => 'Pendampingan sertifikasi halal & legalitas usaha',
+        'services_all' => 'Buka halaman rincian layanan lengkap',
+        'gallery' => 'Galeri',
         'workflow' => 'Alur',
         'advantages' => 'Keunggulan',
-        'about' => 'Tentang',
+        'about' => 'Tentang Kami',
         'faq' => 'FAQ',
         'cta_wa' => 'Chat WhatsApp',
         'cta_wa_mobile' => 'WhatsApp',
@@ -50,7 +53,7 @@ return [
                 'Bahan baku sudah dipastikan kehalalannya dan tidak berisiko kritis.',
                 'Proses produksi sederhana, manual/semi-otomatis, dan terverifikasi P3H.',
             ],
-            'cta' => 'Tanya jalur Self Declare',
+            'cta' => 'Pelajari syarat jalur Self Declare',
         ],
         'reguler' => [
             'badge' => 'JALUR 2',
@@ -64,7 +67,7 @@ return [
                 'Produk makanan-minuman berbahan kritis, kosmetik, obat bahan alam, atau barang gunaan.',
                 'Pemeriksaan dokumen dan pengujian/audit lapangan dilakukan bersama LPH pilihan.',
             ],
-            'cta' => 'Tanya jalur Reguler',
+            'cta' => 'Pelajari prosedur jalur Reguler',
         ],
     ],
 
@@ -72,23 +75,32 @@ return [
         'obligation' => [
             'eyebrow' => 'KEWAJIBAN',
             'title' => 'Wajib halal produk UMK berlaku sejak 18 Oktober 2026.',
+            'description' => 'Mencakup produk makanan, minuman, hasil sembelihan, serta jasa penyembelihan agar memiliki kepastian hukum dan daya saing pasar.',
             'source' => 'Sumber: BPJPH (PP No. 42 Tahun 2024)',
         ],
         'assistance' => [
             'eyebrow' => 'PENDAMPINGAN',
             'title' => 'SIHALAL, audit LPH, sampai pengawalan sidang fatwa.',
+            'description' => 'Pendampingan terarah mulai dari pemetaan bahan baku, penyusunan dokumen SJPH, hingga pemantauan penerbitan sertifikat.',
             'subtitle' => 'Durasi tahapan menyesuaikan ketentuan regulasi dan kesiapan dokumen usaha.',
         ],
         'activity_preview' => [
-            'caption' => 'Kegiatan sosialisasi & edukasi SJPH',
-            'action' => 'Lihat dokumentasi kegiatan',
+            'eyebrow' => 'AKTIVITAS TERBARU',
+            'action' => 'Lihat Galeri',
+            'popup_cta' => 'Buka Galeri Lengkap',
+            'prev_label' => 'Geser aktivitas sebelumnya',
+            'next_label' => 'Geser aktivitas berikutnya',
+            'close_hint' => 'Klik di mana saja untuk menutup',
         ],
     ],
 
     'services' => [
         'eyebrow' => 'LAYANAN',
         'title' => 'Dari analisis awal sampai sertifikat terbit',
-        'subtitle' => 'Pendampingan terstruktur di setiap tahap agar tim Anda fokus menjalankan operasional usaha.',
+        'subtitle' => 'Pendampingan terstruktur di setiap tahap sertifikasi halal, dilengkapi fasilitasi legalitas usaha pendukung.',
+        'view_all_cta' => 'Lihat Selengkapnya',
+        'halal_heading' => 'Pendampingan Sertifikasi Halal',
+        'other_heading' => 'Layanan Legalitas Usaha Pendukung',
         'items' => [
             [
                 'slug' => 'gap-analysis',
@@ -97,6 +109,12 @@ return [
                 'description' => 'Identifikasi kesiapan perusahaan serta analisis bahan baku, fasilitas, dan proses produksi terhadap standar SJPH.',
                 'icon' => 'magnifying-glass',
                 'featured' => true,
+                'deliverables' => [
+                    'Pemetaan klasifikasi produk dan penentuan jalur sertifikasi (Self Declare atau Reguler).',
+                    'Pemeriksaan daftar bahan baku, bahan tambahan, bahan penolong, serta kemasan terhadap titik kritis kehalalan.',
+                    'Evaluasi tata letak fasilitas produksi dan potensi kontaminasi silang.',
+                ],
+                'output' => 'Ringkasan evaluasi kesiapan awal dan rekomendasi daftar dokumen perbaikan.',
             ],
             [
                 'slug' => 'dokumen-sjph',
@@ -105,6 +123,12 @@ return [
                 'description' => 'Penyusunan manual SJPH, prosedur operasional baku, form pendukung, matriks bahan, dan kebijakan halal.',
                 'icon' => 'file-text',
                 'featured' => false,
+                'deliverables' => [
+                    'Penyusunan Manual Sistem Jaminan Produk Halal (SJPH) sesuai kriteria resmi.',
+                    'Pembuatan Matriks Bahan Baku lengkap dengan dokumen pendukung kehalalan pemasok.',
+                    'Standarisasi SOP pembelian, penerimaan bahan, produksi, pencucian fasilitas, dan penyimpanan.',
+                ],
+                'output' => 'Bundel dokumen Manual SJPH, SOP, dan formulir rekaman harian siap terap.',
             ],
             [
                 'slug' => 'pendaftaran-sihalal',
@@ -113,6 +137,12 @@ return [
                 'description' => 'Pendampingan registrasi akun, pengunggahan dokumen persyaratan, serta koordinasi administrasi di sistem SIHALAL.',
                 'icon' => 'clipboard-text',
                 'featured' => false,
+                'deliverables' => [
+                    'Pendampingan pembuatan dan sinkronisasi akun pelaku usaha berdasarkan NIB pada portal SIHALAL.',
+                    'Input data penyelia halal, daftar fasilitas produksi, matriks produk, serta rincian bahan.',
+                    'Verifikasi kesesuaian berkas unggahan agar meminimalkan pengembalian dokumen administrasi.',
+                ],
+                'output' => 'Bukti pengajuan permohonan sertifikasi halal teregistrasi di SIHALAL.',
             ],
             [
                 'slug' => 'pendampingan-audit',
@@ -121,6 +151,12 @@ return [
                 'description' => 'Simulasi pra-audit, pendampingan saat pemeriksaan oleh auditor LPH, serta penyusunan tindak lanjut temuan.',
                 'icon' => 'shield-check',
                 'featured' => false,
+                'deliverables' => [
+                    'Simulasi pra-audit lapangan dan pengecekan kesiapan rekaman implementasi SJPH.',
+                    'Pendampingan koordinasi jadwal verifikasi P3H (Self Declare) atau pemeriksaan auditor LPH (Reguler).',
+                    'Pendampingan penyusunan tindakan korektif apabila terdapat catatan hasil pemeriksaan.',
+                ],
+                'output' => 'Berita acara penyelesaian tindak lanjut pemeriksaan teknis.',
             ],
             [
                 'slug' => 'sidang-fatwa',
@@ -129,6 +165,12 @@ return [
                 'description' => 'Pemantauan tahapan pengajuan sidang fatwa dan kelengkapan klarifikasi teknis hingga sertifikat halal diterbitkan.',
                 'icon' => 'seal-check',
                 'featured' => false,
+                'deliverables' => [
+                    'Pemantauan status pelimpahan berkas hasil verifikasi/audit menuju tahapan penetapan fatwa.',
+                    'Pendampingan penyiapan jawaban teknis apabila diperlukan klarifikasi bahan atau proses.',
+                    'Panduan pengunduhan sertifikat halal digital dan pemasangan label halal resmi sesuai ketentuan.',
+                ],
+                'output' => 'Sertifikat halal resmi terbit pada akun SIHALAL pelaku usaha.',
             ],
             [
                 'slug' => 'pelatihan-internal',
@@ -137,6 +179,12 @@ return [
                 'description' => 'Penguatan kompetensi penyelia halal dan tim internal perusahaan agar penerapan SJPH terjaga konsisten.',
                 'icon' => 'graduation-cap',
                 'featured' => false,
+                'deliverables' => [
+                    'Pembekalan pemahaman 5 Kriteria SJPH bagi tim produksi, gudang, dan pengadaan.',
+                    'Panduan pelaksanaan audit internal berkala serta kaji ulang manajemen.',
+                    'Simulasi pengisian daftar periksa audit internal untuk pelaporan berkala.',
+                ],
+                'output' => 'Materi sosialisasi internal, daftar hadir pelatihan, dan laporan audit internal.',
             ],
             [
                 'slug' => 'pembaruan-sertifikat',
@@ -145,6 +193,12 @@ return [
                 'description' => 'Pendampingan pemutakhiran data bahan, pengembangan produk baru, maupun pembaruan (renewal) sertifikat halal.',
                 'icon' => 'arrows-clockwise',
                 'featured' => false,
+                'deliverables' => [
+                    'Evaluasi penambahan varian menu/produk baru atau pergantian pemasok bahan baku.',
+                    'Pembaruan Matriks Bahan dan Manual SJPH tanpa mengganggu jalannya produksi.',
+                    'Pendampingan administrasi pengembangan maupun perpanjangan di sistem SIHALAL.',
+                ],
+                'output' => 'Dokumen SJPH termutakhir dan pengajuan pengembangan/perpanjangan sertifikat.',
             ],
         ],
     ],
@@ -215,63 +269,90 @@ return [
     ],
 
     'activities' => [
-        'eyebrow' => 'KEGIATAN & EDUKASI',
+        'eyebrow' => 'DOKUMENTASI KEGIATAN',
         'title' => 'Dokumentasi sosialisasi & pendampingan SJPH',
-        'subtitle' => 'Komitmen literasi halal bersama pelaku UMK dan produsen daerah dalam memahami standar Sistem Jaminan Produk Halal.',
+        'subtitle' => 'Rekam kegiatan literasi halal, bimbingan teknis dokumen SJPH, dan peninjauan fasilitas produksi bersama pelaku usaha.',
+        'view_all_cta' => 'Lihat halaman galeri dokumentasi',
         'items' => [
             [
+                'image' => 'images/activity-1.webp',
                 'title' => 'Sosialisasi Kewajiban Sertifikasi Halal UMK',
-                'caption' => 'Edukasi pemetaan bahan baku positif dan alur pengajuan SIHALAL bagi pelaku usaha makanan-minuman.',
-                'tag' => 'Edukasi UMK',
+                'caption' => 'Edukasi pemetaan bahan baku positif dan alur pengajuan SIHALAL bagi pelaku usaha makanan-minuman daerah.',
+                'place' => 'Parungkuda, Kab. Sukabumi',
+                'date' => '14 Agustus 2026',
             ],
             [
+                'image' => 'images/activity-2.webp',
                 'title' => 'Bimbingan Teknis Penyusunan Dokumen SJPH',
-                'caption' => 'Pendampingan praktik pengisian matriks bahan, prosedur pencucian fasilitas, dan pencatatan produksi.',
-                'tag' => 'Workshop SJPH',
+                'caption' => 'Pendampingan praktik pengisian matriks bahan, prosedur pencucian fasilitas, dan pencatatan produksi harian.',
+                'place' => 'Cisaat, Kab. Sukabumi',
+                'date' => '28 September 2026',
             ],
             [
-                'title' => 'Tinjauan Kesiapan Fasilitas Produksi',
-                'caption' => 'Peninjauan tata letak ruang produksi dan pemisahan penyimpanan bahan sesuai kriteria kehalalan.',
-                'tag' => 'Kunjungan Lapangan',
+                'image' => 'images/activity-3.webp',
+                'title' => 'Tinjauan Kesiapan Fasilitas & Dapur Produksi',
+                'caption' => 'Peninjauan tata letak area pengolahan, alur sanitasi peralatan, serta pemisahan penyimpanan bahan baku.',
+                'place' => 'Kota Sukabumi, Jawa Barat',
+                'date' => '19 Oktober 2026',
             ],
         ],
     ],
 
     'legality' => [
-        'eyebrow' => 'LEGALITAS',
-        'consultant_eyebrow' => 'KONSULTAN',
-        'consultant_bio' => 'Mendampingi pelaku usaha dalam penyusunan Sistem Jaminan Produk Halal (SJPH), kepatuhan regulasi, dan tata kelola dokumen sertifikasi.',
+        'profile_description' => 'Perusahaan penyedia jasa konsultasi dan pendampingan teknis sertifikasi halal berbadan hukum resmi yang berkomitmen membantu pelaku usaha memenuhi standar Sistem Jaminan Produk Halal (SJPH), pendaftaran SIHALAL, pendampingan audit LPH, hingga pengawalan sidang fatwa secara akuntabel dan transparan.',
+        'view_about_cta' => 'Selengkapnya',
     ],
 
     'other_services' => [
         'eyebrow' => 'LAYANAN LAINNYA',
         'title' => 'Pendampingan legalitas usaha pendukung',
-        'subtitle' => 'Lengkapi fondasi perizinan usaha Anda untuk memperlancar proses sertifikasi maupun ekspansi pasar. Minta penawaran sesuai kebutuhan.',
-        'cta' => 'Minta penawaran',
+        'subtitle' => 'Lengkapi fondasi perizinan usaha Anda untuk memperlancar proses sertifikasi maupun ekspansi pasar.',
+        'cta' => 'Lihat rincian & syarat',
+        'view_all_cta' => 'Selengkapnya',
         'items' => [
             [
                 'slug' => 'merek-djki',
                 'title' => 'Pendaftaran Merek (DJKI)',
                 'description' => 'Pendampingan penelusuran kelas merek dan pengajuan permohonan perlindungan merek dagang usaha Anda.',
                 'icon' => 'trademark-registered',
+                'requirements' => [
+                    'Etiket/logo merek dagang dalam format digital beserta arti nama merek.',
+                    'Identitas pemohon (KTP) atau akta badan usaha serta NIB aktif.',
+                    'Surat pernyataan kepemilikan merek dan rekomendasi UMK (bila menggunakan tarif khusus UMK).',
+                ],
             ],
             [
                 'slug' => 'p-irt',
                 'title' => 'Fasilitasi SPP-IRT',
                 'description' => 'Pendampingan pengurusan izin edar Pangan Industri Rumah Tangga untuk produk pangan olahan berisiko rendah.',
                 'icon' => 'fork-knife',
+                'requirements' => [
+                    'Nomor Induk Berusaha (NIB) dengan KBLI industri pangan rumah tangga yang sesuai.',
+                    'Rancangan label kemasan produk sesuai ketentuan informasi nilai gizi dan komposisi.',
+                    'Komitmen pemenuhan standar Cara Produksi Pangan Olahan yang Baik (CPPOB-IRT).',
+                ],
             ],
             [
                 'slug' => 'pt-perorangan',
                 'title' => 'Pendirian PT Perorangan',
                 'description' => 'Fasilitasi pembentukan badan hukum Perseroan Perorangan bagi pelaku usaha mikro dan kecil.',
                 'icon' => 'briefcase',
+                'requirements' => [
+                    'KTP dan NPWP pendiri tunggal Warga Negara Indonesia.',
+                    'Nama perseroan perorangan, alamat domisili usaha, dan besaran modal usaha.',
+                    'Pemilihan kode KBLI bidang usaha yang akan dijalankan.',
+                ],
             ],
             [
                 'slug' => 'nib-oss',
                 'title' => 'Pengurusan NIB (OSS)',
                 'description' => 'Pendampingan penerbitan dan pemutakhiran Nomor Induk Berusaha berbasis risiko serta pemilihan KBLI yang tepat.',
                 'icon' => 'identification-badge',
+                'requirements' => [
+                    'Data identitas pelaku usaha perorangan (NIK KTP) atau akta badan usaha.',
+                    'Rincian kegiatan usaha, kapasitas produksi, dan alamat lokasi usaha.',
+                    'Alamat surel dan nomor telepon aktif untuk verifikasi akun OSS RBA.',
+                ],
             ],
         ],
     ],
@@ -312,10 +393,17 @@ return [
     ],
 
     'form' => [
-        'card_title' => 'Minta penawaran, lanjut ke WhatsApp.',
-        'card_subtitle' => 'Isi data singkat. Pesan akan terisi otomatis saat WhatsApp terbuka.',
-        'direct_wa_hint' => 'Ingin bertanya langsung tanpa mengisi form?',
-        'direct_wa_cta' => 'Chat langsung dengan konsultan',
+        'eyebrow' => 'KONSULTASI & PENAWARAN',
+        'card_title' => 'Minta Penawaran Pendampingan Sertifikasi Halal',
+        'card_subtitle' => 'Lengkapi data usaha Anda di bawah ini untuk terhubung langsung dengan konsultan kami.',
+        'callout_title' => 'Satu Langkah Menuju Usaha Halal & Terpercaya',
+        'callout_subtitle' => 'Diskusikan kebutuhan sertifikasi usaha Anda. Kami siap memandu dari verifikasi bahan hingga sertifikat resmi terbit.',
+        'callout_points' => [
+            'Konsultasi awal & pemetaan jalur yang tepat',
+            'Pendampingan penyusunan dokumen SJPH terstruktur',
+            'Pengawalan administrasi SIHALAL sampai tuntas',
+        ],
+        'callout_footer' => 'Pendampingan terarah, transparan, dan terpercaya untuk kemajuan usaha Anda.',
         'fields' => [
             'name' => 'Nama*',
             'business_name' => 'Nama usaha',
@@ -393,6 +481,132 @@ return [
         'description' => 'Apabila jendela percakapan WhatsApp belum terbuka secara otomatis di perangkat Anda, silakan gunakan tombol di bawah ini untuk langsung terhubung dengan konsultan kami.',
         'cta_wa' => 'Buka Percakapan WhatsApp',
         'back_home' => 'Kembali ke Beranda',
+    ],
+
+    'services_page' => [
+        'meta_title' => 'Layanan Pendampingan Sertifikasi Halal & Legalitas — PT. Halal Pro Indonesia',
+        'meta_description' => 'Rincian layanan pendampingan sertifikasi halal jalur Self Declare dan Reguler, penyusunan dokumen SJPH, pendaftaran SIHALAL, pendampingan audit LPH, serta perizinan usaha pendukung.',
+        'eyebrow' => 'RINCIAN LAYANAN & SKEMA',
+        'title' => 'Panduan lengkap pendampingan sertifikasi halal & legalitas usaha',
+        'subtitle' => 'Pelajari perbandingan skema pengajuan, ruang lingkup pekerjaan teknis di setiap tahapan, serta dokumen prasyarat sebelum memulai konsultasi.',
+        'comparison_eyebrow' => 'PERBANDINGAN JALUR SERTIFIKASI',
+        'comparison_title' => 'Memilih antara jalur Self Declare dan Reguler',
+        'comparison_note' => 'Penentuan jalur mengacu pada kriteria regulasi penyelenggaraan jaminan produk halal berdasarkan profil usaha, tingkat risiko bahan, dan proses produksi.',
+        'self_declare_details' => [
+            'scale' => 'Usaha Mikro dan Kecil (UMK) dengan modal usaha sesuai ketentuan PP perizinan berusaha.',
+            'materials' => 'Menggunakan bahan yang sudah dipastikan kehalalannya (daftar positif / bersertifikat halal) dan tidak menggunakan bahan berisiko kritis.',
+            'process' => 'Proses produksi sederhana, menggunakan peralatan manual atau semi-otomatis dengan teknologi sederhana.',
+            'verification' => 'Diverifikasi langsung oleh Pendamping Proses Produk Halal (P3H) teregistrasi tanpa melalui pengujian laboratorium LPH.',
+            'documents' => [
+                'Nomor Induk Berusaha (NIB) berbasis risiko yang aktif.',
+                'Daftar bahan baku, bahan tambahan, dan kemasan beserta merek/nomor sertifikat halal.',
+                'Diagram alir proses produksi dan foto fasilitas pengolahan.',
+                'Manual SJPH sederhana dan ikrar pernyataan pelaku usaha.',
+            ],
+        ],
+        'reguler_details' => [
+            'scale' => 'Usaha kecil, menengah, hingga besar, atau pelaku usaha dengan kapasitas produksi dan lini distribusi luas.',
+            'materials' => 'Mencakup bahan baku kompleks, bahan turunan hewani, perisa/aditif kritis, kosmetik, obat bahan alam, maupun barang gunaan.',
+            'process' => 'Proses produksi berskala industri/pabrikasi, restoran multi-cabang, katering, rumah potong hewan, atau jasa logistik.',
+            'verification' => 'Melalui pemeriksaan dokumen dan audit lapangan oleh auditor Lembaga Pemeriksa Halal (LPH) serta pengujian laboratorium bila diperlukan.',
+            'documents' => [
+                'NIB, izin edar/operasional pendukung, dan struktur organisasi perusahaan.',
+                'Surat keputusan penetapan Penyelia Halal beserta sertifikat pelatihan/kompetensi.',
+                'Manual SJPH lengkap, SOP produksi halal, matriks bahan baku, dan spesifikasi/CoA bahan.',
+                'Tata letak (layout) fasilitas produksi dan rekaman audit internal.',
+            ],
+        ],
+        'cta_banner_title' => 'Sudah mengetahui layanan atau skema yang dibutuhkan usaha Anda?',
+        'cta_banner_subtitle' => 'Isi formulir permohonan penawaran atau diskusikan daftar bahan baku Anda bersama konsultan pendamping kami.',
+        'cta_form' => 'Isi formulir penawaran',
+        'cta_wa' => 'Konsultasi via WhatsApp',
+    ],
+
+    'gallery_page' => [
+        'meta_title' => 'Galeri Dokumentasi Kegiatan & Pendampingan — PT. Halal Pro Indonesia',
+        'meta_description' => 'Dokumentasi kegiatan sosialisasi, bimbingan teknis penyusunan dokumen SJPH, dan peninjauan kesiapan fasilitas produksi bersama pelaku usaha.',
+        'eyebrow' => 'GALERI DOKUMENTASI',
+        'title' => 'Rekam kegiatan sosialisasi, edukasi, dan pendampingan lapangan',
+        'subtitle' => 'Dokumentasi pelaksanaan edukasi Sistem Jaminan Produk Halal (SJPH), bimbingan teknis pemberkasan SIHALAL, serta peninjauan kesiapan fasilitas produksi pelaku usaha.',
+        'items' => [
+            [
+                'image' => 'images/activity-1.webp',
+                'title' => 'Sosialisasi Kewajiban Sertifikasi Halal UMK',
+                'caption' => 'Edukasi pemetaan bahan baku positif, pengecekan sertifikat halal pemasok, dan tahapan pengajuan pada sistem SIHALAL bagi pelaku usaha makanan-minuman.',
+                'place' => 'Parungkuda, Kab. Sukabumi',
+                'date' => '14 Agustus 2026',
+            ],
+            [
+                'image' => 'images/activity-2.webp',
+                'title' => 'Bimbingan Teknis Penyusunan Dokumen SJPH',
+                'caption' => 'Pendampingan praktik pengisian matriks bahan baku, penyusunan prosedur pencucian peralatan bebas najis, serta format rekaman produksi harian.',
+                'place' => 'Cisaat, Kab. Sukabumi',
+                'date' => '28 September 2026',
+            ],
+            [
+                'image' => 'images/activity-3.webp',
+                'title' => 'Tinjauan Kesiapan Fasilitas & Dapur Produksi',
+                'caption' => 'Peninjauan langsung tata letak ruang pengolahan, alur pencucian bahan dan peralatan, serta pemisahan penyimpanan bahan baku di lokasi produksi.',
+                'place' => 'Kota Sukabumi, Jawa Barat',
+                'date' => '19 Oktober 2026',
+            ],
+            [
+                'image' => 'images/activity-1.webp',
+                'title' => 'Pendampingan Verifikasi Bahan & Akun SIHALAL',
+                'caption' => 'Pendampingan pemeriksaan kesesuaian dokumen pendukung bahan baku dan pengunggahan berkas pengajuan sertifikasi halal pelaku usaha.',
+                'place' => 'Cibadak, Kab. Sukabumi',
+                'date' => '26 Oktober 2026',
+            ],
+            [
+                'image' => 'images/activity-2.webp',
+                'title' => 'Simulasi Pra-Audit & Evaluasi Internal SJPH',
+                'caption' => 'Pendampingan kesiapan tim penyelia halal dan pemeriksaan kelengkapan bukti implementasi SJPH sebelum pelaksanaan verifikasi lapangan.',
+                'place' => 'Cicurug, Kab. Sukabumi',
+                'date' => '04 November 2026',
+            ],
+        ],
+        'cta_banner_title' => 'Ingin menjadwalkan sosialisasi atau pendampingan untuk usaha Anda?',
+        'cta_banner_subtitle' => 'Tim kami siap mendampingi pelaku usaha perorangan, badan usaha, maupun kelompok komunitas UMKM secara terstruktur.',
+        'cta_form' => 'Ajukan jadwal pendampingan',
+        'cta_wa' => 'Hubungi tim pendamping',
+    ],
+
+    'about_page' => [
+        'meta_title' => 'Tentang Kami & Legalitas Resmi — PT. Halal Pro Indonesia',
+        'meta_description' => 'Profil PT. Halal Pro Indonesia, mitra fasilitasi dan pendampingan sertifikasi halal Reguler & Self Declare dengan No Reg BPJPH: 2507000255 di Sukabumi, Jawa Barat.',
+        'eyebrow' => 'TENTANG PERUSAHAAN',
+        'title' => 'Mitra pendampingan teknis sertifikasi halal yang profesional & berintegritas',
+        'subtitle' => 'PT. Halal Pro Indonesia hadir membantu pelaku usaha memahami dan memenuhi standar Sistem Jaminan Produk Halal (SJPH) secara tertib, transparan, dan sesuai regulasi.',
+        'overview_title' => 'Peran & Komitmen Pendampingan Kami',
+        'overview_paragraphs' => [
+            'PT. Halal Pro Indonesia adalah perusahaan penyedia jasa konsultasi dan pendampingan teknis sertifikasi halal yang berfokus pada ketertiban dokumen Sistem Jaminan Produk Halal (SJPH), ketertelusuran bahan baku, serta kesiapan fasilitas produksi.',
+            'Kami mendampingi pelaku Usaha Mikro dan Kecil (UMK) pada skema Self Declare maupun perusahaan skala menengah dan besar pada skema Reguler agar setiap tahapan administrasi di SIHALAL, pemeriksaan LPH, hingga pengawalan sidang fatwa berjalan terarah.',
+        ],
+        'principles_eyebrow' => 'NILAI LAYANAN',
+        'principles_title' => 'Prinsip kerja dalam mendampingi pelaku usaha',
+        'principles' => [
+            [
+                'title' => 'Kepatuhan Regulasi & Syariat',
+                'description' => 'Seluruh analisis bahan dan penyusunan dokumen mengacu pada ketentuan regulasi Jaminan Produk Halal serta standar SJPH yang berlaku.',
+                'icon' => 'shield-check',
+            ],
+            [
+                'title' => 'Transparansi Tanpa Janji Instan',
+                'description' => 'Kami menyampaikan tahapan, syarat dokumen, dan estimasi proses secara jujur sesuai ketentuan regulasi tanpa menjanjikan kelulusan instan di luar prosedur.',
+                'icon' => 'scales',
+            ],
+            [
+                'title' => 'Pendampingan Edukatif & Aplikatif',
+                'description' => 'Format dokumen SJPH dan SOP disusun agar mudah dipahami serta benar-benar dapat dijalankan secara konsisten oleh tim operasional harian Anda.',
+                'icon' => 'graduation-cap',
+            ],
+        ],
+        'office_eyebrow' => 'LOKASI & KONTAK RESMI',
+        'office_title' => 'Kantor Operasional & Saluran Komunikasi',
+        'office_hours_label' => 'Jam Layanan Konsultasi',
+        'office_hours_value' => 'Senin – Sabtu, 08.00 – 17.00 WIB',
+        'service_area_label' => 'Cakupan Layanan',
+        'service_area_value' => 'Pendampingan daring seluruh Indonesia & kunjungan lapangan sesuai koordinasi wilayah.',
     ],
 
     'error_404' => [
