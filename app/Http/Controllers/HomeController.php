@@ -8,6 +8,7 @@ use App\Models\Faq;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Schema;
 
 class HomeController extends Controller
@@ -51,9 +52,22 @@ class HomeController extends Controller
         return view('pages.services');
     }
 
-    public function gallery(): View
+    public const GALLERY_PER_PAGE = 18;
+
+    public function gallery(Request $request): View
     {
-        return view('pages.gallery');
+        $items = collect((array) __('landing.gallery_page.items'))->values();
+        $page = max(1, (int) $request->query('page', 1));
+
+        $photos = new LengthAwarePaginator(
+            $items->forPage($page, self::GALLERY_PER_PAGE)->values(),
+            $items->count(),
+            self::GALLERY_PER_PAGE,
+            $page,
+            ['path' => route('gallery'), 'fragment' => 'dokumentasi'],
+        );
+
+        return view('pages.gallery', ['photos' => $photos]);
     }
 
     public function about(): View

@@ -337,11 +337,7 @@
                         ></span>
 
                         <!-- Badge Tanggal Pelaksanaan di Pojok Kanan Atas -->
-                        <span class="carousel-date-badge">{{ strtr($docItem['date'], [
-                            'Januari' => 'Jan', 'Februari' => 'Feb', 'Maret' => 'Mar', 'April' => 'Apr',
-                            'Mei' => 'Mei', 'Juni' => 'Jun', 'Juli' => 'Jul', 'Agustus' => 'Agu',
-                            'September' => 'Sep', 'Oktober' => 'Okt', 'November' => 'Nov', 'Desember' => 'Des',
-                        ]) }}</span>
+                        <span class="carousel-date-badge">{{ \App\Support\ShortDate::indonesian($docItem['date']) }}</span>
 
                         <span class="relative z-10 h-full w-full p-2.5 flex items-end">
                             <span class="text-xs font-bold text-white leading-snug line-clamp-2">
@@ -403,11 +399,8 @@
 
                         <div class="p-5 sm:p-6 space-y-3.5">
                             <div class="space-y-1.5">
-                                <p class="text-[0.7rem] font-extrabold tracking-[0.12em] uppercase text-brand-700">
-                                    {{ __('landing.highlights.activity_preview.eyebrow') }}
-                                </p>
-                                <h3 class="text-lg sm:text-xl font-extrabold text-brand-900 leading-snug" x-text="activeItem ? activeItem.title : ''"></h3>
-                                <p class="text-xs sm:text-sm text-brand-900/80 leading-relaxed" x-text="activeItem ? activeItem.caption : ''"></p>
+                                <h3 class="min-h-[3.1rem] sm:min-h-[3.45rem] text-lg sm:text-xl font-extrabold text-brand-900 leading-snug" x-text="activeItem ? activeItem.title : ''"></h3>
+                                <p class="min-h-[3.7rem] sm:min-h-[4.3rem] text-xs sm:text-sm text-brand-900/80 leading-relaxed" x-text="activeItem ? activeItem.caption : ''"></p>
                             </div>
 
                             <div class="pt-3 border-t border-brand-200/70 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-brand-900/80">
@@ -421,7 +414,7 @@
                                 </span>
                             </div>
 
-                            <div class="pt-2.5 border-t border-brand-200/60 flex items-center justify-between gap-3">
+                            <div class="pt-2.5 border-t border-brand-200/60 min-h-[3.25rem] flex items-center justify-between gap-3">
                                 <span class="text-[0.72rem] font-medium text-brand-900/60">
                                     {{ __('landing.highlights.activity_preview.close_hint') }}
                                 </span>

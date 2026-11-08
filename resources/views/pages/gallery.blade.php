@@ -1,6 +1,5 @@
 @php
     $galleryPage = (array) __('landing.gallery_page');
-    $items = (array) ($galleryPage['items'] ?? []);
 @endphp
 
 <x-layouts.app
@@ -10,14 +9,14 @@
     <div
         x-data="{
             activeItem: null,
-            openLightbox(item) {
+            openPopover(item) {
                 this.activeItem = item;
             },
-            closeLightbox() {
+            closePopover() {
                 this.activeItem = null;
             }
         }"
-        @keydown.escape.window="closeLightbox()"
+        @keydown.escape.window="closePopover()"
         class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-12 sm:space-y-16"
     >
         <!-- Breadcrumb & Hero Section -->
@@ -45,68 +44,100 @@
             </div>
         </section>
 
-        <!-- Unified Documentation Grid (Photo, Short Description, Place & Date) -->
-        <section aria-label="Daftar dokumentasi kegiatan" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            @foreach ($items as $idx => $item)
-                @php
-                    $imgNumber = ($idx % 3) + 1;
-                    $imgPath = $item['image'] ?? "images/activity-{$imgNumber}.webp";
-                    $imgUrl = asset($imgPath) . '?v=' . (@filemtime(public_path($imgPath)) ?: 1);
-                    $lightboxData = [
-                        'src' => $imgUrl,
-                        'title' => $item['title'],
-                        'caption' => $item['caption'],
-                        'place' => $item['place'],
-                        'date' => $item['date'],
-                    ];
-                @endphp
-                <article class="bento-card bento-interactive activity-card flex flex-col overflow-hidden">
+        <!-- Photo Grid: square cards (6 per row desktop, 2 per row mobile), paginated -->
+        <section id="dokumentasi" aria-label="Daftar dokumentasi kegiatan" class="scroll-mt-28 space-y-8">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                @foreach ($photos as $item)
+                    @php
+                        $imgPath = $item['image'] ?? 'images/activity-1.webp';
+                        $imgUrl = asset($imgPath) . '?v=' . (@filemtime(public_path($imgPath)) ?: 1);
+                        $popoverPayload = [
+                            'src' => $imgUrl,
+                            'title' => $item['title'],
+                            'caption' => $item['caption'],
+                            'place' => $item['place'],
+                            'date' => $item['date'],
+                        ];
+                    @endphp
                     <button
                         type="button"
-                        @click="openLightbox(@js($lightboxData))"
-                        class="relative aspect-[16/10] w-full overflow-hidden bg-brand-100 text-left cursor-pointer group"
+                        @click="openPopover(@js($popoverPayload))"
+                        class="carousel-square-card aspect-square rounded-2xl relative overflow-hidden border border-brand-200/70 bg-brand-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-500"
                     >
                         <img
                             src="{{ $imgUrl }}"
                             alt="{{ $item['title'] }}"
-                            width="800"
-                            height="500"
-                            loading="{{ $idx < 3 ? 'eager' : 'lazy' }}"
-                            class="activity-img size-full object-cover"
+                            width="320"
+                            height="320"
+                            loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}"
+                            class="carousel-square-img absolute inset-0 size-full object-cover"
                         />
-                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-brand-900/75 px-3 py-1.5 text-xs font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                            <x-phosphor-magnifying-glass-bold class="size-3.5" aria-hidden="true" />
-                            <span>Perbesar foto</span>
+                        <span
+                            aria-hidden="true"
+                            class="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/30 to-transparent"
+                        ></span>
+
+                        <span class="carousel-date-badge">{{ \App\Support\ShortDate::indonesian($item['date']) }}</span>
+
+                        <span class="relative z-10 h-full w-full p-2.5 flex items-end">
+                            <span class="text-xs font-bold text-white leading-snug line-clamp-2">
+                                {{ $item['title'] }}
+                            </span>
                         </span>
                     </button>
+                @endforeach
+            </div>
 
-                    <div class="relative z-10 p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
-                        <div class="space-y-2.5">
-                            <h2 class="text-lg sm:text-xl font-extrabold text-brand-900 leading-snug">
-                                {{ $item['title'] }}
-                            </h2>
-                            <p class="text-sm text-brand-900/80 leading-relaxed">
-                                {{ $item['caption'] }}
-                            </p>
-                        </div>
+            @php
+                $current = $photos->currentPage();
+                $last = $photos->lastPage();
+                $pages = collect([1, $last])
+                    ->merge(range(max(1, $current - 1), min($last, $current + 1)))
+                    ->unique()
+                    ->sort()
+                    ->values();
+            @endphp
+            <nav aria-label="Paginasi galeri" class="flex flex-col items-center gap-3">
+                <ul class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                    <li>
+                        @if ($photos->onFirstPage())
+                            <span class="gallery-page-btn" aria-disabled="true">
+                                <x-phosphor-caret-left-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                            </span>
+                        @else
+                            <a href="{{ $photos->previousPageUrl() }}" rel="prev" aria-label="Halaman sebelumnya" class="gallery-page-btn">
+                                <x-phosphor-caret-left-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                            </a>
+                        @endif
+                    </li>
 
-                        <dl class="pt-3.5 border-t border-brand-200/70 grid grid-cols-1 gap-2 text-xs sm:text-sm font-semibold text-brand-900/80">
-                            <div class="flex items-center gap-2">
-                                <dt class="sr-only">Tempat</dt>
-                                <x-phosphor-map-pin-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
-                                <dd>{{ $item['place'] }}</dd>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <dt class="sr-only">Tanggal</dt>
-                                <x-phosphor-calendar-blank-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
-                                <dd>{{ $item['date'] }}</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </article>
-            @endforeach
+                    @foreach ($pages as $i => $p)
+                        @if ($i > 0 && $p - $pages[$i - 1] > 1)
+                            <li aria-hidden="true" class="px-1 text-brand-900/50 font-bold">…</li>
+                        @endif
+                        <li>
+                            @if ($p === $current)
+                                <span aria-current="page" class="gallery-page-btn is-active">{{ $p }}</span>
+                            @else
+                                <a href="{{ $photos->url($p) }}" aria-label="Halaman {{ $p }}" class="gallery-page-btn">{{ $p }}</a>
+                            @endif
+                        </li>
+                    @endforeach
+
+                    <li>
+                        @if ($photos->hasMorePages())
+                            <a href="{{ $photos->nextPageUrl() }}" rel="next" aria-label="Halaman berikutnya" class="gallery-page-btn">
+                                <x-phosphor-caret-right-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                            </a>
+                        @else
+                            <span class="gallery-page-btn" aria-disabled="true">
+                                <x-phosphor-caret-right-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                            </span>
+                        @endif
+                    </li>
+                </ul>
+            </nav>
         </section>
-
         <!-- Centralized Bottom Consultation Banner -->
         <section aria-labelledby="gallery-cta-heading" class="bento-card-purple spotlight-surface p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="relative z-10 max-w-2xl space-y-2">
@@ -136,48 +167,69 @@
             </div>
         </section>
 
-        <!-- Accessible Lightbox Modal -->
+        <!-- Detail popup (same layout as homepage carousel popover), teleported to body to sit above the sticky header -->
+        <template x-teleport="body">
         <div
             x-show="activeItem !== null"
             x-cloak
             role="dialog"
             aria-modal="true"
-            aria-label="Pratinjau foto dokumentasi"
-            class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-brand-900/75"
-            @click.self="closeLightbox()"
+            aria-label="Detail dokumentasi kegiatan"
+            @click="closePopover()"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-brand-900/65 cursor-pointer"
         >
-            <div class="glass-dropdown-panel rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl">
+            <div
+                x-show="activeItem !== null"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 scale-100"
+                x-transition:leave-end="opacity-0 scale-95"
+                class="glass-dropdown-panel rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl"
+            >
                 <div class="relative aspect-[16/10] bg-brand-900">
                     <img
                         :src="activeItem ? activeItem.src : ''"
                         :alt="activeItem ? activeItem.title : ''"
-                        class="size-full object-contain"
+                        class="size-full object-cover"
                     />
-                    <button
-                        type="button"
-                        @click="closeLightbox()"
-                        aria-label="Tutup pratinjau foto"
-                        class="absolute top-3.5 right-3.5 inline-flex size-10 items-center justify-center rounded-full bg-white/90 text-brand-900 hover:bg-white cursor-pointer"
-                    >
-                        <x-phosphor-x-bold class="size-5" aria-hidden="true" />
-                    </button>
+                    <span class="absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-full bg-white/90 text-brand-900 shadow-xs">
+                        <x-phosphor-x-bold class="size-4" aria-hidden="true" />
+                    </span>
                 </div>
 
-                <div class="p-5 sm:p-6 space-y-3">
-                    <h3 class="text-lg sm:text-xl font-extrabold text-brand-900" x-text="activeItem ? activeItem.title : ''"></h3>
-                    <p class="text-sm text-brand-900/80 leading-relaxed" x-text="activeItem ? activeItem.caption : ''"></p>
-                    <div class="pt-3 border-t border-brand-200/70 flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold text-brand-700">
+                <div class="p-5 sm:p-6 space-y-3.5">
+                    <div class="space-y-1.5">
+                        <h3 class="min-h-[3.1rem] sm:min-h-[3.45rem] text-lg sm:text-xl font-extrabold text-brand-900 leading-snug" x-text="activeItem ? activeItem.title : ''"></h3>
+                        <p class="min-h-[3.7rem] sm:min-h-[4.3rem] text-xs sm:text-sm text-brand-900/80 leading-relaxed" x-text="activeItem ? activeItem.caption : ''"></p>
+                    </div>
+
+                    <div class="pt-3 border-t border-brand-200/70 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-brand-900/80">
                         <span class="inline-flex items-center gap-1.5">
-                            <x-phosphor-map-pin-duotone class="size-4 shrink-0" aria-hidden="true" />
+                            <x-phosphor-map-pin-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
                             <span x-text="activeItem ? activeItem.place : ''"></span>
                         </span>
                         <span class="inline-flex items-center gap-1.5">
-                            <x-phosphor-calendar-blank-duotone class="size-4 shrink-0" aria-hidden="true" />
+                            <x-phosphor-calendar-blank-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
                             <span x-text="activeItem ? activeItem.date : ''"></span>
+                        </span>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-brand-200/60 min-h-[3.25rem] flex items-center justify-center">
+                        <span class="text-[0.72rem] font-medium text-brand-900/60">
+                            {{ __('landing.highlights.activity_preview.close_hint') }}
                         </span>
                     </div>
                 </div>
             </div>
         </div>
+        </template>
     </div>
 </x-layouts.app>
