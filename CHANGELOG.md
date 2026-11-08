@@ -5,6 +5,10 @@ Seluruh perubahan penting pada proyek website **PT. Halal Pro Indonesia** didoku
 ## [1.1.0] - 2026-11-08 (Multi-Page Corporate Navigation & CTA Optimization)
 
 ### Ditambahkan & Disempurnakan
+- **Galeri Dokumentasi Riil & Optimalisasi Aset Kegiatan:**
+  - Menambahkan 8 foto dokumentasi kegiatan lapangan beresolusi optimal format WebP (`public/images/foto-1.webp` s.d. `foto-8.webp`).
+  - Menyusun seluruh dokumentasi secara kronologis terstruktur (terbaru ke terlama) mulai dari Pendampingan Restoran Dapur Cangehgar (24 Sept 2026), Sosialisasi UMKM Desa Ginanjar (12 Ags 2026), audit lapangan SPPG Sawarna & Suwakan (18 Jul 2026), audit fasilitas Palabuhanratu (17 Jul 2026), hingga audit cold storage & kemasan di Cikakak (Juni 2026).
+  - Mengintegrasikan 5 kegiatan terbaru secara otomatis pada carousel interaktif beranda serta menampilkan seluruh 8 rekam jejak pada grid terpadu halaman `/galeri` dengan pratinjau lightbox.
 - **Navigasi Multi-Halaman Korporat:**
   - Halaman **Rincian Layanan (`/layanan`)**: Komparasi mendalam jalur *Self Declare* vs *Reguler*, rincian ruang lingkup & output 7 tahapan pendampingan sertifikasi halal, serta rincian persyaratan 4 layanan legalitas usaha pendukung.
   - Halaman **Galeri Dokumentasi (`/galeri`)**: Tampilan grid dokumentasi kegiatan terpadu (tanpa pemisahan kategori) yang memuat foto kegiatan, judul, deskripsi singkat, serta tempat & tanggal pelaksanaan, dilengkapi pratinjau *lightbox* aksesibel.

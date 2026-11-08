@@ -335,6 +335,14 @@
                             aria-hidden="true"
                             class="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/30 to-transparent"
                         ></span>
+
+                        <!-- Badge Tanggal Pelaksanaan di Pojok Kanan Atas -->
+                        <span class="carousel-date-badge">{{ strtr($docItem['date'], [
+                            'Januari' => 'Jan', 'Februari' => 'Feb', 'Maret' => 'Mar', 'April' => 'Apr',
+                            'Mei' => 'Mei', 'Juni' => 'Jun', 'Juli' => 'Jul', 'Agustus' => 'Agu',
+                            'September' => 'Sep', 'Oktober' => 'Okt', 'November' => 'Nov', 'Desember' => 'Des',
+                        ]) }}</span>
+
                         <span class="relative z-10 h-full w-full p-2.5 flex items-end">
                             <span class="text-xs font-bold text-white leading-snug line-clamp-2">
                                 {{ $docItem['title'] }}
@@ -420,10 +428,10 @@
                                 <a
                                     href="{{ route('gallery') }}"
                                     @click.stop
-                                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-100 hover:bg-brand-200/70 px-3.5 py-1.5 text-xs font-extrabold text-brand-700"
+                                    class="btn-outline-brand min-h-9 px-4 py-1.5 text-xs sm:text-sm"
                                 >
-                                    <span>{{ __('landing.highlights.activity_preview.popup_cta') }}</span>
-                                    <x-phosphor-arrow-right-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                                    <span>{{ __('landing.highlights.activity_preview.action') }}</span>
+                                    <x-phosphor-arrow-right-bold class="size-3.5 btn-arrow shrink-0" aria-hidden="true" />
                                 </a>
                             </div>
                         </div>
