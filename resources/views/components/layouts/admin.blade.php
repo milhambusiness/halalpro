@@ -50,34 +50,34 @@
                     </span>
                 </div>
 
-                <!-- Navigation Tabs (Center) -->
-                <nav class="hidden md:flex items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/70 p-1">
+                <!-- Navigation Tabs (Center) - Tetap Ungu Selaras Website -->
+                <nav class="hidden md:flex items-center gap-1.5 rounded-full border border-brand-200/80 bg-brand-50/60 p-1">
                     <a
                         href="{{ route('admin.dashboard', ['tab' => 'leads']) }}"
-                        class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all {{ $activeTab === 'leads' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-white/80' }}"
+                        class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all {{ $activeTab === 'leads' ? 'bg-brand-700 text-white shadow-xs' : 'text-brand-900/70 hover:text-brand-900 hover:bg-white/60' }}"
                     >
                         <x-phosphor-users-duotone class="size-4" aria-hidden="true" />
                         <span>Data Leads & WhatsApp</span>
                     </a>
                     <a
                         href="{{ route('admin.dashboard', ['tab' => 'gallery']) }}"
-                        class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all {{ $activeTab === 'gallery' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-white/80' }}"
+                        class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all {{ $activeTab === 'gallery' ? 'bg-brand-700 text-white shadow-xs' : 'text-brand-900/70 hover:text-brand-900 hover:bg-white/60' }}"
                     >
                         <x-phosphor-images-duotone class="size-4" aria-hidden="true" />
                         <span>Kelola Galeri Kegiatan</span>
                     </a>
                 </nav>
 
-                <!-- Actions Right (View Site + Red Logout Button) -->
+                <!-- Actions Right (View Site Ungu + Red Logout Button) -->
                 <div class="flex items-center gap-2.5">
                     <a
                         href="{{ route('home') }}"
                         target="_blank"
                         rel="noopener"
-                        class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-slate-700 transition-colors shadow-2xs"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-white hover:border-brand-400 hover:text-brand-950 px-3.5 py-1.5 text-xs font-bold text-brand-800 transition-colors shadow-2xs"
                     >
                         <span>Lihat Website</span>
-                        <x-phosphor-arrow-square-out-bold class="size-3.5 text-slate-500" aria-hidden="true" />
+                        <x-phosphor-arrow-square-out-bold class="size-3.5 text-brand-600" aria-hidden="true" />
                     </a>
 
                     <form method="POST" action="{{ route('admin.logout') }}">
@@ -94,17 +94,17 @@
             </div>
 
             <!-- Mobile Navigation Tabs (Row Below) -->
-            <div class="flex md:hidden border-t border-slate-200/60 py-2 gap-2 overflow-x-auto">
+            <div class="flex md:hidden border-t border-brand-200/50 py-2 gap-2 overflow-x-auto">
                 <a
                     href="{{ route('admin.dashboard', ['tab' => 'leads']) }}"
-                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold {{ $activeTab === 'leads' ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700' }}"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold {{ $activeTab === 'leads' ? 'bg-brand-700 text-white shadow-xs' : 'bg-brand-100 text-brand-900' }}"
                 >
                     <x-phosphor-users-duotone class="size-3.5" aria-hidden="true" />
                     <span>Data Leads</span>
                 </a>
                 <a
                     href="{{ route('admin.dashboard', ['tab' => 'gallery']) }}"
-                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold {{ $activeTab === 'gallery' ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700' }}"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold {{ $activeTab === 'gallery' ? 'bg-brand-700 text-white shadow-xs' : 'bg-brand-100 text-brand-900' }}"
                 >
                     <x-phosphor-images-duotone class="size-3.5" aria-hidden="true" />
                     <span>Kelola Galeri Kegiatan</span>

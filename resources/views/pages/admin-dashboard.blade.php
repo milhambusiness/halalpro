@@ -22,39 +22,33 @@
                         class="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 hover:bg-emerald-600 hover:text-white px-4 py-2.5 text-sm font-bold text-emerald-800 transition-all shadow-2xs cursor-pointer"
                     >
                         <x-phosphor-file-text-duotone class="size-5 shrink-0" aria-hidden="true" />
-                        <span>Ekspor CSV Lead</span>
+                        <span>Ekspor CSV</span>
                     </a>
                 </div>
             </div>
 
-            <!-- KPI Bento Cards -->
+            <!-- KPI Bento Cards (Judul Tetap Ungu Selaras Website) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <!-- Card 1: Total Interaksi / Klik with WA & Form breakdown -->
+                <!-- Card 1: Total Klik -->
                 <div class="bento-card p-6 flex flex-col justify-between gap-3 shadow-xs">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                            Total Interaksi / Klik
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">
+                            Total Klik
                         </p>
                         <p class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-1">
-                            {{ number_format($totalWaClicks + $totalLeads) }}
+                            {{ number_format($totalWaClicks) }}
                         </p>
                     </div>
-                    <div class="pt-3 border-t border-brand-200/60 grid grid-cols-2 gap-2 text-xs">
-                        <div class="flex items-center gap-1.5 text-emerald-700 font-bold" title="Total Klik Tombol WhatsApp">
-                            <x-phosphor-whatsapp-logo-fill class="size-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                            <span>WA: {{ number_format($totalWaClicks) }}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5 text-blue-700 font-bold border-l border-brand-200/60 pl-2.5" title="Total Formulir Konsultasi Masuk">
-                            <x-phosphor-notepad-duotone class="size-4 shrink-0 text-blue-600" aria-hidden="true" />
-                            <span>Form: {{ number_format($totalLeads) }}</span>
-                        </div>
+                    <div class="pt-3 border-t border-brand-200/60 text-xs text-brand-900/65 font-medium flex items-center gap-1.5">
+                        <x-phosphor-cursor-click-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
+                        <span>Akumulasi klik tombol WhatsApp</span>
                     </div>
                 </div>
 
                 <!-- Card 2: Lead 7 Hari Terakhir -->
                 <div class="bento-card p-6 flex flex-col justify-between gap-3 shadow-xs">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">
                             Lead 7 Hari Terakhir
                         </p>
                         <p class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-1">
@@ -62,7 +56,7 @@
                         </p>
                     </div>
                     <div class="pt-3 border-t border-brand-200/60 text-xs text-brand-900/65 font-medium flex items-center gap-1.5">
-                        <x-phosphor-clock-duotone class="size-4 text-brand-600 shrink-0" aria-hidden="true" />
+                        <x-phosphor-clock-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
                         <span>Prospek konsultasi baru masuk minggu ini</span>
                     </div>
                 </div>
@@ -70,7 +64,7 @@
                 <!-- Card 3: Dokumentasi Kegiatan -->
                 <div class="bento-card p-6 flex flex-col justify-between gap-3 shadow-xs">
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">
                             Dokumentasi Terdaftar
                         </p>
                         <p class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-1">
@@ -81,7 +75,7 @@
                         <span class="text-brand-900/65">Tampil di galeri publik</span>
                         <a
                             href="{{ route('admin.dashboard', ['tab' => 'gallery']) }}"
-                            class="text-blue-700 hover:text-blue-900 font-bold inline-flex items-center gap-1 underline"
+                            class="text-brand-700 hover:text-brand-900 font-bold inline-flex items-center gap-1 underline"
                         >
                             <span>Kelola</span>
                             <x-phosphor-arrow-right-bold class="size-3" aria-hidden="true" />
@@ -120,7 +114,7 @@
 
                     <button
                         type="submit"
-                        class="min-h-11 rounded-full bg-slate-900 hover:bg-slate-800 px-5 text-sm font-bold text-white cursor-pointer transition-colors shadow-xs"
+                        class="min-h-11 rounded-full bg-brand-700 hover:bg-brand-800 px-5 text-sm font-bold text-white cursor-pointer transition-colors shadow-xs"
                     >
                         Terapkan Filter
                     </button>
@@ -531,33 +525,34 @@
                                             </span>
                                         </td>
 
-                                        <!-- Aksi (Preview + Delete) -->
+                                        <!-- Aksi (Pratinjau & Hapus Dibuat Vertikal Simetris) -->
                                         <td class="py-3.5 pr-4 text-right whitespace-nowrap">
-                                            <div class="inline-flex items-center gap-1.5">
+                                            <div class="inline-flex flex-col items-end gap-1.5">
                                                 <button
                                                     type="button"
                                                     @click="openPreview(@js($popoverPayload))"
-                                                    class="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 hover:bg-blue-600 hover:text-white px-2.5 py-1 text-xs font-bold text-blue-700 transition-all cursor-pointer shadow-2xs"
+                                                    class="w-22 sm:w-24 inline-flex items-center justify-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 hover:bg-blue-600 hover:text-white px-2.5 py-1 text-xs font-bold text-blue-700 transition-all cursor-pointer shadow-2xs"
                                                     title="Lihat Popup Pratinjau"
                                                 >
                                                     <x-phosphor-eye-duotone class="size-3.5" aria-hidden="true" />
-                                                    <span class="hidden sm:inline">Pratinjau</span>
+                                                    <span>Pratinjau</span>
                                                 </button>
 
                                                 <form
                                                     method="POST"
                                                     action="{{ route('admin.activities.destroy', $act) }}"
                                                     onsubmit="return confirm('Apakah Anda yakin ingin menghapus kegiatan \'{{ addslashes($act->title) }}\' ini dari galeri?')"
+                                                    class="w-22 sm:w-24"
                                                 >
                                                     @csrf
                                                     @method('DELETE')
                                                     <button
                                                         type="submit"
-                                                        class="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 hover:bg-rose-600 hover:text-white px-2.5 py-1 text-xs font-bold text-rose-700 transition-all cursor-pointer shadow-2xs"
+                                                        class="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 hover:bg-rose-600 hover:text-white px-2.5 py-1 text-xs font-bold text-rose-700 transition-all cursor-pointer shadow-2xs"
                                                         title="Hapus dokumentasi ini"
                                                     >
                                                         <x-phosphor-trash-duotone class="size-3.5" aria-hidden="true" />
-                                                        <span class="hidden sm:inline">Hapus</span>
+                                                        <span>Hapus</span>
                                                     </button>
                                                 </form>
                                             </div>
