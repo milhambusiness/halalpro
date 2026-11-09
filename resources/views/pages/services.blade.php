@@ -1,9 +1,9 @@
 @php
     $servicesPage = (array) __('landing.services_page');
-    $selfDeclare = (array) __('landing.schemes.self_declare');
     $reguler = (array) __('landing.schemes.reguler');
-    $selfDetails = (array) ($servicesPage['self_declare_details'] ?? []);
+    $selfDeclare = (array) __('landing.schemes.self_declare');
     $regulerDetails = (array) ($servicesPage['reguler_details'] ?? []);
+    $selfDetails = (array) ($servicesPage['self_declare_details'] ?? []);
     $halalServices = (array) __('landing.services.items');
     $otherServices = (array) __('landing.other_services.items');
 @endphp
@@ -65,73 +65,10 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-                <!-- JALUR 1: Self Declare -->
-                <article
-                    id="skema-self-declare"
-                    class="bento-card bento-interactive spotlight-surface reveal-item reveal-slide-left p-6 sm:p-8 flex flex-col justify-between gap-6 scroll-mt-28"
-                >
-                    <div class="relative z-10 space-y-5">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <p class="text-xs font-extrabold tracking-[0.12em] uppercase text-brand-700">
-                                    {{ $selfDeclare['badge'] }}
-                                </p>
-                                <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold text-brand-900">
-                                    {{ $selfDeclare['title'] }}
-                                </h3>
-                            </div>
-                            <x-icon-morph name="storefront" size-class="size-10 sm:size-12 shrink-0" />
-                        </div>
-
-                        <p class="text-sm sm:text-base text-brand-900/80 leading-relaxed">
-                            {{ $selfDeclare['summary'] }}
-                        </p>
-
-                        <dl class="space-y-3 pt-3 border-t border-brand-200/70 text-sm">
-                            <div>
-                                <dt class="font-extrabold text-brand-900">Skala Usaha</dt>
-                                <dd class="text-brand-900/80 mt-0.5">{{ $selfDetails['scale'] }}</dd>
-                            </div>
-                            <div>
-                                <dt class="font-extrabold text-brand-900">Kriteria Bahan Baku</dt>
-                                <dd class="text-brand-900/80 mt-0.5">{{ $selfDetails['materials'] }}</dd>
-                            </div>
-                            <div>
-                                <dt class="font-extrabold text-brand-900">Proses Produksi & Verifikasi</dt>
-                                <dd class="text-brand-900/80 mt-0.5">{{ $selfDetails['verification'] }}</dd>
-                            </div>
-                        </dl>
-
-                        <div class="pt-3 border-t border-brand-200/70 space-y-2">
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">
-                                Dokumen yang Disiapkan:
-                            </p>
-                            <ul class="space-y-1.5 text-xs sm:text-sm text-brand-900/85">
-                                @foreach (($selfDetails['documents'] ?? []) as $doc)
-                                    <li class="flex items-start gap-2">
-                                        <x-phosphor-check-circle-fill class="size-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
-                                        <span>{{ $doc }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 pt-4 border-t border-brand-200/70">
-                        <a
-                            href="{{ route('home') }}#penawaran"
-                            class="btn-outline-brand w-full sm:w-auto px-5 py-2.5 text-sm"
-                        >
-                            <span>Ajukan Pendampingan Self Declare</span>
-                            <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                        </a>
-                    </div>
-                </article>
-
-                <!-- JALUR 2: Reguler -->
+                <!-- JALUR 1: Reguler -->
                 <article
                     id="skema-reguler"
-                    class="bento-card-purple bento-interactive spotlight-surface reveal-item reveal-slide-right stagger-1 p-6 sm:p-8 flex flex-col justify-between gap-6 scroll-mt-28"
+                    class="bento-card-purple bento-interactive spotlight-surface reveal-item reveal-slide-left p-6 sm:p-8 flex flex-col justify-between gap-6 scroll-mt-28"
                 >
                     <div class="relative z-10 space-y-5">
                         <div class="flex items-start justify-between gap-3">
@@ -191,6 +128,69 @@
                             class="btn-outline-light w-full sm:w-auto px-5 py-2.5 text-sm"
                         >
                             <span>Ajukan Pendampingan Reguler</span>
+                            <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
+                        </a>
+                    </div>
+                </article>
+
+                <!-- JALUR 2: Self Declare -->
+                <article
+                    id="skema-self-declare"
+                    class="bento-card bento-interactive spotlight-surface reveal-item reveal-slide-right stagger-1 p-6 sm:p-8 flex flex-col justify-between gap-6 scroll-mt-28"
+                >
+                    <div class="relative z-10 space-y-5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-extrabold tracking-[0.12em] uppercase text-brand-700">
+                                    {{ $selfDeclare['badge'] }}
+                                </p>
+                                <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold text-brand-900">
+                                    {{ $selfDeclare['title'] }}
+                                </h3>
+                            </div>
+                            <x-icon-morph name="storefront" size-class="size-10 sm:size-12 shrink-0" />
+                        </div>
+
+                        <p class="text-sm sm:text-base text-brand-900/80 leading-relaxed">
+                            {{ $selfDeclare['summary'] }}
+                        </p>
+
+                        <dl class="space-y-3 pt-3 border-t border-brand-200/70 text-sm">
+                            <div>
+                                <dt class="font-extrabold text-brand-900">Skala Usaha</dt>
+                                <dd class="text-brand-900/80 mt-0.5">{{ $selfDetails['scale'] }}</dd>
+                            </div>
+                            <div>
+                                <dt class="font-extrabold text-brand-900">Kriteria Bahan Baku</dt>
+                                <dd class="text-brand-900/80 mt-0.5">{{ $selfDetails['materials'] }}</dd>
+                            </div>
+                            <div>
+                                <dt class="font-extrabold text-brand-900">Proses Produksi & Verifikasi</dt>
+                                <dd class="text-brand-900/80 mt-0.5">{{ $selfDetails['verification'] }}</dd>
+                            </div>
+                        </dl>
+
+                        <div class="pt-3 border-t border-brand-200/70 space-y-2">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">
+                                Dokumen yang Disiapkan:
+                            </p>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-brand-900/85">
+                                @foreach (($selfDetails['documents'] ?? []) as $doc)
+                                    <li class="flex items-start gap-2">
+                                        <x-phosphor-check-circle-fill class="size-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>{{ $doc }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 pt-4 border-t border-brand-200/70">
+                        <a
+                            href="{{ route('home') }}#penawaran"
+                            class="btn-outline-brand w-full sm:w-auto px-5 py-2.5 text-sm"
+                        >
+                            <span>Ajukan Pendampingan Self Declare</span>
                             <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
                         </a>
                     </div>

@@ -1,6 +1,6 @@
 @php
-    $selfDeclare = (array) __('landing.schemes.self_declare');
     $reguler = (array) __('landing.schemes.reguler');
+    $selfDeclare = (array) __('landing.schemes.self_declare');
 @endphp
 
 <section aria-labelledby="hero-heading" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8">
@@ -55,88 +55,14 @@
             </div>
         </div>
 
-        <!-- Stacked Scheme Bento Cards: Self Declare & Reguler (5 columns on desktop, Mockup Page 1 & 4) -->
+        <!-- Stacked Scheme Bento Cards: Reguler (Jalur 1) & Self Declare (Jalur 2) (5 columns on desktop) -->
         <div
             id="jalur"
             x-data="schemeExplorer"
             @check-schemes.window="triggerSpotlight()"
             class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-5 scroll-mt-24 reveal-item reveal-slide-right stagger-1"
         >
-            <!-- JALUR 1: Self Declare -->
-            <div
-                :class="{ 'is-scheme-highlighted': pulseSelf }"
-                class="scheme-card-stage col-span-1"
-            >
-                <div class="scheme-aura-glow" aria-hidden="true"></div>
-                <div class="scheme-light-line" aria-hidden="true"></div>
-
-                <article class="h-full bento-card bento-interactive spotlight-surface p-5 sm:p-7 flex flex-col justify-between">
-                    <div class="scheme-surface-sheen" aria-hidden="true"></div>
-
-                    <div class="relative z-10">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <p class="text-[0.7rem] sm:text-xs font-extrabold tracking-[0.12em] uppercase text-brand-700">
-                                    {{ $selfDeclare['badge'] }}
-                                </p>
-                                <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-brand-900">
-                                    {{ $selfDeclare['title'] }}
-                                </h2>
-                            </div>
-                            <x-icon-morph name="storefront" size-class="size-8 sm:size-10 shrink-0" />
-                        </div>
-
-                        <p class="mt-2.5 hidden sm:block text-sm sm:text-base text-brand-900/80 leading-relaxed">
-                            {{ $selfDeclare['summary'] }}
-                        </p>
-                        <p class="mt-2 sm:hidden text-xs text-brand-900/80 leading-relaxed">
-                            {{ $selfDeclare['mobile_summary'] }}
-                        </p>
-                    </div>
-
-                    <!-- Interactive Expandable Criteria (PRD 7.1 Kartu Jalur) -->
-                    <div class="relative z-10 mt-4 pt-3 border-t border-brand-200/60">
-                        <button
-                            type="button"
-                            @click="openSelf = !openSelf"
-                            :aria-expanded="openSelf ? 'true' : 'false'"
-                            aria-controls="scheme-panel-self-declare"
-                            class="min-h-11 w-full flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-bold text-brand-700 cursor-pointer"
-                        >
-                            <span x-text="openSelf ? 'Tutup syarat singkat' : 'Lihat syarat singkat'">Lihat syarat singkat</span>
-                            <span class="caret-rotate inline-flex shrink-0" :class="{ 'is-open': openSelf }">
-                                <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
-                            </span>
-                        </button>
-
-                        <div
-                            id="scheme-panel-self-declare"
-                            x-show="openSelf"
-                            x-collapse
-                            x-cloak
-                            class="pt-2 space-y-3"
-                        >
-                            <ul class="space-y-1.5 text-xs sm:text-sm text-brand-900/85">
-                                @foreach ($selfDeclare['criteria'] as $criterion)
-                                    <li class="flex items-start gap-2">
-                                        <x-phosphor-check-circle-fill class="size-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
-                                        <span>{{ $criterion }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                            <a
-                                href="{{ route('services') }}#skema-self-declare"
-                                class="inline-flex items-center gap-1.5 min-h-11 text-xs sm:text-sm font-extrabold text-brand-700 hover:text-brand-500 underline decoration-brand-300 underline-offset-4"
-                            >
-                                <span>{{ $selfDeclare['cta'] }}</span>
-                                <x-phosphor-arrow-right-bold class="size-4 shrink-0" aria-hidden="true" />
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <!-- JALUR 2: Reguler (Rich Purple Card, Mockup Page 1 & 4) -->
+            <!-- JALUR 1: Reguler (Rich Purple Card, Mockup Page 1 & 4) -->
             <div
                 :class="{ 'is-scheme-highlighted': pulseReguler }"
                 class="scheme-card-stage scheme-card-stage-purple col-span-1"
@@ -207,6 +133,80 @@
                                 class="inline-flex items-center gap-1.5 min-h-11 text-xs sm:text-sm font-extrabold text-white underline decoration-brand-200 underline-offset-4"
                             >
                                 <span>{{ $reguler['cta'] }}</span>
+                                <x-phosphor-arrow-right-bold class="size-4 shrink-0" aria-hidden="true" />
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- JALUR 2: Self Declare -->
+            <div
+                :class="{ 'is-scheme-highlighted': pulseSelf }"
+                class="scheme-card-stage col-span-1"
+            >
+                <div class="scheme-aura-glow" aria-hidden="true"></div>
+                <div class="scheme-light-line" aria-hidden="true"></div>
+
+                <article class="h-full bento-card bento-interactive spotlight-surface p-5 sm:p-7 flex flex-col justify-between">
+                    <div class="scheme-surface-sheen" aria-hidden="true"></div>
+
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="text-[0.7rem] sm:text-xs font-extrabold tracking-[0.12em] uppercase text-brand-700">
+                                    {{ $selfDeclare['badge'] }}
+                                </p>
+                                <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-brand-900">
+                                    {{ $selfDeclare['title'] }}
+                                </h2>
+                            </div>
+                            <x-icon-morph name="storefront" size-class="size-8 sm:size-10 shrink-0" />
+                        </div>
+
+                        <p class="mt-2.5 hidden sm:block text-sm sm:text-base text-brand-900/80 leading-relaxed">
+                            {{ $selfDeclare['summary'] }}
+                        </p>
+                        <p class="mt-2 sm:hidden text-xs text-brand-900/80 leading-relaxed">
+                            {{ $selfDeclare['mobile_summary'] }}
+                        </p>
+                    </div>
+
+                    <!-- Interactive Expandable Criteria (PRD 7.1 Kartu Jalur) -->
+                    <div class="relative z-10 mt-4 pt-3 border-t border-brand-200/60">
+                        <button
+                            type="button"
+                            @click="openSelf = !openSelf"
+                            :aria-expanded="openSelf ? 'true' : 'false'"
+                            aria-controls="scheme-panel-self-declare"
+                            class="min-h-11 w-full flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-bold text-brand-700 cursor-pointer"
+                        >
+                            <span x-text="openSelf ? 'Tutup syarat singkat' : 'Lihat syarat singkat'">Lihat syarat singkat</span>
+                            <span class="caret-rotate inline-flex shrink-0" :class="{ 'is-open': openSelf }">
+                                <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
+                            </span>
+                        </button>
+
+                        <div
+                            id="scheme-panel-self-declare"
+                            x-show="openSelf"
+                            x-collapse
+                            x-cloak
+                            class="pt-2 space-y-3"
+                        >
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-brand-900/85">
+                                @foreach ($selfDeclare['criteria'] as $criterion)
+                                    <li class="flex items-start gap-2">
+                                        <x-phosphor-check-circle-fill class="size-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
+                                        <span>{{ $criterion }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            <a
+                                href="{{ route('services') }}#skema-self-declare"
+                                class="inline-flex items-center gap-1.5 min-h-11 text-xs sm:text-sm font-extrabold text-brand-700 hover:text-brand-500 underline decoration-brand-300 underline-offset-4"
+                            >
+                                <span>{{ $selfDeclare['cta'] }}</span>
                                 <x-phosphor-arrow-right-bold class="size-4 shrink-0" aria-hidden="true" />
                             </a>
                         </div>

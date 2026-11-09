@@ -41,22 +41,8 @@ return [
     ],
 
     'schemes' => [
-        'self_declare' => [
-            'badge' => 'JALUR 1',
-            'title' => 'Self Declare',
-            'summary' => 'Untuk usaha mikro dan kecil dengan bahan dan proses sederhana, tanpa audit LPH.',
-            'mobile_summary' => 'Usaha mikro dan kecil, proses sederhana.',
-            'icon' => 'storefront',
-            'criteria_label' => 'Kriteria utama jalur Self Declare:',
-            'criteria' => [
-                'Pelaku Usaha Mikro dan Kecil (UMK) dengan NIB aktif.',
-                'Bahan baku sudah dipastikan kehalalannya dan tidak berisiko kritis.',
-                'Proses produksi sederhana, manual/semi-otomatis, dan terverifikasi P3H.',
-            ],
-            'cta' => 'Pelajari syarat jalur Self Declare',
-        ],
         'reguler' => [
-            'badge' => 'JALUR 2',
+            'badge' => 'JALUR 1',
             'title' => 'Reguler',
             'summary' => 'Untuk usaha menengah dan besar atau proses kompleks, melalui audit LPH dan sidang fatwa.',
             'mobile_summary' => 'Melalui audit LPH dan sidang fatwa.',
@@ -68,6 +54,20 @@ return [
                 'Pemeriksaan dokumen dan pengujian/audit lapangan dilakukan bersama LPH pilihan.',
             ],
             'cta' => 'Pelajari prosedur jalur Reguler',
+        ],
+        'self_declare' => [
+            'badge' => 'JALUR 2',
+            'title' => 'Self Declare',
+            'summary' => 'Untuk usaha mikro dan kecil dengan bahan dan proses sederhana, tanpa audit LPH.',
+            'mobile_summary' => 'Usaha mikro dan kecil, proses sederhana.',
+            'icon' => 'storefront',
+            'criteria_label' => 'Kriteria utama jalur Self Declare:',
+            'criteria' => [
+                'Pelaku Usaha Mikro dan Kecil (UMK) dengan NIB aktif.',
+                'Bahan baku sudah dipastikan kehalalannya dan tidak berisiko kritis.',
+                'Proses produksi sederhana, manual/semi-otomatis, dan terverifikasi P3H.',
+            ],
+            'cta' => 'Pelajari syarat jalur Self Declare',
         ],
     ],
 
@@ -426,8 +426,8 @@ return [
         ],
         'scheme_options' => [
             'Belum tahu' => 'Belum tahu',
-            'Self Declare' => 'Self Declare',
             'Reguler' => 'Reguler',
+            'Self Declare' => 'Self Declare',
         ],
         'submit' => 'Kirim & buka WhatsApp',
         'submit_mobile_cta' => 'Isi form & buka WhatsApp',
@@ -493,7 +493,7 @@ return [
         'title' => 'Panduan lengkap pendampingan sertifikasi halal & legalitas usaha',
         'subtitle' => 'Pelajari perbandingan skema pengajuan, ruang lingkup pekerjaan teknis di setiap tahapan, serta dokumen prasyarat sebelum memulai konsultasi.',
         'comparison_eyebrow' => 'PERBANDINGAN JALUR SERTIFIKASI',
-        'comparison_title' => 'Memilih antara jalur Self Declare dan Reguler',
+        'comparison_title' => 'Memilih antara jalur Reguler dan Self Declare',
         'comparison_note' => 'Penentuan jalur mengacu pada kriteria regulasi penyelenggaraan jaminan produk halal berdasarkan profil usaha, tingkat risiko bahan, dan proses produksi.',
         'self_declare_details' => [
             'scale' => 'Usaha Mikro dan Kecil (UMK) dengan modal usaha sesuai ketentuan PP perizinan berusaha.',
