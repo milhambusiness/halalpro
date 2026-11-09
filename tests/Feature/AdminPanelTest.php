@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\AdminController;
 use App\Models\Activity;
 use App\Models\Lead;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -123,5 +124,40 @@ class AdminPanelTest extends TestCase
         $deleteResponse->assertSessionHas('status', 'Dokumentasi kegiatan berhasil dihapus.');
 
         $this->assertNull(Activity::query()->find($activity->id));
+    }
+
+    public function test_gallery_activities_table_paginates_at_18_items_per_page(): void
+    {
+        $this->assertSame(18, AdminController::ACTIVITIES_PER_PAGE);
+
+        $this->post('/admin/login', [
+            'email' => config('halalpro.admin_email'),
+            'password' => config('halalpro.admin_password'),
+        ])->assertRedirect(route('admin.dashboard'));
+
+        // Seed up to 22 activities
+        $currentCount = Activity::query()->count();
+        $targetCount = 22;
+        for ($i = $currentCount + 1; $i <= $targetCount; $i++) {
+            Activity::query()->create([
+                'title' => "Kegiatan Lapangan #{$i}",
+                'place' => 'Sukabumi, Jawa Barat',
+                'activity_date' => '2026-11-09',
+                'caption' => "Deskripsi pengawasan halal kegiatan nomor {$i}.",
+                'image_path' => 'images/foto-1.webp',
+                'is_active' => true,
+                'sort_order' => 0,
+            ]);
+        }
+
+        $page1 = $this->get('/admin?tab=gallery');
+        $page1->assertOk();
+        $page1->assertSee('Kegiatan Lapangan #22');
+        $page1->assertSee('act_page=2', false);
+        $page1->assertSee('tab=gallery', false);
+
+        $page2 = $this->get('/admin?tab=gallery&act_page=2');
+        $page2->assertOk();
+        $page2->assertSee('Tabel Dokumentasi Kegiatan');
     }
 }

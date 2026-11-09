@@ -59,6 +59,8 @@ class AdminController extends Controller
         return redirect()->route('admin.login');
     }
 
+    public const ACTIVITIES_PER_PAGE = 18;
+
     public function dashboard(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
@@ -88,7 +90,8 @@ class AdminController extends Controller
 
         $activities = Activity::query()
             ->orderByDesc('id')
-            ->paginate(12, ['*'], 'act_page')
+            ->paginate(self::ACTIVITIES_PER_PAGE, ['*'], 'act_page')
+            ->appends(['tab' => 'gallery'])
             ->withQueryString();
 
         $activeTab = (string) $request->query('tab', 'leads');
