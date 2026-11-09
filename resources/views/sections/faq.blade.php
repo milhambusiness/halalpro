@@ -8,7 +8,7 @@
     class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 scroll-mt-24"
 >
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <div class="lg:col-span-4 space-y-2">
+        <div class="lg:col-span-4 space-y-2 reveal-item reveal-slide-left">
             <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
                 {{ __('landing.faq.eyebrow') }}
             </p>
@@ -17,7 +17,7 @@
             </h2>
         </div>
 
-        <div x-data="{ activeFaq: 0 }" class="lg:col-span-8 space-y-3">
+        <div x-data="{ activeFaq: 0 }" class="lg:col-span-8 space-y-3 reveal-item reveal-slide-right stagger-1">
             @foreach ($faqs as $index => $faq)
                 <div class="bento-card overflow-hidden">
                     <h3>

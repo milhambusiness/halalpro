@@ -22,7 +22,7 @@
                 $spanClass = $index < 2 ? 'sm:col-span-1 md:col-span-3' : 'sm:col-span-1 md:col-span-2';
                 $staggerClass = 'stagger-' . (($index % 5) + 1);
             @endphp
-            <article class="{{ $spanClass }} bento-card bento-interactive spotlight-surface reveal-item {{ $staggerClass }} p-4 sm:p-6 lg:p-7 space-y-3">
+            <article class="{{ $spanClass }} bento-card bento-interactive spotlight-surface reveal-item reveal-scale {{ $staggerClass }} p-4 sm:p-6 lg:p-7 space-y-3">
                 <div class="relative z-10 flex items-center gap-3">
                     <x-icon-morph :name="$adv['icon']" size-class="size-7 sm:size-8 shrink-0 text-brand-700" />
                     <h3 class="text-base sm:text-lg font-extrabold text-brand-900 leading-snug">

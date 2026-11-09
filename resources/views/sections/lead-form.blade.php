@@ -10,7 +10,7 @@
     class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-12 scroll-mt-24"
 >
     <!-- Section Header -->
-    <div class="max-w-3xl space-y-2 mb-7 sm:mb-9">
+    <div class="max-w-3xl space-y-2 mb-7 sm:mb-9 reveal-item reveal-card">
         <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
             {{ __('landing.form.eyebrow') }}
         </p>
@@ -24,7 +24,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
         <!-- Left Purple Value & Motivation Card (5 columns, Engaging & Clean) -->
-        <div class="lg:col-span-5 bento-card-purple spotlight-surface p-7 sm:p-10 flex flex-col justify-between gap-6 shadow-xl">
+        <div class="lg:col-span-5 bento-card-purple spotlight-surface p-7 sm:p-10 flex flex-col justify-between gap-6 shadow-xl reveal-item reveal-slide-left">
             <div class="relative z-10 space-y-3">
                 <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                     {{ __('landing.form.callout_title') }}
@@ -55,7 +55,7 @@
         </div>
 
         <!-- Right Lead Form Bento Card (7 columns, FR-03..FR-08, FR-18) -->
-        <div class="lg:col-span-7 bento-card p-6 sm:p-8 shadow-xl border border-brand-200/70">
+        <div class="lg:col-span-7 bento-card p-6 sm:p-8 shadow-xl border border-brand-200/70 reveal-item reveal-slide-right stagger-1">
             @if ($errors->any())
                 <div role="alert" class="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
                     <div class="flex items-start gap-2.5">

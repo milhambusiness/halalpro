@@ -954,20 +954,73 @@ body {
     transform: scale(1.05);
 }
 
-/* Scroll-reveal (progressive enhancement: visible by default when JS disabled!) */
+/* Kinetic Scroll-Reveal (Progressive enhancement: fully visible if JS disabled) */
+:root {
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-hero: 650ms;
+    --dur-card: 520ms;
+    --dur-pop: 460ms;
+}
+
+html.js-ready .reveal-item {
+    transition: opacity var(--dur-card) var(--ease-spring),
+                transform var(--dur-card) var(--ease-spring),
+                filter var(--dur-card) var(--ease-spring);
+    transition-delay: var(--stagger-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+/* Base unrevealed state (Vertical rise on mobile) */
 html.js-ready .reveal-item:not(.is-revealed) {
     opacity: 0;
     transform: translateY(18px);
 }
 
-html.js-ready .reveal-item {
-    transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
-    transition-delay: var(--stagger-delay, 0ms);
-}
-
 html.js-ready .reveal-item.is-revealed {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(0, 0) scale(1);
+    filter: none;
+}
+
+/* Variant 1: Hero Banner (Soft Scale + Subtle Blur Dissolve) */
+html.js-ready .reveal-hero {
+    transition-duration: var(--dur-hero);
+}
+html.js-ready .reveal-hero:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+    filter: blur(4px);
+}
+
+/* Variant 2: Lateral Drift Kiri (Mobile: vertical, Desktop: slide from left) */
+@media (min-width: 1024px) {
+    html.js-ready .reveal-slide-left:not(.is-revealed) {
+        opacity: 0;
+        transform: translate(-22px, 8px);
+    }
+}
+
+/* Variant 3: Lateral Drift Kanan (Mobile: vertical, Desktop: slide from right) */
+@media (min-width: 1024px) {
+    html.js-ready .reveal-slide-right:not(.is-revealed) {
+        opacity: 0;
+        transform: translate(22px, 8px);
+    }
+}
+
+/* Variant 4: Elastic Scale Pop (For photos, badges, compact cards) */
+html.js-ready .reveal-scale {
+    transition-duration: var(--dur-pop);
+}
+html.js-ready .reveal-scale:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+}
+
+/* Variant 5: Standard Card Float */
+html.js-ready .reveal-card:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(20px);
 }
 
 /* Stagger index utility classes (no inline styles!) */
@@ -1297,9 +1350,15 @@ a.gallery-page-btn:hover {
         opacity: 1 !important;
     }
 
-    html.js-ready .reveal-item:not(.is-revealed) {
+    html.js-ready .reveal-item:not(.is-revealed),
+    html.js-ready .reveal-hero:not(.is-revealed),
+    html.js-ready .reveal-scale:not(.is-revealed),
+    html.js-ready .reveal-card:not(.is-revealed),
+    html.js-ready .reveal-slide-left:not(.is-revealed),
+    html.js-ready .reveal-slide-right:not(.is-revealed) {
         opacity: 1 !important;
         transform: none !important;
+        filter: none !important;
     }
 
     .bento-interactive:hover,

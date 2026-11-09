@@ -6,7 +6,7 @@
 <section aria-labelledby="hero-heading" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         <!-- Main Hero Bento Card: Purple Duotone Photo (7 columns on desktop, Opsi C) -->
-        <div class="lg:col-span-7 bento-card-duotone spotlight-surface p-6 sm:p-10 lg:p-11 flex flex-col justify-between">
+        <div class="lg:col-span-7 bento-card-duotone spotlight-surface reveal-item reveal-slide-left p-6 sm:p-10 lg:p-11 flex flex-col justify-between">
             <img
                 src="{{ asset('images/hero-bg.webp') }}?v={{ @filemtime(public_path('images/hero-bg.webp')) ?: 1 }}"
                 alt=""
@@ -60,7 +60,7 @@
             id="jalur"
             x-data="schemeExplorer"
             @check-schemes.window="triggerSpotlight()"
-            class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-5 scroll-mt-24"
+            class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-5 scroll-mt-24 reveal-item reveal-slide-right stagger-1"
         >
             <!-- JALUR 1: Self Declare -->
             <div
@@ -216,7 +216,7 @@
         </div>
 
         <!-- Bottom Row Bento Cards: Unified Kewajiban & Pendampingan (8 cols, width of two former cards) + Aktivitas Terbaru Carousel (4 cols) -->
-        <article class="lg:col-span-8 bento-card reveal-item stagger-1 p-5 sm:p-7 flex flex-col justify-between">
+        <article class="lg:col-span-8 bento-card reveal-item reveal-slide-left stagger-1 p-5 sm:p-7 flex flex-col justify-between">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7 h-full">
                 <!-- Column 1: Kewajiban Regulasi -->
                 <div class="flex flex-col justify-between gap-3">
@@ -268,7 +268,7 @@
             id="kegiatan"
             x-data="activityCarousel"
             @keydown.escape.window="closePopover()"
-            class="lg:col-span-4 bento-card reveal-item stagger-2 p-5 sm:p-6 flex flex-col justify-between gap-3"
+            class="lg:col-span-4 bento-card reveal-item reveal-slide-right stagger-2 p-5 sm:p-6 flex flex-col justify-between gap-3"
         >
             <!-- Top Row: Eyebrow Title on Left + Carousel Nav Arrows on Far Right -->
             <div class="flex items-center justify-between gap-2">

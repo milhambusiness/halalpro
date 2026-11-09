@@ -14,7 +14,7 @@
 >
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-14 sm:space-y-20">
         <!-- Breadcrumb & Hero Section -->
-        <section aria-labelledby="services-page-heading" class="bento-card spotlight-surface p-6 sm:p-10 lg:p-12">
+        <section aria-labelledby="services-page-heading" class="bento-card spotlight-surface reveal-item reveal-hero p-6 sm:p-10 lg:p-12">
             <div class="relative z-10 max-w-3xl space-y-4">
                 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-900/70">
                     <a href="{{ route('home') }}" class="hover:text-brand-700">
@@ -52,7 +52,7 @@
 
         <!-- Section 1: Deep Comparison of Self Declare vs Reguler -->
         <section id="perbandingan-skema" aria-labelledby="comparison-heading" class="scroll-mt-28 space-y-7">
-            <div class="max-w-3xl space-y-2">
+            <div class="max-w-3xl space-y-2 reveal-item reveal-card">
                 <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
                     {{ $servicesPage['comparison_eyebrow'] }}
                 </p>
@@ -68,7 +68,7 @@
                 <!-- JALUR 1: Self Declare -->
                 <article
                     id="skema-self-declare"
-                    class="bento-card bento-interactive spotlight-surface p-6 sm:p-8 flex flex-col justify-between gap-6 scroll-mt-28"
+                    class="bento-card bento-interactive spotlight-surface reveal-item reveal-slide-left p-6 sm:p-8 flex flex-col justify-between gap-6 scroll-mt-28"
                 >
                     <div class="relative z-10 space-y-5">
                         <div class="flex items-start justify-between gap-3">
@@ -131,7 +131,7 @@
                 <!-- JALUR 2: Reguler -->
                 <article
                     id="skema-reguler"
-                    class="bento-card-purple bento-interactive spotlight-surface p-6 sm:p-8 flex flex-col justify-between gap-6 scroll-mt-28"
+                    class="bento-card-purple bento-interactive spotlight-surface reveal-item reveal-slide-right stagger-1 p-6 sm:p-8 flex flex-col justify-between gap-6 scroll-mt-28"
                 >
                     <div class="relative z-10 space-y-5">
                         <div class="flex items-start justify-between gap-3">
@@ -200,7 +200,7 @@
 
         <!-- Section 2: Detailed 7 Halal Certification Facilitation Services -->
         <section id="tahapan-pendampingan" aria-labelledby="core-services-heading" class="scroll-mt-28 space-y-7">
-            <div class="max-w-3xl space-y-2">
+            <div class="max-w-3xl space-y-2 reveal-item reveal-card">
                 <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
                     {{ __('landing.services.eyebrow') }}
                 </p>
@@ -217,10 +217,11 @@
                     @php
                         $isFeatured = ! empty($service['featured']);
                         $colSpan = $isFeatured ? 'md:col-span-2' : 'md:col-span-1';
+                        $staggerClass = 'stagger-' . (($index % 4) + 1);
                     @endphp
                     <article
                         id="layanan-{{ $service['slug'] }}"
-                        class="{{ $colSpan }} bento-card bento-interactive spotlight-surface p-6 sm:p-8 flex flex-col justify-between gap-5 scroll-mt-28"
+                        class="{{ $colSpan }} bento-card bento-interactive spotlight-surface reveal-item reveal-card {{ $staggerClass }} p-6 sm:p-8 flex flex-col justify-between gap-5 scroll-mt-28"
                     >
                         <div class="relative z-10 space-y-4">
                             <div class="flex items-start justify-between gap-3">
@@ -272,7 +273,7 @@
 
         <!-- Section 3: Supporting Legality Services -->
         <section id="legalitas-pendukung" aria-labelledby="supporting-legality-heading" class="scroll-mt-28 space-y-7">
-            <div class="max-w-3xl space-y-2">
+            <div class="max-w-3xl space-y-2 reveal-item reveal-card">
                 <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
                     {{ __('landing.other_services.eyebrow') }}
                 </p>
@@ -285,10 +286,13 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                @foreach ($otherServices as $item)
+                @foreach ($otherServices as $idx => $item)
+                    @php
+                        $staggerClass = 'stagger-' . (($idx % 4) + 1);
+                    @endphp
                     <article
                         id="legalitas-{{ $item['slug'] }}"
-                        class="bento-card bento-interactive spotlight-surface p-6 sm:p-7 flex flex-col justify-between gap-5 scroll-mt-28"
+                        class="bento-card bento-interactive spotlight-surface reveal-item reveal-scale {{ $staggerClass }} p-6 sm:p-7 flex flex-col justify-between gap-5 scroll-mt-28"
                     >
                         <div class="relative z-10 space-y-4">
                             <div class="flex items-start justify-between gap-3">
@@ -324,7 +328,7 @@
         </section>
 
         <!-- Section 4: Centralized Consultation Banner -->
-        <section aria-labelledby="services-cta-heading" class="bento-card-purple spotlight-surface p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <section aria-labelledby="services-cta-heading" class="bento-card-purple spotlight-surface reveal-item reveal-hero p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="relative z-10 max-w-2xl space-y-2">
                 <h2 id="services-cta-heading" class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
                     {{ $servicesPage['cta_banner_title'] }}

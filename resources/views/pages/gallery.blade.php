@@ -20,7 +20,7 @@
         class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8 sm:space-y-10"
     >
         <!-- Breadcrumb & Hero Section (Compact & Well-proportioned) -->
-        <section aria-labelledby="gallery-page-heading" class="bento-card spotlight-surface p-6 sm:p-8 space-y-5">
+        <section aria-labelledby="gallery-page-heading" class="bento-card spotlight-surface reveal-item reveal-hero p-6 sm:p-8 space-y-5">
             <div class="relative z-10 max-w-3xl space-y-3">
                 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-900/70">
                     <a href="{{ route('home') }}" class="hover:text-brand-700">
@@ -75,10 +75,13 @@
                             'date' => $item['date'],
                         ];
                     @endphp
+                    @php
+                        $staggerClass = 'stagger-' . (($loop->index % 6) + 1);
+                    @endphp
                     <button
                         type="button"
                         @click="openPopover(@js($popoverPayload))"
-                        class="carousel-square-card aspect-square rounded-2xl relative overflow-hidden border border-brand-200/70 bg-brand-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-500 hover:border-brand-400 hover:shadow-md transition-all"
+                        class="carousel-square-card aspect-square rounded-2xl relative overflow-hidden border border-brand-200/70 bg-brand-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-500 hover:border-brand-400 hover:shadow-md transition-all reveal-item reveal-scale {{ $staggerClass }}"
                     >
                         <img
                             src="{{ $imgUrl }}"
@@ -113,7 +116,7 @@
                     ->sort()
                     ->values();
             @endphp
-            <nav aria-label="Paginasi galeri" class="flex flex-col items-center gap-3">
+            <nav aria-label="Paginasi galeri" class="flex flex-col items-center gap-3 reveal-item reveal-card">
                 <ul class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                     <li>
                         @if ($photos->onFirstPage())

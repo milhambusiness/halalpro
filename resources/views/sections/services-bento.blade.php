@@ -22,7 +22,7 @@
     </div>
 
     <!-- Plain White Giant Bento Card (Clean, Polos & Elegan) -->
-    <div class="bento-card bg-white p-6 sm:p-8 lg:p-10 shadow-xl border border-brand-200/70">
+    <div class="bento-card bg-white p-6 sm:p-8 lg:p-10 shadow-xl border border-brand-200/70 reveal-item reveal-card">
         <!-- Bagian 1: Layanan Utama (Horizontal 3 Layanan per Baris di Desktop) -->
         <div>
             <div class="flex items-center gap-2 pb-3 mb-5 border-b border-brand-200/70">
@@ -41,7 +41,7 @@
                     <a
                         id="layanan-{{ $service['slug'] }}"
                         href="{{ route('services') }}#layanan-{{ $service['slug'] }}"
-                        class="reveal-item {{ $staggerClass }} group rounded-2xl border border-brand-200/80 bg-brand-50/40 hover:bg-white hover:border-brand-500/60 hover:shadow-md hover:-translate-y-0.5 p-3.5 sm:p-4 flex items-center gap-3 transition-all duration-200"
+                        class="reveal-item reveal-scale {{ $staggerClass }} group rounded-2xl border border-brand-200/80 bg-brand-50/40 hover:bg-white hover:border-brand-500/60 hover:shadow-md hover:-translate-y-0.5 p-3.5 sm:p-4 flex items-center gap-3 transition-all duration-200"
                     >
                         <x-icon-morph
                             :name="$service['icon']"
@@ -78,7 +78,7 @@
                     <a
                         id="legalitas-{{ $item['slug'] }}"
                         href="{{ route('services') }}#legalitas-{{ $item['slug'] }}"
-                        class="reveal-item {{ $staggerClass }} group rounded-2xl border border-brand-200/80 bg-brand-50/40 hover:bg-white hover:border-brand-500/60 hover:shadow-md hover:-translate-y-0.5 p-3.5 sm:p-4 flex items-center gap-3 transition-all duration-200"
+                        class="reveal-item reveal-scale {{ $staggerClass }} group rounded-2xl border border-brand-200/80 bg-brand-50/40 hover:bg-white hover:border-brand-500/60 hover:shadow-md hover:-translate-y-0.5 p-3.5 sm:p-4 flex items-center gap-3 transition-all duration-200"
                     >
                         <x-icon-morph
                             :name="$item['icon']"

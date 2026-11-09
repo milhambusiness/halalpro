@@ -13,7 +13,7 @@
 >
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8 sm:space-y-10">
         <!-- Breadcrumb & Clean Hero Section -->
-        <section aria-labelledby="about-page-heading" class="bento-card spotlight-surface p-6 sm:p-8">
+        <section aria-labelledby="about-page-heading" class="bento-card spotlight-surface reveal-item reveal-hero p-6 sm:p-8">
             <div class="relative z-10 max-w-3xl space-y-3">
                 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-900/70">
                     <a href="{{ route('home') }}" class="hover:text-brand-700">
@@ -38,7 +38,7 @@
             <!-- Left Column: Official Legalities & Company Role Stack (Order 1 & 2 on mobile) -->
             <div class="order-1 lg:order-1 lg:col-span-7 flex flex-col justify-between gap-5 sm:gap-6">
                 <!-- 1. Official Legalities Card (Order 1 on mobile, Top on Desktop) -->
-                <article class="bento-card-purple spotlight-surface p-6 sm:p-8 space-y-5">
+                <article class="bento-card-purple spotlight-surface reveal-item reveal-slide-left p-6 sm:p-8 space-y-5">
                     <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-brand-200">
@@ -83,7 +83,7 @@
                 </article>
 
                 <!-- 2. Company Role Overview (Order 2 on mobile, Bottom of Left Column on Desktop) -->
-                <article class="bento-card spotlight-surface p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
+                <article class="bento-card spotlight-surface reveal-item reveal-slide-left stagger-1 p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
                     <div class="relative z-10 space-y-3.5">
                         <h2 id="overview-heading" class="text-xl sm:text-2xl font-extrabold text-brand-900">
                             {{ $aboutPage['overview_title'] }}
@@ -107,7 +107,7 @@
             </div>
 
             <!-- 3. Right Column: Full-Bleed Executive Consultant Portrait Card (Order 3 on mobile, Right on Desktop) -->
-            <article class="order-2 lg:order-2 lg:col-span-5 relative min-h-[480px] sm:min-h-[540px] rounded-3xl overflow-hidden shadow-xl border border-brand-700/30 flex flex-col justify-end group bg-brand-900">
+            <article class="order-2 lg:order-2 lg:col-span-5 relative min-h-[480px] sm:min-h-[540px] rounded-3xl overflow-hidden shadow-xl border border-brand-700/30 flex flex-col justify-end group bg-brand-900 reveal-item reveal-slide-right stagger-1">
                 <img
                     src="{{ $portraitUrl }}"
                     alt="{{ config('halalpro.consultant.name') }}"
@@ -154,7 +154,10 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
                 @foreach ($principles as $principle)
-                    <article class="bento-card bento-interactive spotlight-surface p-6 space-y-3">
+                    @php
+                        $staggerClass = 'stagger-' . (($loop->index % 3) + 1);
+                    @endphp
+                    <article class="bento-card bento-interactive spotlight-surface reveal-item reveal-scale {{ $staggerClass }} p-6 space-y-3">
                         <div class="relative z-10 flex items-center gap-3">
                             <x-icon-morph :name="$principle['icon']" size-class="size-8 shrink-0" />
                             <h3 class="text-base sm:text-lg font-extrabold text-brand-900 leading-snug">
@@ -170,7 +173,7 @@
         </section>
 
         <!-- Unified Office Location & Contact Hub Card (Single cohesive card with pill buttons) -->
-        <section aria-labelledby="office-contact-heading" class="bento-card spotlight-surface p-6 sm:p-8 space-y-6">
+        <section aria-labelledby="office-contact-heading" class="bento-card spotlight-surface reveal-item reveal-card p-6 sm:p-8 space-y-6">
             <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-200/70 pb-5">
                 <div class="space-y-1">
                     <h2 id="office-contact-heading" class="text-xl sm:text-2xl font-extrabold text-brand-900">

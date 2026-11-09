@@ -3,7 +3,7 @@
     aria-labelledby="legality-heading"
     class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 scroll-mt-24"
 >
-    <article class="bento-card-duotone spotlight-surface reveal-item stagger-1 p-6 sm:p-10 lg:p-12">
+    <article class="bento-card-duotone spotlight-surface reveal-item reveal-hero p-6 sm:p-10 lg:p-12">
         <img
             src="{{ asset('images/building-bg.webp') }}?v={{ @filemtime(public_path('images/building-bg.webp')) ?: 1 }}"
             alt=""
