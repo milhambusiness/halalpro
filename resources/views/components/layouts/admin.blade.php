@@ -20,62 +20,71 @@
     <header class="sticky top-0 z-40 border-b border-brand-200/80 bg-white/95 backdrop-blur-md shadow-xs">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex h-16 items-center justify-between gap-4">
-                <!-- Brand + Badge -->
+                <!-- Brand Lockup (Logo + Teks HalalPro Indonesia) + Blue Admin Badge -->
                 <div class="flex items-center gap-3">
-                    <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
+                    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 rounded-full py-1 focus-visible:outline-2" aria-label="Dashboard Admin">
                         <img
-                            src="{{ asset('images/logo-mark.webp') }}"
-                            alt="HalalPro"
-                            class="h-8 w-auto"
-                            width="32"
-                            height="32"
+                            src="{{ asset('images/logo-mark.webp') }}?v={{ @filemtime(public_path('images/logo-mark.webp')) ?: 1 }}"
+                            alt="Logo HalalPro"
+                            width="36"
+                            height="36"
+                            class="size-8 sm:size-9 shrink-0 object-contain"
                         />
-                        <div class="flex flex-col">
-                            <span class="text-sm font-extrabold tracking-tight text-brand-900 leading-tight">HalalPro</span>
-                            <span class="text-[10px] font-bold text-brand-700 tracking-wider uppercase">Admin Control</span>
-                        </div>
+                        <span class="inline-flex flex-col">
+                            <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-brand-700">
+                                {{ config('halalpro.brand_short', 'HalalPro') }}
+                            </span>
+                            <span
+                                class="mt-0.5 w-full flex items-center justify-between text-[0.45rem] sm:text-[0.5rem] font-medium leading-none text-brand-900/75 uppercase"
+                                aria-hidden="true"
+                            >
+                                @foreach (mb_str_split((string) config('halalpro.brand_country', 'INDONESIA')) as $char)
+                                    <span>{{ $char }}</span>
+                                @endforeach
+                            </span>
+                        </span>
                     </a>
 
-                    <span class="hidden sm:inline-flex items-center rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-800">
-                        Internal Panel
+                    <span class="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-bold text-blue-700 shadow-2xs">
+                        Admin
                     </span>
                 </div>
 
                 <!-- Navigation Tabs (Center) -->
-                <nav class="hidden md:flex items-center gap-1.5 rounded-full border border-brand-200/80 bg-brand-50/60 p-1">
+                <nav class="hidden md:flex items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/70 p-1">
                     <a
                         href="{{ route('admin.dashboard', ['tab' => 'leads']) }}"
-                        class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all {{ $activeTab === 'leads' ? 'bg-brand-700 text-white shadow-xs' : 'text-brand-900/70 hover:text-brand-900 hover:bg-white/60' }}"
+                        class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all {{ $activeTab === 'leads' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-white/80' }}"
                     >
                         <x-phosphor-users-duotone class="size-4" aria-hidden="true" />
                         <span>Data Leads & WhatsApp</span>
                     </a>
                     <a
                         href="{{ route('admin.dashboard', ['tab' => 'gallery']) }}"
-                        class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all {{ $activeTab === 'gallery' ? 'bg-brand-700 text-white shadow-xs' : 'text-brand-900/70 hover:text-brand-900 hover:bg-white/60' }}"
+                        class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all {{ $activeTab === 'gallery' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-white/80' }}"
                     >
                         <x-phosphor-images-duotone class="size-4" aria-hidden="true" />
                         <span>Kelola Galeri Kegiatan</span>
                     </a>
                 </nav>
 
-                <!-- Actions Right (View Site + Logout) -->
+                <!-- Actions Right (View Site + Red Logout Button) -->
                 <div class="flex items-center gap-2.5">
                     <a
                         href="{{ route('home') }}"
                         target="_blank"
                         rel="noopener"
-                        class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-xs font-bold text-brand-800 hover:border-brand-400 hover:text-brand-950 transition-colors shadow-2xs"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-slate-700 transition-colors shadow-2xs"
                     >
                         <span>Lihat Website</span>
-                        <x-phosphor-arrow-square-out-bold class="size-3.5" aria-hidden="true" />
+                        <x-phosphor-arrow-square-out-bold class="size-3.5 text-slate-500" aria-hidden="true" />
                     </a>
 
                     <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-1.5 rounded-full bg-brand-100 hover:bg-red-50 hover:text-red-700 px-3.5 py-1.5 text-xs font-bold text-brand-900 transition-colors cursor-pointer"
+                            class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 hover:bg-rose-600 hover:text-white px-3.5 py-1.5 text-xs font-bold text-rose-700 transition-all cursor-pointer shadow-2xs"
                         >
                             <x-phosphor-sign-out-bold class="size-3.5" aria-hidden="true" />
                             <span class="hidden sm:inline">Keluar</span>
@@ -85,17 +94,17 @@
             </div>
 
             <!-- Mobile Navigation Tabs (Row Below) -->
-            <div class="flex md:hidden border-t border-brand-200/50 py-2 gap-2 overflow-x-auto">
+            <div class="flex md:hidden border-t border-slate-200/60 py-2 gap-2 overflow-x-auto">
                 <a
                     href="{{ route('admin.dashboard', ['tab' => 'leads']) }}"
-                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold {{ $activeTab === 'leads' ? 'bg-brand-700 text-white' : 'bg-brand-100 text-brand-900' }}"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold {{ $activeTab === 'leads' ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700' }}"
                 >
                     <x-phosphor-users-duotone class="size-3.5" aria-hidden="true" />
                     <span>Data Leads</span>
                 </a>
                 <a
                     href="{{ route('admin.dashboard', ['tab' => 'gallery']) }}"
-                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold {{ $activeTab === 'gallery' ? 'bg-brand-700 text-white' : 'bg-brand-100 text-brand-900' }}"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold {{ $activeTab === 'gallery' ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700' }}"
                 >
                     <x-phosphor-images-duotone class="size-3.5" aria-hidden="true" />
                     <span>Kelola Galeri Kegiatan</span>

@@ -42,6 +42,13 @@ class AdminPanelTest extends TestCase
             ->assertSee('Dewi Lestari')
             ->assertSee('Kue Tradisional Dewi')
             ->assertSee('Kelola Galeri Kegiatan')
+            ->assertSee('Admin')
+            ->assertSee('bg-blue-50 border border-blue-200', false)
+            ->assertSee('bg-rose-50', false)
+            ->assertSee('bg-emerald-50 border border-emerald-200', false)
+            ->assertDontSee('ADMIN CONTROL')
+            ->assertDontSee('Internal Panel')
+            ->assertDontSee('Rincian Klik WhatsApp per Sumber')
             ->assertDontSee('mega-menu')
             ->assertDontSee('KONSULTASI GRATIS');
 
@@ -78,6 +85,7 @@ class AdminPanelTest extends TestCase
         $galleryViewResponse = $this->get('/admin?tab=gallery');
         $galleryViewResponse->assertOk();
         $galleryViewResponse->assertSee('Kelola Galeri');
+        $galleryViewResponse->assertSee('Tabel Dokumentasi Kegiatan');
         $galleryViewResponse->assertSee('Formulir Tambah Dokumentasi Baru');
 
         // Prepare fake image upload
