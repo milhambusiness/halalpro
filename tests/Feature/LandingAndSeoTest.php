@@ -60,7 +60,7 @@ class LandingAndSeoTest extends TestCase
 
         $this->get('/galeri')
             ->assertOk()
-            ->assertSee('Rekam kegiatan sosialisasi, edukasi, dan pendampingan lapangan')
+            ->assertSee('Dokumentasi Lapangan & Pendampingan Sertifikasi Halal')
             ->assertSee('Desa Ginanjar, Ciambar, Kab. Sukabumi')
             ->assertSee('Dapur Cangehgar')
             ->assertSee('24 Sep 2026')

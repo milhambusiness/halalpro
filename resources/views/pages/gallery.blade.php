@@ -17,11 +17,11 @@
             }
         }"
         @keydown.escape.window="closePopover()"
-        class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-12 sm:space-y-16"
+        class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8 sm:space-y-10"
     >
-        <!-- Breadcrumb & Hero Section -->
-        <section aria-labelledby="gallery-page-heading" class="bento-card spotlight-surface p-6 sm:p-10 lg:p-12">
-            <div class="relative z-10 max-w-3xl space-y-4">
+        <!-- Breadcrumb & Hero Section (Compact & Well-proportioned) -->
+        <section aria-labelledby="gallery-page-heading" class="bento-card spotlight-surface p-6 sm:p-8 space-y-5">
+            <div class="relative z-10 max-w-3xl space-y-3">
                 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-900/70">
                     <a href="{{ route('home') }}" class="hover:text-brand-700">
                         {{ __('landing.nav.home') }}
@@ -30,17 +30,33 @@
                     <span class="text-brand-700 font-bold">{{ __('landing.nav.gallery') }}</span>
                 </nav>
 
-                <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
+                <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-brand-700">
                     {{ $galleryPage['eyebrow'] }}
                 </p>
 
-                <h1 id="gallery-page-heading" class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-brand-900 leading-[1.16]">
+                <h1 id="gallery-page-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900 leading-snug">
                     {{ $galleryPage['title'] }}
                 </h1>
 
-                <p class="text-sm sm:text-base lg:text-lg text-brand-900/80 leading-relaxed">
+                <p class="text-sm sm:text-base text-brand-900/80 leading-relaxed">
                     {{ $galleryPage['subtitle'] }}
                 </p>
+            </div>
+
+            <!-- Professional Summary Metrics Row -->
+            <div class="pt-4 border-t border-brand-200/70 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold text-brand-900/80">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-100/80 px-3 py-1 text-brand-800">
+                    <x-phosphor-images-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
+                    <span>8 Dokumentasi Terverifikasi</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-100/80 px-3 py-1 text-brand-800">
+                    <x-phosphor-map-pin-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
+                    <span>Sukabumi & Lebak</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-100/80 px-3 py-1 text-brand-800">
+                    <x-phosphor-seal-check-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
+                    <span>Audit SPPG, Restoran & UMKM</span>
+                </span>
             </div>
         </section>
 
@@ -62,7 +78,7 @@
                     <button
                         type="button"
                         @click="openPopover(@js($popoverPayload))"
-                        class="carousel-square-card aspect-square rounded-2xl relative overflow-hidden border border-brand-200/70 bg-brand-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-500"
+                        class="carousel-square-card aspect-square rounded-2xl relative overflow-hidden border border-brand-200/70 bg-brand-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-500 hover:border-brand-400 hover:shadow-md transition-all"
                     >
                         <img
                             src="{{ $imgUrl }}"
@@ -138,9 +154,12 @@
                 </ul>
             </nav>
         </section>
-        <!-- Centralized Bottom Consultation Banner -->
-        <section aria-labelledby="gallery-cta-heading" class="bento-card-purple spotlight-surface p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <!-- Centralized Bottom Consultation Banner (Action-oriented & Professional) -->
+        <section aria-labelledby="gallery-cta-heading" class="bento-card-purple spotlight-surface p-6 sm:p-8 lg:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="relative z-10 max-w-2xl space-y-2">
+                <p class="text-xs font-extrabold tracking-[0.14em] uppercase text-brand-200">
+                    {{ $galleryPage['cta_banner_eyebrow'] }}
+                </p>
                 <h2 id="gallery-cta-heading" class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
                     {{ $galleryPage['cta_banner_title'] }}
                 </h2>
@@ -151,14 +170,14 @@
 
             <div class="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
                 <a
-                    href="{{ route('home') }}#penawaran"
+                    href="{{ route('services') }}"
                     class="btn-outline-light px-5 py-3 text-sm sm:text-base"
                 >
-                    <span>{{ $galleryPage['cta_form'] }}</span>
+                    <span>{{ $galleryPage['cta_services'] }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
                 </a>
                 <a
-                    href="{{ route('wa.redirect', ['source' => 'bento']) }}"
+                    href="{{ route('wa.redirect', ['source' => 'gallery_bottom']) }}"
                     class="btn-wa px-5 py-3 text-sm sm:text-base"
                 >
                     <x-phosphor-whatsapp-logo-fill class="size-5 shrink-0" aria-hidden="true" />

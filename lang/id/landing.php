@@ -523,11 +523,11 @@ return [
     ],
 
     'gallery_page' => [
-        'meta_title' => 'Galeri Dokumentasi Kegiatan & Pendampingan — PT. Halal Pro Indonesia',
-        'meta_description' => 'Dokumentasi kegiatan sosialisasi, bimbingan teknis penyusunan dokumen SJPH, dan peninjauan kesiapan fasilitas produksi bersama pelaku usaha.',
-        'eyebrow' => 'GALERI DOKUMENTASI',
-        'title' => 'Rekam kegiatan sosialisasi, edukasi, dan pendampingan lapangan',
-        'subtitle' => 'Dokumentasi pelaksanaan edukasi Sistem Jaminan Produk Halal (SJPH), bimbingan teknis pemberkasan SIHALAL, serta peninjauan kesiapan fasilitas produksi pelaku usaha.',
+        'meta_title' => 'Galeri Dokumentasi Pendampingan Halal — PT. Halal Pro Indonesia',
+        'meta_description' => 'Dokumentasi rekam jejak kegiatan sosialisasi Sistem Jaminan Produk Halal (SJPH), bimbingan teknis SIHALAL, dan proses audit fasilitas produksi bersama pelaku usaha.',
+        'eyebrow' => 'DOKUMENTASI KEGIATAN',
+        'title' => 'Dokumentasi Lapangan & Pendampingan Sertifikasi Halal',
+        'subtitle' => 'Rekam jejak implementasi Sistem Jaminan Produk Halal (SJPH), bimbingan teknis pemberkasan SIHALAL, serta peninjauan fasilitas produksi bersama pelaku usaha.',
         'items' => [
             [
                 'image' => 'images/foto-8.webp',
@@ -586,10 +586,11 @@ return [
                 'date' => '11 Juni 2026',
             ],
         ],
-        'cta_banner_title' => 'Ingin menjadwalkan sosialisasi atau pendampingan untuk usaha Anda?',
-        'cta_banner_subtitle' => 'Tim kami siap mendampingi pelaku usaha perorangan, badan usaha, maupun kelompok komunitas UMKM secara terstruktur.',
-        'cta_form' => 'Ajukan jadwal pendampingan',
-        'cta_wa' => 'Hubungi tim pendamping',
+        'cta_banner_eyebrow' => 'KONSULTASI & PENDAMPINGAN',
+        'cta_banner_title' => 'Siap Memulai Sertifikasi Halal untuk Usaha Anda?',
+        'cta_banner_subtitle' => 'Konsultasikan pemetaan bahan baku, penyusunan dokumen SJPH, dan kesiapan fasilitas produksi Anda bersama konsultan resmi PT. Halal Pro Indonesia.',
+        'cta_services' => 'Lihat Rincian Layanan',
+        'cta_wa' => 'Konsultasi via WhatsApp',
     ],
 
     'about_page' => [
