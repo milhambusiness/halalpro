@@ -563,9 +563,64 @@
                         </table>
                     </div>
 
-                    <div class="pt-3">
-                        {{ $activities->links() }}
-                    </div>
+                    @if ($activities->hasPages())
+                        @php
+                            $actCurrent = $activities->currentPage();
+                            $actLast = $activities->lastPage();
+                            $actPages = collect([1, $actLast])
+                                ->merge(range(max(1, $actCurrent - 1), min($actLast, $actCurrent + 1)))
+                                ->unique()
+                                ->sort()
+                                ->values();
+                        @endphp
+                        <nav aria-label="Paginasi tabel galeri" class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-brand-200/70">
+                            <p class="text-xs text-brand-900/60 font-medium">
+                                Menampilkan <span class="font-bold text-brand-900">{{ $activities->firstItem() ?? 0 }}</span> &ndash; <span class="font-bold text-brand-900">{{ $activities->lastItem() ?? 0 }}</span> dari <span class="font-bold text-brand-900">{{ $activities->total() }}</span> kegiatan
+                            </p>
+
+                            <ul class="flex flex-wrap items-center justify-center gap-1.5">
+                                <!-- Tombol Sebelumnya -->
+                                <li>
+                                    @if ($activities->onFirstPage())
+                                        <span class="gallery-page-btn" aria-disabled="true" title="Halaman sebelumnya">
+                                            <x-phosphor-caret-left-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                                        </span>
+                                    @else
+                                        <a href="{{ $activities->previousPageUrl() }}" rel="prev" aria-label="Halaman sebelumnya" class="gallery-page-btn">
+                                            <x-phosphor-caret-left-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                                        </a>
+                                    @endif
+                                </li>
+
+                                <!-- Angka Halaman -->
+                                @foreach ($actPages as $idx => $p)
+                                    @if ($idx > 0 && $p - $actPages[$idx - 1] > 1)
+                                        <li aria-hidden="true" class="px-1 text-brand-900/50 font-bold">…</li>
+                                    @endif
+                                    <li>
+                                        @if ($p === $actCurrent)
+                                            <span aria-current="page" class="gallery-page-btn is-active">{{ $p }}</span>
+                                        @else
+                                            <a href="{{ $activities->url($p) }}" aria-label="Halaman {{ $p }}" class="gallery-page-btn">{{ $p }}</a>
+                                        @endif
+                                    </li>
+                                @endforeach
+
+                                <!-- Tombol Next / Berikutnya -->
+                                <li>
+                                    @if ($activities->hasMorePages())
+                                        <a href="{{ $activities->nextPageUrl() }}" rel="next" aria-label="Halaman berikutnya" class="gallery-page-btn">
+                                            <x-phosphor-caret-right-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                                        </a>
+                                    @else
+                                        <span class="gallery-page-btn" aria-disabled="true" title="Halaman berikutnya">
+                                            <x-phosphor-caret-right-bold class="size-3.5 shrink-0" aria-hidden="true" />
+                                        </span>
+                                    @endif
+                                </li>
+                            </ul>
+                        </nav>
+                    @endif
                 @endif
             </div>
 

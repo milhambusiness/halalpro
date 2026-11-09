@@ -153,11 +153,15 @@ class AdminPanelTest extends TestCase
         $page1 = $this->get('/admin?tab=gallery');
         $page1->assertOk();
         $page1->assertSee('Kegiatan Lapangan #22');
+        $page1->assertSee('gallery-page-btn');
+        $page1->assertSee('Halaman berikutnya');
+        $page1->assertSee('Halaman sebelumnya');
         $page1->assertSee('act_page=2', false);
         $page1->assertSee('tab=gallery', false);
 
         $page2 = $this->get('/admin?tab=gallery&act_page=2');
         $page2->assertOk();
         $page2->assertSee('Tabel Dokumentasi Kegiatan');
+        $page2->assertSee('gallery-page-btn');
     }
 }
