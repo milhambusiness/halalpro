@@ -1228,10 +1228,41 @@ a.gallery-page-btn:hover {
     box-shadow: none;
 }
 
+/* Minimalist White Preloader Animations */
+@keyframes preloader-simple-pulse {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.85;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+.preloader-emblem {
+    animation: preloader-simple-pulse 1.8s ease-in-out infinite;
+}
+
+.preloader-exit {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: scale(0.96) !important;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
 /* Reduced Motion Accessibility Override (AC-10) */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .preloader-emblem {
+        animation: none !important;
+    }
+
+    #site-preloader {
+        transition-duration: 50ms !important;
     }
 
     *,

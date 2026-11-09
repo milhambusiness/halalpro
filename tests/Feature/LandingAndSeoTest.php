@@ -46,6 +46,11 @@ class LandingAndSeoTest extends TestCase
 
         // Floating WhatsApp button is removed in favor of sticky header CTA
         $response->assertDontSee('floating-wa-anchor', false);
+
+        // Preloader branding verification
+        $response->assertSee('id="site-preloader"', false);
+        $response->assertSee('Memuat HalalPro Indonesia');
+        $response->assertSee('data-is-home="1"', false);
     }
 
     public function test_dedicated_services_gallery_and_about_pages_render_properly(): void

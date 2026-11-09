@@ -3,6 +3,9 @@ import collapse from '@alpinejs/collapse';
 import { initSpotlight } from './modules/spotlight';
 import { initRevealAndWorkflow } from './modules/reveal';
 import { registerNavigationAndForm } from './modules/navigation';
+import { initPreloader } from './modules/preloader';
+
+initPreloader();
 
 Alpine.plugin(collapse);
 registerNavigationAndForm(Alpine);

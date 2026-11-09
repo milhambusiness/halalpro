@@ -67,6 +67,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-900">
+    @include('partials.preloader')
+
     <a
         href="#konten-utama"
         class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-brand-700 focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
