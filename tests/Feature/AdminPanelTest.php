@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\Activity;
 use App\Models\Lead;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
 class AdminPanelTest extends TestCase
@@ -38,10 +40,77 @@ class AdminPanelTest extends TestCase
         $this->get('/admin')
             ->assertOk()
             ->assertSee('Dewi Lestari')
-            ->assertSee('Kue Tradisional Dewi');
+            ->assertSee('Kue Tradisional Dewi')
+            ->assertSee('Kelola Galeri Kegiatan')
+            ->assertDontSee('mega-menu')
+            ->assertDontSee('KONSULTASI GRATIS');
 
         $csvResponse = $this->get('/admin/leads/export');
         $csvResponse->assertOk();
         $this->assertStringContainsString('Dewi Lestari', $csvResponse->streamedContent());
+    }
+
+    public function test_admin_login_page_renders_clean_distraction_free_ui_with_password_toggle(): void
+    {
+        $response = $this->get('/admin/login');
+
+        $response->assertOk();
+        $response->assertSee('Masuk Admin HalalPro');
+        $response->assertSee('Email Admin');
+        $response->assertSee('Kata Sandi');
+        // Eye toggle presence
+        $response->assertSee(':type="show ? \'text\' : \'password\'"', false);
+        $response->assertSee('Kembali ke Website HalalPro');
+        // Ensure public nav and marketing footer are omitted
+        $response->assertDontSee('Beranda');
+        $response->assertDontSee('KONSULTASI GRATIS');
+    }
+
+    public function test_admin_can_manage_activities_crud_upload_and_delete(): void
+    {
+        // Authenticate as admin
+        $this->post('/admin/login', [
+            'email' => config('halalpro.admin_email'),
+            'password' => config('halalpro.admin_password'),
+        ])->assertRedirect(route('admin.dashboard'));
+
+        // View gallery tab
+        $galleryViewResponse = $this->get('/admin?tab=gallery');
+        $galleryViewResponse->assertOk();
+        $galleryViewResponse->assertSee('Kelola Galeri');
+        $galleryViewResponse->assertSee('Formulir Tambah Dokumentasi Baru');
+
+        // Prepare fake image upload
+        $fakeImage = UploadedFile::fake()->image('audit-lapangan.jpg', 800, 600);
+
+        $uploadResponse = $this->post('/admin/activities', [
+            'title' => 'Audit Sertifikasi Halal Pabrik Bakso Jaya',
+            'place' => 'Cibadak, Kab. Sukabumi',
+            'activity_date' => '2026-10-15',
+            'caption' => 'Peninjauan lini penggilingan daging dan sanitasi ruangan proses baso halal.',
+            'image' => $fakeImage,
+        ]);
+
+        $uploadResponse->assertRedirect(route('admin.dashboard', ['tab' => 'gallery']));
+        $uploadResponse->assertSessionHas('status', 'Dokumentasi kegiatan berhasil ditambahkan ke galeri.');
+
+        $activity = Activity::query()->where('title', 'Audit Sertifikasi Halal Pabrik Bakso Jaya')->first();
+        $this->assertNotNull($activity);
+        $this->assertSame('Cibadak, Kab. Sukabumi', $activity->place);
+        $this->assertSame('15 Oktober 2026', $activity->activity_date);
+        $this->assertStringStartsWith('images/activities/', $activity->image_path);
+
+        // Verify appearance on public /galeri page
+        $publicGallery = $this->get('/galeri');
+        $publicGallery->assertOk();
+        $publicGallery->assertSee('Audit Sertifikasi Halal Pabrik Bakso Jaya');
+        $publicGallery->assertSee('Cibadak, Kab. Sukabumi');
+
+        // Delete activity
+        $deleteResponse = $this->delete('/admin/activities/'.$activity->id);
+        $deleteResponse->assertRedirect(route('admin.dashboard', ['tab' => 'gallery']));
+        $deleteResponse->assertSessionHas('status', 'Dokumentasi kegiatan berhasil dihapus.');
+
+        $this->assertNull(Activity::query()->find($activity->id));
     }
 }

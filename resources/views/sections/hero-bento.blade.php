@@ -262,7 +262,7 @@
 
         <!-- Airbnb-Style Horizontal Carousel Bento Card (5 Latest Square Documentation Cards + Popover) -->
         @php
-            $latestDocs = array_slice((array) __('landing.gallery_page.items'), 0, 5);
+            $latestDocs = $latestDocs ?? array_slice((array) __('landing.gallery_page.items'), 0, 5);
         @endphp
         <article
             id="kegiatan"

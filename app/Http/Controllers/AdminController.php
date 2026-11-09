@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use App\Models\Lead;
 use App\Models\WaClick;
 use Illuminate\Contracts\View\View;
@@ -85,6 +86,16 @@ class AdminController extends Controller
             ->orderByDesc('total')
             ->get();
 
+        $activities = Activity::query()
+            ->orderByDesc('id')
+            ->paginate(12, ['*'], 'act_page')
+            ->withQueryString();
+
+        $activeTab = (string) $request->query('tab', 'leads');
+        if (! in_array($activeTab, ['leads', 'gallery'], true)) {
+            $activeTab = 'leads';
+        }
+
         return view('pages.admin-dashboard', [
             'leads' => $leads,
             'totalLeads' => Lead::query()->count(),
@@ -93,6 +104,9 @@ class AdminController extends Controller
             'clicksBySource' => $clicksBySource,
             'search' => $search,
             'selectedScheme' => $scheme,
+            'activities' => $activities,
+            'totalActivities' => Activity::query()->count(),
+            'activeTab' => $activeTab,
         ]);
     }
 

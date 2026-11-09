@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use App\Models\Faq;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -37,8 +38,32 @@ class HomeController extends Controller
             $faqs = (array) __('landing.faq.items');
         }
 
+        $latestDocs = [];
+        if (Schema::hasTable('activities')) {
+            $latestDocs = Activity::query()
+                ->where('is_active', true)
+                ->orderByDesc('sort_order')
+                ->orderByDesc('id')
+                ->take(5)
+                ->get()
+                ->map(fn (Activity $act): array => [
+                    'id' => $act->id,
+                    'image' => $act->image_path,
+                    'title' => $act->title,
+                    'caption' => $act->caption,
+                    'place' => $act->place,
+                    'date' => $act->activity_date,
+                ])
+                ->all();
+        }
+
+        if ($latestDocs === []) {
+            $latestDocs = array_slice((array) __('landing.gallery_page.items'), 0, 5);
+        }
+
         return view('pages.home', [
             'faqs' => $faqs,
+            'latestDocs' => $latestDocs,
             'utm' => [
                 'utm_source' => $request->query('utm_source', $request->session()->get('utm_source')),
                 'utm_medium' => $request->query('utm_medium', $request->session()->get('utm_medium')),
@@ -56,7 +81,30 @@ class HomeController extends Controller
 
     public function gallery(Request $request): View
     {
-        $items = collect((array) __('landing.gallery_page.items'))->values();
+        $items = collect();
+        if (Schema::hasTable('activities')) {
+            $dbActivities = Activity::query()
+                ->where('is_active', true)
+                ->orderByDesc('sort_order')
+                ->orderByDesc('id')
+                ->get();
+
+            if ($dbActivities->isNotEmpty()) {
+                $items = $dbActivities->map(fn (Activity $act): array => [
+                    'id' => $act->id,
+                    'image' => $act->image_path,
+                    'title' => $act->title,
+                    'caption' => $act->caption,
+                    'place' => $act->place,
+                    'date' => $act->activity_date,
+                ]);
+            }
+        }
+
+        if ($items->isEmpty()) {
+            $items = collect((array) __('landing.gallery_page.items'))->values();
+        }
+
         $page = max(1, (int) $request->query('page', 1));
 
         $photos = new LengthAwarePaginator(

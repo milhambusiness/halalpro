@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AdminActivityController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LeadController;
@@ -36,6 +37,8 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('admin.auth')->group(function (): void {
         Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
         Route::get('/leads/export', [AdminController::class, 'exportCsv'])->name('leads.export');
+        Route::post('/activities', [AdminActivityController::class, 'store'])->name('activities.store');
+        Route::delete('/activities/{activity}', [AdminActivityController::class, 'destroy'])->name('activities.destroy');
         Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
     });
 });
