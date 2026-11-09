@@ -299,8 +299,11 @@ return [
     ],
 
     'legality' => [
+        'eyebrow' => 'LEGALITAS & KREDIBILITAS RESMI',
         'profile_description' => 'Perusahaan penyedia jasa konsultasi dan pendampingan teknis sertifikasi halal berbadan hukum resmi yang berkomitmen membantu pelaku usaha memenuhi standar Sistem Jaminan Produk Halal (SJPH), pendaftaran SIHALAL, pendampingan audit LPH, hingga pengawalan sidang fatwa secara akuntabel dan transparan.',
         'view_about_cta' => 'Selengkapnya',
+        'consultant_eyebrow' => 'PROFIL KONSULTAN UTAMA',
+        'consultant_bio' => 'Praktisi pendampingan teknis Sistem Jaminan Produk Halal (SJPH), fasilitasi pemberkasan SIHALAL, serta pendampingan kesiapan audit lapangan bagi pelaku UMKM, restoran, dan industri pengolahan pangan.',
     ],
 
     'other_services' => [
@@ -625,6 +628,7 @@ return [
         ],
         'office_eyebrow' => 'LOKASI & KONTAK RESMI',
         'office_title' => 'Kantor Operasional & Saluran Komunikasi',
+        'office_subtitle' => 'Silakan hubungi tim kami untuk menjadwalkan diskusi awal, pemeriksaan daftar bahan baku, atau koordinasi kunjungan pendampingan ke lokasi usaha Anda.',
         'office_hours_label' => 'Jam Layanan Konsultasi',
         'office_hours_value' => 'Senin – Sabtu, 08.00 – 17.00 WIB',
         'service_area_label' => 'Cakupan Layanan',

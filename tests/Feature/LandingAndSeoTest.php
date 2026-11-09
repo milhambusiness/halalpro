@@ -73,7 +73,10 @@ class LandingAndSeoTest extends TestCase
             ->assertSee('Mitra pendampingan teknis sertifikasi halal yang profesional')
             ->assertSee('No Reg BPJPH: 2507000255')
             ->assertSee('AHU-012781.AH.01.30.Tahun 2026')
-            ->assertSee('WAHID, S.IP., MH');
+            ->assertSee('WAHID, S.IP., MH')
+            ->assertSee('PROFIL KONSULTAN UTAMA')
+            ->assertSee('consultant-portrait.webp', false)
+            ->assertDontSee('landing.legality.');
     }
 
     public function test_privacy_thank_you_sitemap_robots_and_branded_404_work(): void
