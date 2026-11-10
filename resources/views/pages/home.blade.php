@@ -1,6 +1,7 @@
 <x-layouts.app>
     @include('sections.hero-bento')
     @include('sections.services-bento')
+    @include('sections.scope-bento')
     @include('sections.advantages')
     @include('sections.legality-team')
     @include('sections.faq')

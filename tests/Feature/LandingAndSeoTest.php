@@ -32,6 +32,7 @@ class LandingAndSeoTest extends TestCase
         // Section anchors & JSON-LD
         $response->assertSee('id="jalur"', false);
         $response->assertSee('id="layanan"', false);
+        $response->assertSee('id="ruang-lingkup"', false);
         $response->assertSee('id="keunggulan"', false);
         $response->assertSee('id="kegiatan"', false);
         $response->assertSee('id="legalitas"', false);

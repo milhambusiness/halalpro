@@ -1,5 +1,5 @@
 @php
-    $productOptions = (array) __('landing.form.product_options');
+    $productGroups = (array) __('landing.form.product_groups');
     $schemeOptions = (array) __('landing.form.scheme_options');
     $calloutPoints = (array) __('landing.form.callout_points');
 @endphp
@@ -209,7 +209,7 @@
                         @enderror
                     </div>
 
-                    <!-- Product Type (Required) -->
+                    <!-- Category / Service Type (Grouped: Barang, Jasa, Legalitas Pendukung) -->
                     <div>
                         <div class="floating-group">
                             <select
@@ -218,10 +218,14 @@
                                 required
                                 class="floating-select appearance-none {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
                             >
-                                @foreach ($productOptions as $val => $label)
-                                    <option value="{{ $val }}" @selected(old('product_type', 'Makanan/minuman') === $val)>
-                                        {{ $label }}
-                                    </option>
+                                @foreach ($productGroups as $groupLabel => $groupItems)
+                                    <optgroup label="{{ $groupLabel }}">
+                                        @foreach ($groupItems as $val => $label)
+                                            <option value="{{ $val }}" @selected(old('product_type', 'Makanan dan minuman') === $val)>
+                                                {{ $label }}
+                                            </option>
+                                        @endforeach
+                                    </optgroup>
                                 @endforeach
                             </select>
                             <label for="lead-product-type" class="floating-label">

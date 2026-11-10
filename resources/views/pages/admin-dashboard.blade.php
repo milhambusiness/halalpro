@@ -127,7 +127,7 @@
                                 <th class="py-3 pr-4">Waktu</th>
                                 <th class="py-3 pr-4">Nama & Usaha</th>
                                 <th class="py-3 pr-4">WhatsApp</th>
-                                <th class="py-3 pr-4">Produk & Jalur</th>
+                                <th class="py-3 pr-4">Layanan & Jalur</th>
                                 <th class="py-3 pr-4">Catatan / UTM</th>
                             </tr>
                         </thead>
@@ -155,31 +155,50 @@
                                         </a>
                                     </td>
                                     <td class="py-3.5 pr-4">
-                                        <div class="font-semibold text-brand-900">{{ $lead->product_type }}</div>
+                                        <div class="font-bold text-brand-900">{{ $lead->product_type }}</div>
                                         @php
+                                            $prod = strtolower((string) $lead->product_type);
+                                            $isJasa = str_contains($prod, 'jasa') || in_array($prod, ['penyembelihan', 'pengolahan', 'penyimpanan', 'pengemasan', 'pendistribusian', 'penjualan', 'penyajian']);
+                                            $isLegalitas = str_contains($prod, 'merek') || str_contains($prod, 'p-irt') || str_contains($prod, 'pt perorangan') || str_contains($prod, 'nib') || str_contains($prod, 'legalitas');
                                             $schemeNorm = trim((string) $lead->scheme_interest);
                                         @endphp
-                                        @if (strcasecmp($schemeNorm, 'Self Declare') === 0)
-                                            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-700 mt-0.5">
-                                                <span class="size-1.5 rounded-full bg-emerald-500"></span>
-                                                <span>Self Declare</span>
-                                            </span>
-                                        @elseif (strcasecmp($schemeNorm, 'Reguler') === 0)
-                                            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-bold text-amber-800 mt-0.5">
-                                                <span class="size-1.5 rounded-full bg-amber-500"></span>
-                                                <span>Reguler</span>
-                                            </span>
-                                        @elseif (stripos($schemeNorm, 'Belum') !== false)
-                                            <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700 mt-0.5">
-                                                <span class="size-1.5 rounded-full bg-slate-400"></span>
-                                                <span>Belum Tahu</span>
-                                            </span>
-                                        @else
-                                            <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-bold text-blue-700 mt-0.5">
-                                                <span class="size-1.5 rounded-full bg-blue-500"></span>
-                                                <span>{{ $lead->scheme_interest }}</span>
-                                            </span>
-                                        @endif
+                                        <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                                            @if ($isJasa)
+                                                <span class="inline-flex items-center rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-800">
+                                                    Jasa
+                                                </span>
+                                            @elseif ($isLegalitas)
+                                                <span class="inline-flex items-center rounded-md bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[11px] font-bold text-indigo-800">
+                                                    Legalitas
+                                                </span>
+                                            @else
+                                                <span class="inline-flex items-center rounded-md bg-purple-50 border border-purple-200 px-2 py-0.5 text-[11px] font-bold text-purple-800">
+                                                    Barang
+                                                </span>
+                                            @endif
+
+                                            @if (strcasecmp($schemeNorm, 'Self Declare') === 0)
+                                                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                                                    <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                                                    <span>Self Declare</span>
+                                                </span>
+                                            @elseif (strcasecmp($schemeNorm, 'Reguler') === 0)
+                                                <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-bold text-amber-800">
+                                                    <span class="size-1.5 rounded-full bg-amber-500"></span>
+                                                    <span>Reguler</span>
+                                                </span>
+                                            @elseif (stripos($schemeNorm, 'Belum') !== false)
+                                                <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+                                                    <span class="size-1.5 rounded-full bg-slate-400"></span>
+                                                    <span>Belum Tahu</span>
+                                                </span>
+                                            @else
+                                                <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-bold text-blue-700">
+                                                    <span class="size-1.5 rounded-full bg-blue-500"></span>
+                                                    <span>{{ $lead->scheme_interest }}</span>
+                                                </span>
+                                            @endif
+                                        </div>
                                     </td>
                                     <td class="py-3.5 pr-4 max-w-xs">
                                         @if ($lead->message)

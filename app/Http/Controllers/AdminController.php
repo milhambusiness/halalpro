@@ -72,7 +72,8 @@ class AdminController extends Controller
             $leadsQuery->where(function ($query) use ($search): void {
                 $query->where('name', 'like', "%{$search}%")
                     ->orWhere('business_name', 'like', "%{$search}%")
-                    ->orWhere('whatsapp', 'like', "%{$search}%");
+                    ->orWhere('whatsapp', 'like', "%{$search}%")
+                    ->orWhere('product_type', 'like', "%{$search}%");
             });
         }
 

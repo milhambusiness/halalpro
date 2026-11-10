@@ -4,8 +4,10 @@
     $selfDeclare = (array) __('landing.schemes.self_declare');
     $regulerDetails = (array) ($servicesPage['reguler_details'] ?? []);
     $selfDetails = (array) ($servicesPage['self_declare_details'] ?? []);
-    $halalServices = (array) __('landing.services.items');
+    $goodsServices = (array) __('landing.services.goods');
+    $jasaServices = (array) __('landing.services.jasa');
     $otherServices = (array) __('landing.other_services.items');
+    $scopeItems = (array) __('landing.scope.items');
 @endphp
 
 <x-layouts.app
@@ -38,19 +40,25 @@
 
                 <div class="pt-2 flex flex-wrap items-center gap-2.5">
                     <a href="#perbandingan-skema" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
-                        <span>Perbandingan Skema</span>
+                        <span>Perbandingan Jalur</span>
                     </a>
-                    <a href="#tahapan-pendampingan" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
-                        <span>7 Tahap Pendampingan Halal</span>
+                    <a href="#sertifikasi-barang" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
+                        <span>Sertifikasi Barang (8)</span>
+                    </a>
+                    <a href="#sertifikasi-jasa" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
+                        <span>Sertifikasi Jasa (7)</span>
                     </a>
                     <a href="#legalitas-pendukung" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
-                        <span>Legalitas Usaha Pendukung</span>
+                        <span>Legalitas Pendukung (4)</span>
+                    </a>
+                    <a href="#ruang-lingkup" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
+                        <span>Ruang Lingkup Layanan (7)</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- Section 1: Deep Comparison of Self Declare vs Reguler -->
+        <!-- Section 1: Deep Comparison of Reguler (Jalur 1) vs Self Declare (Jalur 2) -->
         <section id="perbandingan-skema" aria-labelledby="comparison-heading" class="scroll-mt-28 space-y-7">
             <div class="max-w-3xl space-y-2 reveal-item reveal-card">
                 <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
@@ -198,80 +206,144 @@
             </div>
         </section>
 
-        <!-- Section 2: Detailed 7 Halal Certification Facilitation Services -->
-        <section id="tahapan-pendampingan" aria-labelledby="core-services-heading" class="scroll-mt-28 space-y-7">
+        <!-- Section 2: Layanan Utama — Sertifikasi Halal Barang & Jasa (Secara Rinci) -->
+        <section id="layanan-utama" aria-labelledby="main-services-heading" class="scroll-mt-28 space-y-12">
             <div class="max-w-3xl space-y-2 reveal-item reveal-card">
                 <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
                     {{ __('landing.services.eyebrow') }}
                 </p>
-                <h2 id="core-services-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900">
-                    {{ __('landing.services.title') }}
+                <h2 id="main-services-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900">
+                    {{ __('landing.services.halal_heading') }}
                 </h2>
                 <p class="text-sm sm:text-base text-brand-900/75">
                     {{ __('landing.services.subtitle') }}
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                @foreach ($halalServices as $index => $service)
-                    @php
-                        $isFeatured = ! empty($service['featured']);
-                        $colSpan = $isFeatured ? 'md:col-span-2' : 'md:col-span-1';
-                        $staggerClass = 'stagger-' . (($index % 4) + 1);
-                    @endphp
-                    <article
-                        id="layanan-{{ $service['slug'] }}"
-                        class="{{ $colSpan }} bento-card bento-interactive spotlight-surface reveal-item reveal-card {{ $staggerClass }} p-6 sm:p-8 flex flex-col justify-between gap-5 scroll-mt-28"
-                    >
-                        <div class="relative z-10 space-y-4">
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="space-y-1">
-                                    <span class="inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-extrabold text-brand-700">
-                                        Tahap {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
-                                    </span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-brand-900 pt-1">
-                                        {{ $service['title'] }}
-                                    </h3>
-                                </div>
-                                <x-icon-morph :name="$service['icon']" size-class="size-10 sm:size-11 shrink-0" />
-                            </div>
-
-                            <p class="text-sm sm:text-base text-brand-900/80 leading-relaxed">
-                                {{ $service['description'] }}
+            <!-- Sub-section 2A: Sertifikasi Halal Barang (8 Kategori) -->
+            <div id="sertifikasi-barang" class="scroll-mt-28 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-200">
+                    <div class="flex items-center gap-2.5">
+                        <span class="inline-flex size-7 items-center justify-center rounded-full bg-brand-700 text-white text-xs font-black">A</span>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
+                                {{ __('landing.services.goods_heading') }}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-brand-900/70">
+                                {{ __('landing.services.goods_subtitle') }}
                             </p>
-
-                            @if (! empty($service['deliverables']))
-                                <div class="pt-3 border-t border-brand-200/70 space-y-2">
-                                    <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">
-                                        Ruang Lingkup Pendampingan:
-                                    </p>
-                                    <ul class="space-y-1.5 text-xs sm:text-sm text-brand-900/85">
-                                        @foreach ($service['deliverables'] as $point)
-                                            <li class="flex items-start gap-2">
-                                                <x-phosphor-check-circle-fill class="size-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
-                                                <span>{{ $point }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif
                         </div>
+                    </div>
+                    <span class="self-start sm:self-auto rounded-full bg-brand-100 px-3 py-1 text-xs font-extrabold text-brand-700">
+                        {{ __('landing.services.goods_badge') }}
+                    </span>
+                </div>
 
-                        @if (! empty($service['output']))
-                            <div class="relative z-10 rounded-2xl bg-brand-100/70 p-3.5 flex items-start gap-2.5 text-xs sm:text-sm">
-                                <x-phosphor-seal-check-duotone class="size-5 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
-                                <div>
-                                    <span class="font-extrabold text-brand-900">Output Tahapan:</span>
-                                    <span class="text-brand-900/80">{{ $service['output'] }}</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                    @foreach ($goodsServices as $index => $item)
+                        @php
+                            $staggerClass = 'stagger-' . (($index % 4) + 1);
+                        @endphp
+                        <article
+                            id="layanan-{{ $item['slug'] }}"
+                            class="bento-card bento-interactive spotlight-surface reveal-item reveal-card {{ $staggerClass }} p-6 sm:p-7 flex flex-col justify-between gap-4 scroll-mt-28"
+                        >
+                            <div class="relative z-10 space-y-3.5">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="space-y-1">
+                                        <span class="inline-flex items-center rounded-full bg-brand-100/80 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+                                            Sertifikasi Barang
+                                        </span>
+                                        <h4 class="text-lg sm:text-xl font-extrabold text-brand-900 pt-0.5">
+                                            {{ $item['title'] }}
+                                        </h4>
+                                    </div>
+                                    <x-icon-morph :name="$item['icon']" size-class="size-10 shrink-0" />
+                                </div>
+
+                                <p class="text-sm text-brand-900/80 leading-relaxed">
+                                    {{ $item['description'] }}
+                                </p>
+
+                                <div class="pt-3 border-t border-brand-200/70 space-y-2 text-xs sm:text-sm">
+                                    <div>
+                                        <span class="font-extrabold text-brand-900">Cakupan Produk:</span>
+                                        <span class="text-brand-900/80">{{ $item['examples'] }}</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-extrabold text-brand-700">Fokus Pendampingan:</span>
+                                        <span class="text-brand-900/80">{{ $item['focus'] }}</span>
+                                    </div>
                                 </div>
                             </div>
-                        @endif
-                    </article>
-                @endforeach
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Sub-section 2B: Sertifikasi Halal Jasa (7 Kategori) -->
+            <div id="sertifikasi-jasa" class="scroll-mt-28 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-200">
+                    <div class="flex items-center gap-2.5">
+                        <span class="inline-flex size-7 items-center justify-center rounded-full bg-brand-700 text-white text-xs font-black">B</span>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
+                                {{ __('landing.services.jasa_heading') }}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-brand-900/70">
+                                {{ __('landing.services.jasa_subtitle') }}
+                            </p>
+                        </div>
+                    </div>
+                    <span class="self-start sm:self-auto rounded-full bg-brand-100 px-3 py-1 text-xs font-extrabold text-brand-700">
+                        {{ __('landing.services.jasa_badge') }}
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                    @foreach ($jasaServices as $index => $item)
+                        @php
+                            $staggerClass = 'stagger-' . (($index % 4) + 1);
+                        @endphp
+                        <article
+                            id="layanan-{{ $item['slug'] }}"
+                            class="bento-card bento-interactive spotlight-surface reveal-item reveal-card {{ $staggerClass }} p-6 sm:p-7 flex flex-col justify-between gap-4 scroll-mt-28"
+                        >
+                            <div class="relative z-10 space-y-3.5">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="space-y-1">
+                                        <span class="inline-flex items-center rounded-full bg-brand-100/80 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+                                            Sertifikasi Jasa
+                                        </span>
+                                        <h4 class="text-lg sm:text-xl font-extrabold text-brand-900 pt-0.5">
+                                            {{ $item['title'] }}
+                                        </h4>
+                                    </div>
+                                    <x-icon-morph :name="$item['icon']" size-class="size-10 shrink-0" />
+                                </div>
+
+                                <p class="text-sm text-brand-900/80 leading-relaxed">
+                                    {{ $item['description'] }}
+                                </p>
+
+                                <div class="pt-3 border-t border-brand-200/70 space-y-2 text-xs sm:text-sm">
+                                    <div>
+                                        <span class="font-extrabold text-brand-900">Cakupan Unit Usaha:</span>
+                                        <span class="text-brand-900/80">{{ $item['examples'] }}</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-extrabold text-brand-700">Fokus Standar SJPH:</span>
+                                        <span class="text-brand-900/80">{{ $item['focus'] }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
             </div>
         </section>
 
-        <!-- Section 3: Supporting Legality Services -->
+        <!-- Section 3: Layanan Legalitas Usaha Pendukung (Secara Rinci) -->
         <section id="legalitas-pendukung" aria-labelledby="supporting-legality-heading" class="scroll-mt-28 space-y-7">
             <div class="max-w-3xl space-y-2 reveal-item reveal-card">
                 <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
@@ -296,9 +368,14 @@
                     >
                         <div class="relative z-10 space-y-4">
                             <div class="flex items-start justify-between gap-3">
-                                <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
-                                    {{ $item['title'] }}
-                                </h3>
+                                <div class="space-y-1">
+                                    <span class="inline-flex items-center rounded-full bg-brand-100/80 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+                                        Layanan Pendukung
+                                    </span>
+                                    <h3 class="text-lg sm:text-xl font-extrabold text-brand-900 pt-0.5">
+                                        {{ $item['title'] }}
+                                    </h3>
+                                </div>
                                 <x-icon-morph :name="$item['icon']" size-class="size-10 shrink-0" />
                             </div>
 
@@ -327,7 +404,81 @@
             </div>
         </section>
 
-        <!-- Section 4: Centralized Consultation Banner -->
+        <!-- Section 4: Ruang Lingkup Layanan (Alur/Proses Pendampingan) Setelah Daftar Layanan -->
+        <section id="ruang-lingkup" aria-labelledby="scope-services-heading" class="scroll-mt-28 space-y-7">
+            <div class="max-w-3xl space-y-2 reveal-item reveal-card">
+                <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
+                    {{ __('landing.scope.eyebrow') }}
+                </p>
+                <h2 id="scope-services-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900">
+                    {{ __('landing.scope.title') }}
+                </h2>
+                <p class="text-sm sm:text-base text-brand-900/75">
+                    {{ __('landing.scope.subtitle') }}
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                @foreach ($scopeItems as $index => $scope)
+                    @php
+                        $isFeatured = ! empty($scope['featured']);
+                        $colSpan = $isFeatured ? 'md:col-span-2' : 'md:col-span-1';
+                        $staggerClass = 'stagger-' . (($index % 4) + 1);
+                    @endphp
+                    <article
+                        id="lingkup-{{ $scope['slug'] }}"
+                        class="{{ $colSpan }} bento-card bento-interactive spotlight-surface reveal-item reveal-card {{ $staggerClass }} p-6 sm:p-8 flex flex-col justify-between gap-5 scroll-mt-28"
+                    >
+                        <span id="layanan-{{ $scope['slug'] }}" class="sr-only"></span>
+                        <div class="relative z-10 space-y-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="space-y-1">
+                                    <span class="inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-extrabold text-brand-700">
+                                        Tahap {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                                    </span>
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-brand-900 pt-1">
+                                        {{ $scope['title'] }}
+                                    </h3>
+                                </div>
+                                <x-icon-morph :name="$scope['icon']" size-class="size-10 sm:size-11 shrink-0" />
+                            </div>
+
+                            <p class="text-sm sm:text-base text-brand-900/80 leading-relaxed">
+                                {{ $scope['description'] }}
+                            </p>
+
+                            @if (! empty($scope['deliverables']))
+                                <div class="pt-3 border-t border-brand-200/70 space-y-2">
+                                    <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700">
+                                        Rincian Ruang Lingkup Pendampingan:
+                                    </p>
+                                    <ul class="space-y-1.5 text-xs sm:text-sm text-brand-900/85">
+                                        @foreach ($scope['deliverables'] as $point)
+                                            <li class="flex items-start gap-2">
+                                                <x-phosphor-check-circle-fill class="size-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
+                                                <span>{{ $point }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                        </div>
+
+                        @if (! empty($scope['output']))
+                            <div class="relative z-10 rounded-2xl bg-brand-100/70 p-3.5 flex items-start gap-2.5 text-xs sm:text-sm">
+                                <x-phosphor-seal-check-duotone class="size-5 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
+                                <div>
+                                    <span class="font-extrabold text-brand-900">Output Tahapan:</span>
+                                    <span class="text-brand-900/80">{{ $scope['output'] }}</span>
+                                </div>
+                            </div>
+                        @endif
+                    </article>
+                @endforeach
+            </div>
+        </section>
+
+        <!-- Section 5: Centralized Consultation Banner -->
         <section aria-labelledby="services-cta-heading" class="bento-card-purple spotlight-surface reveal-item reveal-hero p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="relative z-10 max-w-2xl space-y-2">
                 <h2 id="services-cta-heading" class="text-xl sm:text-2xl font-extrabold text-white leading-snug">

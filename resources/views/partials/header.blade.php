@@ -4,7 +4,8 @@
     $isGallery = request()->routeIs('gallery');
     $isAbout = request()->routeIs('about');
     $prefix = $isHome ? '' : route('home');
-    $halalServices = (array) __('landing.services.items');
+    $goodsServices = (array) __('landing.services.goods');
+    $jasaServices = (array) __('landing.services.jasa');
     $otherServices = (array) __('landing.other_services.items');
 @endphp
 
@@ -20,7 +21,7 @@
 
         <!-- Desktop Navigation -->
         <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-5">
-            <!-- Disclosure Mega Menu: Layanan (FR-12) -->
+            <!-- Disclosure Mega Menu: Layanan Utama & Pendukung (FR-12) -->
             <div
                 class="relative"
                 @mouseenter="handleMouseEnter()"
@@ -54,43 +55,75 @@
                     x-transition:leave="transition ease-in duration-150"
                     x-transition:leave-start="opacity-100 translate-y-0"
                     x-transition:leave-end="opacity-0 translate-y-2"
-                    class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[46rem] max-w-[calc(100vw-2rem)] z-50"
+                    class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[56rem] max-w-[calc(100vw-2rem)] z-50"
                 >
                     <div class="glass-dropdown-panel rounded-3xl p-5 max-h-[calc(100dvh-6rem)] overflow-y-auto">
                         <div class="grid grid-cols-12 gap-5">
-                            <!-- Core Halal Services -->
+                            <!-- Layanan Utama: Sertifikasi Barang & Jasa (8 + 7 items) -->
                             <div class="col-span-8 flex flex-col justify-between">
                                 <div>
-                                    <p class="px-2.5 pb-2 text-xs font-extrabold tracking-wider uppercase text-brand-700">
-                                        {{ __('landing.nav.mega_halal_heading') }}
-                                    </p>
-                                    <ul class="grid grid-cols-2 gap-1">
-                                        @foreach ($halalServices as $srv)
-                                            <li>
-                                                <a
-                                                    href="{{ route('services') }}#layanan-{{ $srv['slug'] }}"
-                                                    @click="closeServices(false)"
-                                                    class="mega-item flex items-start gap-2.5 p-2"
-                                                >
-                                                    <x-icon-morph
-                                                        :name="$srv['icon']"
-                                                        size-class="size-6 shrink-0 mt-0.5"
-                                                    />
-                                                    <span class="min-w-0 block">
-                                                        <span class="block text-sm font-bold text-brand-900 leading-snug">
-                                                            {{ $srv['short_title'] }}
-                                                        </span>
-                                                        <span class="block text-xs text-brand-900/70 truncate">
-                                                            {{ $srv['description'] }}
-                                                        </span>
-                                                    </span>
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
+                                    <div class="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-brand-200/70">
+                                        <p class="text-xs font-extrabold tracking-wider uppercase text-brand-700">
+                                            {{ __('landing.nav.mega_halal_heading') }}
+                                        </p>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <!-- Sub-column A: Barang -->
+                                        <div>
+                                            <p class="px-2 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-900/60">
+                                                a. {{ __('landing.nav.mega_goods_heading') }}
+                                            </p>
+                                            <ul class="space-y-0.5">
+                                                @foreach ($goodsServices as $srv)
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('services') }}#layanan-{{ $srv['slug'] }}"
+                                                            @click="closeServices(false)"
+                                                            class="mega-item flex items-center gap-2.5 px-2 py-1.5"
+                                                        >
+                                                            <x-icon-morph
+                                                                :name="$srv['icon']"
+                                                                size-class="size-5 shrink-0"
+                                                            />
+                                                            <span class="text-xs font-bold text-brand-900 leading-snug">
+                                                                {{ $srv['title'] }}
+                                                            </span>
+                                                        </a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+
+                                        <!-- Sub-column B: Jasa -->
+                                        <div>
+                                            <p class="px-2 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-900/60">
+                                                b. {{ __('landing.nav.mega_services_heading') }}
+                                            </p>
+                                            <ul class="space-y-0.5">
+                                                @foreach ($jasaServices as $srv)
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('services') }}#layanan-{{ $srv['slug'] }}"
+                                                            @click="closeServices(false)"
+                                                            class="mega-item flex items-center gap-2.5 px-2 py-1.5"
+                                                        >
+                                                            <x-icon-morph
+                                                                :name="$srv['icon']"
+                                                                size-class="size-5 shrink-0"
+                                                            />
+                                                            <span class="text-xs font-bold text-brand-900 leading-snug">
+                                                                {{ $srv['title'] }}
+                                                            </span>
+                                                        </a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div class="mt-3 pt-2.5 border-t border-brand-200/70 px-2.5">
+                                <div class="mt-3 pt-2.5 border-t border-brand-200/70 px-2 flex flex-wrap items-center justify-between gap-3">
                                     <a
                                         href="{{ route('services') }}"
                                         @click="closeServices(false)"
@@ -99,13 +132,22 @@
                                         <span>{{ __('landing.nav.services_all') }}</span>
                                         <x-phosphor-arrow-right-bold class="size-3.5" aria-hidden="true" />
                                     </a>
+
+                                    <a
+                                        href="{{ route('services') }}#ruang-lingkup"
+                                        @click="closeServices(false)"
+                                        class="inline-flex items-center gap-1 text-xs font-bold text-brand-900/75 hover:text-brand-700"
+                                    >
+                                        <span>{{ __('landing.nav.scope_link') }}</span>
+                                        <x-phosphor-arrow-right-bold class="size-3.5" aria-hidden="true" />
+                                    </a>
                                 </div>
                             </div>
 
-                            <!-- Additional Legality Services -->
+                            <!-- Layanan Pendukung: Legalitas Usaha -->
                             <div class="col-span-4 border-l border-brand-200/70 pl-4 flex flex-col justify-between">
                                 <div>
-                                    <p class="px-2 pb-2 text-xs font-extrabold tracking-wider uppercase text-brand-700">
+                                    <p class="px-2 pb-2.5 mb-2 border-b border-brand-200/70 text-xs font-extrabold tracking-wider uppercase text-brand-700">
                                         {{ __('landing.nav.mega_other_heading') }}
                                     </p>
                                     <ul class="space-y-1">
@@ -114,7 +156,7 @@
                                                 <a
                                                     href="{{ route('services') }}#legalitas-{{ $other['slug'] }}"
                                                     @click="closeServices(false)"
-                                                    class="mega-item flex items-center gap-2.5 p-2 text-sm font-semibold text-brand-900"
+                                                    class="mega-item flex items-center gap-2.5 p-2 text-xs font-bold text-brand-900"
                                                 >
                                                     <x-icon-morph
                                                         :name="$other['icon']"
@@ -207,7 +249,7 @@
         </div>
     </div>
 
-    <!-- Mobile Backdrop Scrim (prevents visual clutter & closes drawer on tap outside without shifting layout) -->
+    <!-- Mobile Backdrop Scrim -->
     <div
         x-show="mobileOpen"
         x-cloak
@@ -222,7 +264,7 @@
         class="lg:hidden fixed inset-0 z-40 bg-brand-900/25"
     ></div>
 
-    <!-- Mobile Navigation Overlay Drawer with Layanan Accordion (FR-20, overlays main layout with zero shift) -->
+    <!-- Mobile Navigation Overlay Drawer with Layanan Accordion (FR-20) -->
     <div
         id="mobile-nav-drawer"
         x-show="mobileOpen"
@@ -251,7 +293,7 @@
                     </span>
                 </button>
 
-                <div id="mobile-services-accordion" x-show="mobileServicesOpen" x-collapse class="pl-2 pr-1 pb-2 space-y-1">
+                <div id="mobile-services-accordion" x-show="mobileServicesOpen" x-collapse class="pl-2 pr-1 pb-2 space-y-2">
                     <a
                         href="{{ route('services') }}"
                         @click="closeMobile()"
@@ -260,24 +302,65 @@
                         <x-phosphor-squares-four-duotone class="size-5 shrink-0" aria-hidden="true" />
                         <span>{{ __('landing.nav.services_all') }}</span>
                     </a>
-                    @foreach ($halalServices as $srv)
+
+                    <div class="space-y-0.5">
+                        <p class="px-3 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+                            a. {{ __('landing.nav.mega_goods_heading') }}
+                        </p>
+                        @foreach ($goodsServices as $srv)
+                            <a
+                                href="{{ route('services') }}#layanan-{{ $srv['slug'] }}"
+                                @click="closeMobile()"
+                                class="min-h-10 px-3 py-1.5 rounded-xl flex items-center gap-3 text-xs font-semibold text-brand-900/90 active:bg-brand-100"
+                            >
+                                @svg('phosphor-' . $srv['icon'] . '-duotone', 'size-4 text-brand-700 shrink-0', ['aria-hidden' => 'true'])
+                                <span>{{ $srv['title'] }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+
+                    <div class="space-y-0.5 pt-1 border-t border-brand-200/60">
+                        <p class="px-3 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+                            b. {{ __('landing.nav.mega_services_heading') }}
+                        </p>
+                        @foreach ($jasaServices as $srv)
+                            <a
+                                href="{{ route('services') }}#layanan-{{ $srv['slug'] }}"
+                                @click="closeMobile()"
+                                class="min-h-10 px-3 py-1.5 rounded-xl flex items-center gap-3 text-xs font-semibold text-brand-900/90 active:bg-brand-100"
+                            >
+                                @svg('phosphor-' . $srv['icon'] . '-duotone', 'size-4 text-brand-700 shrink-0', ['aria-hidden' => 'true'])
+                                <span>{{ $srv['title'] }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+
+                    <div class="space-y-0.5 pt-1 border-t border-brand-200/60">
+                        <p class="px-3 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+                            {{ __('landing.nav.mega_other_heading') }}
+                        </p>
+                        @foreach ($otherServices as $other)
+                            <a
+                                href="{{ route('services') }}#legalitas-{{ $other['slug'] }}"
+                                @click="closeMobile()"
+                                class="min-h-10 px-3 py-1.5 rounded-xl flex items-center gap-3 text-xs font-semibold text-brand-900/90 active:bg-brand-100"
+                            >
+                                @svg('phosphor-' . $other['icon'] . '-duotone', 'size-4 text-brand-700 shrink-0', ['aria-hidden' => 'true'])
+                                <span>{{ $other['title'] }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+
+                    <div class="pt-1 border-t border-brand-200/60">
                         <a
-                            href="{{ route('services') }}#layanan-{{ $srv['slug'] }}"
+                            href="{{ route('services') }}#ruang-lingkup"
                             @click="closeMobile()"
-                            class="min-h-11 px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-semibold text-brand-900/90 active:bg-brand-100"
+                            class="min-h-10 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-bold text-brand-700 active:bg-brand-100"
                         >
-                            @svg('phosphor-' . $srv['icon'] . '-duotone', 'size-5 text-brand-700 shrink-0', ['aria-hidden' => 'true'])
-                            <span>{{ $srv['title'] }}</span>
+                            <x-phosphor-arrow-right-bold class="size-4 shrink-0" aria-hidden="true" />
+                            <span>{{ __('landing.nav.scope_link') }}</span>
                         </a>
-                    @endforeach
-                    <a
-                        href="{{ route('services') }}#legalitas-pendukung"
-                        @click="closeMobile()"
-                        class="min-h-11 px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-bold text-brand-700 active:bg-brand-100"
-                    >
-                        <x-phosphor-arrow-right-bold class="size-4 shrink-0" aria-hidden="true" />
-                        <span>{{ __('landing.nav.mega_other_heading') }}</span>
-                    </a>
+                    </div>
                 </div>
             </div>
 
