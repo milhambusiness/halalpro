@@ -26,9 +26,11 @@
                     <span class="text-brand-700 font-bold">{{ __('landing.nav.services') }}</span>
                 </nav>
 
-                <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
-                    {{ $servicesPage['eyebrow'] }}
-                </p>
+                @if (! empty($servicesPage['eyebrow']))
+                    <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
+                        {{ $servicesPage['eyebrow'] }}
+                    </p>
+                @endif
 
                 <h1 id="services-page-heading" class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-brand-900 leading-[1.16]">
                     {{ $servicesPage['title'] }}
@@ -43,16 +45,16 @@
                         <span>Perbandingan Jalur</span>
                     </a>
                     <a href="#sertifikasi-barang" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
-                        <span>Sertifikasi Barang (8)</span>
+                        <span>Barang (8)</span>
                     </a>
                     <a href="#sertifikasi-jasa" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
-                        <span>Sertifikasi Jasa (7)</span>
+                        <span>Jasa (7)</span>
                     </a>
                     <a href="#legalitas-pendukung" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
                         <span>Legalitas Pendukung (4)</span>
                     </a>
                     <a href="#ruang-lingkup" class="btn-outline-brand px-4 py-2 text-xs sm:text-sm">
-                        <span>Ruang Lingkup Layanan (7)</span>
+                        <span>Ruang Lingkup (5)</span>
                     </a>
                 </div>
             </div>
@@ -220,19 +222,16 @@
                 </p>
             </div>
 
-            <!-- Sub-section 2A: Sertifikasi Halal Barang (8 Kategori) -->
+            <!-- Sub-section 2A: Barang (8 Kategori) -->
             <div id="sertifikasi-barang" class="scroll-mt-28 space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-200">
-                    <div class="flex items-center gap-2.5">
-                        <span class="inline-flex size-7 items-center justify-center rounded-full bg-brand-700 text-white text-xs font-black">A</span>
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
-                                {{ __('landing.services.goods_heading') }}
-                            </h3>
-                            <p class="text-xs sm:text-sm text-brand-900/70">
-                                {{ __('landing.services.goods_subtitle') }}
-                            </p>
-                        </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
+                            {{ __('landing.services.goods_heading') }}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-brand-900/70">
+                            {{ __('landing.services.goods_subtitle') }}
+                        </p>
                     </div>
                     <span class="self-start sm:self-auto rounded-full bg-brand-100 px-3 py-1 text-xs font-extrabold text-brand-700">
                         {{ __('landing.services.goods_badge') }}
@@ -250,14 +249,9 @@
                         >
                             <div class="relative z-10 space-y-3.5">
                                 <div class="flex items-start justify-between gap-3">
-                                    <div class="space-y-1">
-                                        <span class="inline-flex items-center rounded-full bg-brand-100/80 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
-                                            Sertifikasi Barang
-                                        </span>
-                                        <h4 class="text-lg sm:text-xl font-extrabold text-brand-900 pt-0.5">
-                                            {{ $item['title'] }}
-                                        </h4>
-                                    </div>
+                                    <h4 class="text-lg sm:text-xl font-extrabold text-brand-900">
+                                        {{ $item['title'] }}
+                                    </h4>
                                     <x-icon-morph :name="$item['icon']" size-class="size-10 shrink-0" />
                                 </div>
 
@@ -281,19 +275,16 @@
                 </div>
             </div>
 
-            <!-- Sub-section 2B: Sertifikasi Halal Jasa (7 Kategori) -->
+            <!-- Sub-section 2B: Jasa (7 Kategori) -->
             <div id="sertifikasi-jasa" class="scroll-mt-28 space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-200">
-                    <div class="flex items-center gap-2.5">
-                        <span class="inline-flex size-7 items-center justify-center rounded-full bg-brand-700 text-white text-xs font-black">B</span>
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
-                                {{ __('landing.services.jasa_heading') }}
-                            </h3>
-                            <p class="text-xs sm:text-sm text-brand-900/70">
-                                {{ __('landing.services.jasa_subtitle') }}
-                            </p>
-                        </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
+                            {{ __('landing.services.jasa_heading') }}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-brand-900/70">
+                            {{ __('landing.services.jasa_subtitle') }}
+                        </p>
                     </div>
                     <span class="self-start sm:self-auto rounded-full bg-brand-100 px-3 py-1 text-xs font-extrabold text-brand-700">
                         {{ __('landing.services.jasa_badge') }}
@@ -311,14 +302,9 @@
                         >
                             <div class="relative z-10 space-y-3.5">
                                 <div class="flex items-start justify-between gap-3">
-                                    <div class="space-y-1">
-                                        <span class="inline-flex items-center rounded-full bg-brand-100/80 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
-                                            Sertifikasi Jasa
-                                        </span>
-                                        <h4 class="text-lg sm:text-xl font-extrabold text-brand-900 pt-0.5">
-                                            {{ $item['title'] }}
-                                        </h4>
-                                    </div>
+                                    <h4 class="text-lg sm:text-xl font-extrabold text-brand-900">
+                                        {{ $item['title'] }}
+                                    </h4>
                                     <x-icon-morph :name="$item['icon']" size-class="size-10 shrink-0" />
                                 </div>
 
@@ -346,9 +332,11 @@
         <!-- Section 3: Layanan Legalitas Usaha Pendukung (Secara Rinci) -->
         <section id="legalitas-pendukung" aria-labelledby="supporting-legality-heading" class="scroll-mt-28 space-y-7">
             <div class="max-w-3xl space-y-2 reveal-item reveal-card">
-                <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
-                    {{ __('landing.other_services.eyebrow') }}
-                </p>
+                @if (! empty(__('landing.other_services.eyebrow')))
+                    <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
+                        {{ __('landing.other_services.eyebrow') }}
+                    </p>
+                @endif
                 <h2 id="supporting-legality-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-900">
                     {{ __('landing.other_services.title') }}
                 </h2>
@@ -368,14 +356,9 @@
                     >
                         <div class="relative z-10 space-y-4">
                             <div class="flex items-start justify-between gap-3">
-                                <div class="space-y-1">
-                                    <span class="inline-flex items-center rounded-full bg-brand-100/80 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
-                                        Layanan Pendukung
-                                    </span>
-                                    <h3 class="text-lg sm:text-xl font-extrabold text-brand-900 pt-0.5">
-                                        {{ $item['title'] }}
-                                    </h3>
-                                </div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
+                                    {{ $item['title'] }}
+                                </h3>
                                 <x-icon-morph :name="$item['icon']" size-class="size-10 shrink-0" />
                             </div>
 

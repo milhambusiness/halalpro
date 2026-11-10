@@ -69,10 +69,10 @@
                                     </div>
 
                                     <div class="grid grid-cols-2 gap-4">
-                                        <!-- Sub-column A: Barang -->
+                                        <!-- Sub-column: Barang -->
                                         <div>
                                             <p class="px-2 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-900/60">
-                                                a. {{ __('landing.nav.mega_goods_heading') }}
+                                                {{ __('landing.nav.mega_goods_heading') }}
                                             </p>
                                             <ul class="space-y-0.5">
                                                 @foreach ($goodsServices as $srv)
@@ -95,10 +95,10 @@
                                             </ul>
                                         </div>
 
-                                        <!-- Sub-column B: Jasa -->
+                                        <!-- Sub-column: Jasa -->
                                         <div>
                                             <p class="px-2 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-900/60">
-                                                b. {{ __('landing.nav.mega_services_heading') }}
+                                                {{ __('landing.nav.mega_services_heading') }}
                                             </p>
                                             <ul class="space-y-0.5">
                                                 @foreach ($jasaServices as $srv)
@@ -121,26 +121,6 @@
                                             </ul>
                                         </div>
                                     </div>
-                                </div>
-
-                                <div class="mt-3 pt-2.5 border-t border-brand-200/70 px-2 flex flex-wrap items-center justify-between gap-3">
-                                    <a
-                                        href="{{ route('services') }}"
-                                        @click="closeServices(false)"
-                                        class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-700 hover:text-brand-500"
-                                    >
-                                        <span>{{ __('landing.nav.services_all') }}</span>
-                                        <x-phosphor-arrow-right-bold class="size-3.5" aria-hidden="true" />
-                                    </a>
-
-                                    <a
-                                        href="{{ route('services') }}#ruang-lingkup"
-                                        @click="closeServices(false)"
-                                        class="inline-flex items-center gap-1 text-xs font-bold text-brand-900/75 hover:text-brand-700"
-                                    >
-                                        <span>{{ __('landing.nav.scope_link') }}</span>
-                                        <x-phosphor-arrow-right-bold class="size-3.5" aria-hidden="true" />
-                                    </a>
                                 </div>
                             </div>
 
@@ -168,25 +148,19 @@
                                         @endforeach
                                     </ul>
                                 </div>
-
-                                <div class="mt-3 rounded-2xl bg-brand-100/80 p-3">
-                                    <p class="text-xs font-medium text-brand-900/80">
-                                        {{ __('landing.nav.mega_cta_label') }}
-                                    </p>
-                                    <a
-                                        href="{{ $isHome ? '#jalur' : route('services') . '#perbandingan-skema' }}"
-                                        @if ($isHome)
-                                            @click.prevent="closeServices(false); $dispatch('check-schemes')"
-                                        @else
-                                            @click="closeServices(false)"
-                                        @endif
-                                        class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-500"
-                                    >
-                                        <span>{{ __('landing.nav.mega_cta_action') }}</span>
-                                        <x-phosphor-arrow-right-bold class="size-3.5" aria-hidden="true" />
-                                    </a>
-                                </div>
                             </div>
+                        </div>
+
+                        <!-- Footer Mega Menu: Single Pill Selengkapnya -->
+                        <div class="mt-4 pt-3 border-t border-brand-200/70 flex items-center justify-end px-2">
+                            <a
+                                href="{{ route('services') }}"
+                                @click="closeServices(false)"
+                                class="btn-outline-brand inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold"
+                            >
+                                <span>Selengkapnya</span>
+                                <x-phosphor-arrow-right-bold class="size-3.5 btn-arrow shrink-0" aria-hidden="true" />
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -294,18 +268,9 @@
                 </button>
 
                 <div id="mobile-services-accordion" x-show="mobileServicesOpen" x-collapse class="pl-2 pr-1 pb-2 space-y-2">
-                    <a
-                        href="{{ route('services') }}"
-                        @click="closeMobile()"
-                        class="min-h-11 px-3 py-2 rounded-xl flex items-center gap-3 text-sm font-extrabold text-brand-700 active:bg-brand-100"
-                    >
-                        <x-phosphor-squares-four-duotone class="size-5 shrink-0" aria-hidden="true" />
-                        <span>{{ __('landing.nav.services_all') }}</span>
-                    </a>
-
                     <div class="space-y-0.5">
                         <p class="px-3 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
-                            a. {{ __('landing.nav.mega_goods_heading') }}
+                            {{ __('landing.nav.mega_goods_heading') }}
                         </p>
                         @foreach ($goodsServices as $srv)
                             <a
@@ -321,7 +286,7 @@
 
                     <div class="space-y-0.5 pt-1 border-t border-brand-200/60">
                         <p class="px-3 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
-                            b. {{ __('landing.nav.mega_services_heading') }}
+                            {{ __('landing.nav.mega_services_heading') }}
                         </p>
                         @foreach ($jasaServices as $srv)
                             <a
@@ -351,14 +316,14 @@
                         @endforeach
                     </div>
 
-                    <div class="pt-1 border-t border-brand-200/60">
+                    <div class="pt-2 border-t border-brand-200/60 flex items-center justify-end px-2">
                         <a
-                            href="{{ route('services') }}#ruang-lingkup"
+                            href="{{ route('services') }}"
                             @click="closeMobile()"
-                            class="min-h-10 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-bold text-brand-700 active:bg-brand-100"
+                            class="btn-outline-brand inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold"
                         >
-                            <x-phosphor-arrow-right-bold class="size-4 shrink-0" aria-hidden="true" />
-                            <span>{{ __('landing.nav.scope_link') }}</span>
+                            <span>Selengkapnya</span>
+                            <x-phosphor-arrow-right-bold class="size-3.5 btn-arrow shrink-0" aria-hidden="true" />
                         </a>
                     </div>
                 </div>

@@ -31,12 +31,9 @@ class LandingAndSeoTest extends TestCase
 
         // Section anchors & JSON-LD
         $response->assertSee('id="jalur"', false);
-        $response->assertSee('id="layanan"', false);
-        $response->assertSee('id="ruang-lingkup"', false);
         $response->assertSee('id="keunggulan"', false);
         $response->assertSee('id="kegiatan"', false);
         $response->assertSee('id="legalitas"', false);
-        $response->assertSee('id="layanan-lain"', false);
         $response->assertSee('id="faq"', false);
         $response->assertSee('id="penawaran"', false);
         $response->assertSee('"@type":"ProfessionalService"', false);
@@ -58,11 +55,15 @@ class LandingAndSeoTest extends TestCase
     {
         $this->get('/layanan')
             ->assertOk()
-            ->assertSee('Panduan lengkap pendampingan sertifikasi halal')
+            ->assertSee('Panduan lengkap pendampingan')
             ->assertSee('id="skema-self-declare"', false)
             ->assertSee('id="skema-reguler"', false)
-            ->assertSee('id="layanan-gap-analysis"', false)
-            ->assertSee('id="legalitas-merek-djki"', false);
+            ->assertSee('id="sertifikasi-barang"', false)
+            ->assertSee('id="sertifikasi-jasa"', false)
+            ->assertSee('id="legalitas-pendukung"', false)
+            ->assertSee('id="ruang-lingkup"', false)
+            ->assertSee('id="lingkup-gap-analysis"', false)
+            ->assertSee('id="lingkup-sidang-fatwa"', false);
 
         $this->get('/galeri')
             ->assertOk()
