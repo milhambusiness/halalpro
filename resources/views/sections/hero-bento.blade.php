@@ -84,37 +84,37 @@
                     @keydown.enter="openModal('reguler')"
                     @keydown.space.prevent="openModal('reguler')"
                     aria-haspopup="dialog"
-                    class="h-full bento-card-purple bento-interactive spotlight-surface p-5 sm:p-6 flex flex-col justify-between cursor-pointer group"
+                    class="h-full bento-card-purple bento-interactive spotlight-surface p-4 sm:p-6 flex flex-col justify-between cursor-pointer group"
                 >
                     <div class="scheme-surface-sheen" aria-hidden="true"></div>
 
                     <div class="relative z-10">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <p class="text-[0.7rem] sm:text-xs font-extrabold tracking-[0.12em] uppercase text-brand-200">
+                                <p class="text-[0.65rem] sm:text-xs font-extrabold tracking-[0.12em] uppercase text-brand-200">
                                     {{ $reguler['badge'] }}
                                 </p>
-                                <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-white">
+                                <h2 class="mt-0.5 sm:mt-1 text-lg sm:text-2xl font-extrabold text-white">
                                     {{ $reguler['title'] }}
                                 </h2>
                             </div>
                             <x-icon-morph
                                 name="buildings"
-                                size-class="size-8 sm:size-9 shrink-0"
+                                size-class="size-7 sm:size-9 shrink-0"
                                 duotone-class="text-brand-200"
                                 fill-class="text-white"
                             />
                         </div>
 
-                        <p class="mt-2.5 text-xs sm:text-sm text-white/90 leading-relaxed">
+                        <p class="mt-2 text-xs sm:text-sm text-white/90 leading-relaxed">
                             {{ $reguler['summary'] }}
                         </p>
                     </div>
                 </article>
             </div>
 
-            <!-- JALUR 2 & 3: 2-Column Subgrid underneath Reguler -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 flex-1">
+            <!-- JALUR 2 & 3: 2-Column Subgrid underneath Reguler (Side-by-side on Mobile & Desktop) -->
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5 flex-1">
                 <!-- JALUR 2: Self Declare Mandiri -->
                 <div
                     :class="{ 'is-scheme-highlighted': pulseSelfMandiri }"
@@ -130,24 +130,24 @@
                         @keydown.enter="openModal('self_declare_mandiri')"
                         @keydown.space.prevent="openModal('self_declare_mandiri')"
                         aria-haspopup="dialog"
-                        class="h-full bento-card bento-interactive spotlight-surface p-4 sm:p-5 flex flex-col justify-between cursor-pointer group"
+                        class="h-full bento-card bento-interactive spotlight-surface p-3 sm:p-5 flex flex-col justify-between cursor-pointer group"
                     >
                         <div class="scheme-surface-sheen" aria-hidden="true"></div>
 
                         <div class="relative z-10">
-                            <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-start justify-between gap-1.5">
                                 <div>
-                                    <p class="text-[0.68rem] sm:text-[0.72rem] font-extrabold tracking-[0.12em] uppercase text-brand-700">
+                                    <p class="text-[0.62rem] sm:text-[0.72rem] font-extrabold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-brand-700">
                                         {{ $sdMandiri['badge'] }}
                                     </p>
-                                    <h2 class="mt-0.5 text-base sm:text-lg font-extrabold text-brand-900 leading-snug">
+                                    <h2 class="mt-0.5 text-xs sm:text-base lg:text-lg font-extrabold text-brand-900 leading-snug">
                                         {{ $sdMandiri['title'] }}
                                     </h2>
                                 </div>
-                                <x-icon-morph name="user-check" size-class="size-6 sm:size-7 shrink-0 text-brand-700" />
+                                <x-icon-morph name="user-check" size-class="size-5 sm:size-7 shrink-0 text-brand-700" />
                             </div>
 
-                            <p class="mt-2 text-xs text-brand-900/80 leading-relaxed">
+                            <p class="mt-1.5 sm:mt-2 text-[0.7rem] sm:text-xs text-brand-900/80 leading-relaxed line-clamp-4">
                                 {{ $sdMandiri['summary'] }}
                             </p>
                         </div>
@@ -169,24 +169,24 @@
                         @keydown.enter="openModal('self_declare_fasilitasi')"
                         @keydown.space.prevent="openModal('self_declare_fasilitasi')"
                         aria-haspopup="dialog"
-                        class="h-full bento-card bento-interactive spotlight-surface p-4 sm:p-5 flex flex-col justify-between cursor-pointer group"
+                        class="h-full bento-card bento-interactive spotlight-surface p-3 sm:p-5 flex flex-col justify-between cursor-pointer group"
                     >
                         <div class="scheme-surface-sheen" aria-hidden="true"></div>
 
                         <div class="relative z-10">
-                            <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-start justify-between gap-1.5">
                                 <div>
-                                    <p class="text-[0.68rem] sm:text-[0.72rem] font-extrabold tracking-[0.12em] uppercase text-brand-700">
+                                    <p class="text-[0.62rem] sm:text-[0.72rem] font-extrabold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-brand-700">
                                         {{ $sdFasilitasi['badge'] }}
                                     </p>
-                                    <h2 class="mt-0.5 text-base sm:text-lg font-extrabold text-brand-900 leading-snug">
+                                    <h2 class="mt-0.5 text-xs sm:text-base lg:text-lg font-extrabold text-brand-900 leading-snug">
                                         {{ $sdFasilitasi['title'] }}
                                     </h2>
                                 </div>
-                                <x-icon-morph name="hand-coins" size-class="size-6 sm:size-7 shrink-0 text-brand-700" />
+                                <x-icon-morph name="hand-coins" size-class="size-5 sm:size-7 shrink-0 text-brand-700" />
                             </div>
 
-                            <p class="mt-2 text-xs text-brand-900/80 leading-relaxed">
+                            <p class="mt-1.5 sm:mt-2 text-[0.7rem] sm:text-xs text-brand-900/80 leading-relaxed line-clamp-4">
                                 {{ $sdFasilitasi['summary'] }}
                             </p>
                         </div>
