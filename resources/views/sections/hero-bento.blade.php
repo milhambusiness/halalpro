@@ -1,6 +1,12 @@
 @php
     $reguler = (array) __('landing.schemes.reguler');
-    $selfDeclare = (array) __('landing.schemes.self_declare');
+    $sdMandiri = (array) __('landing.schemes.self_declare_mandiri');
+    $sdFasilitasi = (array) __('landing.schemes.self_declare_fasilitasi');
+    $schemesList = [
+        'reguler' => $reguler,
+        'self_declare_mandiri' => $sdMandiri,
+        'self_declare_fasilitasi' => $sdFasilitasi,
+    ];
 @endphp
 
 <section aria-labelledby="hero-heading" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8">
@@ -55,22 +61,31 @@
             </div>
         </div>
 
-        <!-- Stacked Scheme Bento Cards: Reguler (Jalur 1) & Self Declare (Jalur 2) (5 columns on desktop) -->
+        <!-- Stacked Scheme Bento Cards: Reguler on top, Self Declare Mandiri & Fasilitasi underneath (5 columns on desktop) -->
         <div
             id="jalur"
             x-data="schemeExplorer"
             @check-schemes.window="triggerSpotlight()"
-            class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-5 scroll-mt-24 reveal-item reveal-slide-right stagger-1"
+            @keydown.escape.window="closeModal()"
+            class="lg:col-span-5 flex flex-col gap-3.5 sm:gap-4 scroll-mt-24 reveal-item reveal-slide-right stagger-1"
         >
-            <!-- JALUR 1: Reguler (Rich Purple Card, Mockup Page 1 & 4) -->
+            <!-- JALUR 1: Reguler (Full-width Purple Card on top) -->
             <div
                 :class="{ 'is-scheme-highlighted': pulseReguler }"
-                class="scheme-card-stage scheme-card-stage-purple col-span-1"
+                class="scheme-card-stage scheme-card-stage-purple"
             >
                 <div class="scheme-aura-glow" aria-hidden="true"></div>
                 <div class="scheme-light-line" aria-hidden="true"></div>
 
-                <article class="h-full bento-card-purple bento-interactive spotlight-surface p-5 sm:p-7 flex flex-col justify-between">
+                <article
+                    @click="openModal('reguler')"
+                    role="button"
+                    tabindex="0"
+                    @keydown.enter="openModal('reguler')"
+                    @keydown.space.prevent="openModal('reguler')"
+                    aria-haspopup="dialog"
+                    class="h-full bento-card-purple bento-interactive spotlight-surface p-5 sm:p-6 flex flex-col justify-between cursor-pointer group"
+                >
                     <div class="scheme-surface-sheen" aria-hidden="true"></div>
 
                     <div class="relative z-10">
@@ -85,134 +100,230 @@
                             </div>
                             <x-icon-morph
                                 name="buildings"
-                                size-class="size-8 sm:size-10 shrink-0"
+                                size-class="size-8 sm:size-9 shrink-0"
                                 duotone-class="text-brand-200"
                                 fill-class="text-white"
                             />
                         </div>
 
-                        <p class="mt-2.5 hidden sm:block text-sm sm:text-base text-white/90 leading-relaxed">
+                        <p class="mt-2 text-xs sm:text-sm text-white/90 leading-relaxed">
                             {{ $reguler['summary'] }}
                         </p>
-                        <p class="mt-2 sm:hidden text-xs text-white/90 leading-relaxed">
-                            {{ $reguler['mobile_summary'] }}
-                        </p>
                     </div>
 
-                    <div class="relative z-10 mt-4 pt-3 border-t border-white/20">
-                        <button
-                            type="button"
-                            @click="openReguler = !openReguler"
-                            :aria-expanded="openReguler ? 'true' : 'false'"
-                            aria-controls="scheme-panel-reguler"
-                            class="min-h-11 w-full flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-bold text-white cursor-pointer"
-                        >
-                            <span x-text="openReguler ? 'Tutup syarat singkat' : 'Lihat syarat singkat'">Lihat syarat singkat</span>
-                            <span class="caret-rotate inline-flex shrink-0" :class="{ 'is-open': openReguler }">
-                                <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
-                            </span>
-                        </button>
-
-                        <div
-                            id="scheme-panel-reguler"
-                            x-show="openReguler"
-                            x-collapse
-                            x-cloak
-                            class="pt-2 space-y-3"
-                        >
-                            <ul class="space-y-1.5 text-xs sm:text-sm text-white/95">
-                                @foreach ($reguler['criteria'] as $criterion)
-                                    <li class="flex items-start gap-2">
-                                        <x-phosphor-check-circle-fill class="size-4 text-brand-200 shrink-0 mt-0.5" aria-hidden="true" />
-                                        <span>{{ $criterion }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                            <a
-                                href="{{ route('services') }}#skema-reguler"
-                                class="inline-flex items-center gap-1.5 min-h-11 text-xs sm:text-sm font-extrabold text-white underline decoration-brand-200 underline-offset-4"
-                            >
-                                <span>{{ $reguler['cta'] }}</span>
-                                <x-phosphor-arrow-right-bold class="size-4 shrink-0" aria-hidden="true" />
-                            </a>
-                        </div>
+                    <div class="relative z-10 mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-xs font-bold text-brand-200 group-hover:text-white transition-colors">
+                        <span>Lihat detail skema & syarat</span>
+                        <x-phosphor-arrow-up-right-bold class="size-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
                     </div>
                 </article>
             </div>
 
-            <!-- JALUR 2: Self Declare -->
-            <div
-                :class="{ 'is-scheme-highlighted': pulseSelf }"
-                class="scheme-card-stage col-span-1"
-            >
-                <div class="scheme-aura-glow" aria-hidden="true"></div>
-                <div class="scheme-light-line" aria-hidden="true"></div>
+            <!-- JALUR 2 & 3: 2-Column Subgrid underneath Reguler -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 flex-1">
+                <!-- JALUR 2: Self Declare Mandiri -->
+                <div
+                    :class="{ 'is-scheme-highlighted': pulseSelfMandiri }"
+                    class="scheme-card-stage h-full"
+                >
+                    <div class="scheme-aura-glow" aria-hidden="true"></div>
+                    <div class="scheme-light-line" aria-hidden="true"></div>
 
-                <article class="h-full bento-card bento-interactive spotlight-surface p-5 sm:p-7 flex flex-col justify-between">
-                    <div class="scheme-surface-sheen" aria-hidden="true"></div>
+                    <article
+                        @click="openModal('self_declare_mandiri')"
+                        role="button"
+                        tabindex="0"
+                        @keydown.enter="openModal('self_declare_mandiri')"
+                        @keydown.space.prevent="openModal('self_declare_mandiri')"
+                        aria-haspopup="dialog"
+                        class="h-full bento-card bento-interactive spotlight-surface p-4 sm:p-5 flex flex-col justify-between cursor-pointer group"
+                    >
+                        <div class="scheme-surface-sheen" aria-hidden="true"></div>
 
-                    <div class="relative z-10">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <p class="text-[0.7rem] sm:text-xs font-extrabold tracking-[0.12em] uppercase text-brand-700">
-                                    {{ $selfDeclare['badge'] }}
-                                </p>
-                                <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-brand-900">
-                                    {{ $selfDeclare['title'] }}
-                                </h2>
+                        <div class="relative z-10">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="text-[0.68rem] sm:text-[0.72rem] font-extrabold tracking-[0.12em] uppercase text-brand-700">
+                                        {{ $sdMandiri['badge'] }}
+                                    </p>
+                                    <h2 class="mt-0.5 text-base sm:text-lg font-extrabold text-brand-900 leading-snug">
+                                        {{ $sdMandiri['title'] }}
+                                    </h2>
+                                </div>
+                                <x-icon-morph name="user-check" size-class="size-6 sm:size-7 shrink-0 text-brand-700" />
                             </div>
-                            <x-icon-morph name="storefront" size-class="size-8 sm:size-10 shrink-0" />
+
+                            <p class="mt-2 text-xs text-brand-900/80 leading-relaxed">
+                                {{ $sdMandiri['summary'] }}
+                            </p>
                         </div>
 
-                        <p class="mt-2.5 hidden sm:block text-sm sm:text-base text-brand-900/80 leading-relaxed">
-                            {{ $selfDeclare['summary'] }}
-                        </p>
-                        <p class="mt-2 sm:hidden text-xs text-brand-900/80 leading-relaxed">
-                            {{ $selfDeclare['mobile_summary'] }}
-                        </p>
-                    </div>
-
-                    <!-- Interactive Expandable Criteria (PRD 7.1 Kartu Jalur) -->
-                    <div class="relative z-10 mt-4 pt-3 border-t border-brand-200/60">
-                        <button
-                            type="button"
-                            @click="openSelf = !openSelf"
-                            :aria-expanded="openSelf ? 'true' : 'false'"
-                            aria-controls="scheme-panel-self-declare"
-                            class="min-h-11 w-full flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-bold text-brand-700 cursor-pointer"
-                        >
-                            <span x-text="openSelf ? 'Tutup syarat singkat' : 'Lihat syarat singkat'">Lihat syarat singkat</span>
-                            <span class="caret-rotate inline-flex shrink-0" :class="{ 'is-open': openSelf }">
-                                <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
-                            </span>
-                        </button>
-
-                        <div
-                            id="scheme-panel-self-declare"
-                            x-show="openSelf"
-                            x-collapse
-                            x-cloak
-                            class="pt-2 space-y-3"
-                        >
-                            <ul class="space-y-1.5 text-xs sm:text-sm text-brand-900/85">
-                                @foreach ($selfDeclare['criteria'] as $criterion)
-                                    <li class="flex items-start gap-2">
-                                        <x-phosphor-check-circle-fill class="size-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
-                                        <span>{{ $criterion }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                            <a
-                                href="{{ route('services') }}#skema-self-declare"
-                                class="inline-flex items-center gap-1.5 min-h-11 text-xs sm:text-sm font-extrabold text-brand-700 hover:text-brand-500 underline decoration-brand-300 underline-offset-4"
-                            >
-                                <span>{{ $selfDeclare['cta'] }}</span>
-                                <x-phosphor-arrow-right-bold class="size-4 shrink-0" aria-hidden="true" />
-                            </a>
+                        <div class="relative z-10 mt-3 pt-2.5 border-t border-brand-200/60 flex items-center justify-between text-xs font-bold text-brand-700 group-hover:text-brand-900 transition-colors">
+                            <span>Detail skema</span>
+                            <x-phosphor-arrow-up-right-bold class="size-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
                         </div>
-                    </div>
-                </article>
+                    </article>
+                </div>
+
+                <!-- JALUR 3: Self Declare Fasilitasi -->
+                <div
+                    :class="{ 'is-scheme-highlighted': pulseSelfFasilitasi }"
+                    class="scheme-card-stage h-full"
+                >
+                    <div class="scheme-aura-glow" aria-hidden="true"></div>
+                    <div class="scheme-light-line" aria-hidden="true"></div>
+
+                    <article
+                        @click="openModal('self_declare_fasilitasi')"
+                        role="button"
+                        tabindex="0"
+                        @keydown.enter="openModal('self_declare_fasilitasi')"
+                        @keydown.space.prevent="openModal('self_declare_fasilitasi')"
+                        aria-haspopup="dialog"
+                        class="h-full bento-card bento-interactive spotlight-surface p-4 sm:p-5 flex flex-col justify-between cursor-pointer group"
+                    >
+                        <div class="scheme-surface-sheen" aria-hidden="true"></div>
+
+                        <div class="relative z-10">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="text-[0.68rem] sm:text-[0.72rem] font-extrabold tracking-[0.12em] uppercase text-brand-700">
+                                        {{ $sdFasilitasi['badge'] }}
+                                    </p>
+                                    <h2 class="mt-0.5 text-base sm:text-lg font-extrabold text-brand-900 leading-snug">
+                                        {{ $sdFasilitasi['title'] }}
+                                    </h2>
+                                </div>
+                                <x-icon-morph name="hand-coins" size-class="size-6 sm:size-7 shrink-0 text-brand-700" />
+                            </div>
+
+                            <p class="mt-2 text-xs text-brand-900/80 leading-relaxed">
+                                {{ $sdFasilitasi['summary'] }}
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-3 pt-2.5 border-t border-brand-200/60 flex items-center justify-between text-xs font-bold text-brand-700 group-hover:text-brand-900 transition-colors">
+                            <span>Detail skema</span>
+                            <x-phosphor-arrow-up-right-bold class="size-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
+                        </div>
+                    </article>
+                </div>
             </div>
+
+            <!-- Scheme Detail Pop-up Modal (PRD & Revisi 3) -->
+            <template x-teleport="body">
+                <div
+                    x-show="activeModal !== null"
+                    x-cloak
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Detail skema jalur sertifikasi halal"
+                    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 lg:p-6 overflow-y-auto"
+                >
+                    <!-- Scrim / Backdrop -->
+                    <div
+                        x-show="activeModal !== null"
+                        x-transition:enter="transition ease-out duration-250"
+                        x-transition:enter-start="opacity-0"
+                        x-transition:enter-end="opacity-100"
+                        x-transition:leave="transition ease-in duration-150"
+                        x-transition:leave-start="opacity-100"
+                        x-transition:leave-end="opacity-0"
+                        @click="closeModal()"
+                        class="fixed inset-0 bg-brand-900/65 backdrop-blur-sm cursor-pointer"
+                        aria-hidden="true"
+                    ></div>
+
+                    <!-- Modal Dialog Card (Looping for each scheme) -->
+                    @foreach ($schemesList as $sKey => $scheme)
+                        <div
+                            x-show="activeModal === '{{ $sKey }}'"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-200"
+                            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                            @click.stop
+                            class="relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl {{ $sKey === 'reguler' ? 'bento-card-purple text-white shadow-2xl' : 'bento-card bg-white text-brand-900 shadow-2xl border border-brand-200/80' }} p-5 sm:p-8 my-auto"
+                        >
+                            <!-- Close Button -->
+                            <button
+                                type="button"
+                                @click="closeModal()"
+                                aria-label="Tutup detail skema"
+                                class="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex size-9 sm:size-10 items-center justify-center rounded-full {{ $sKey === 'reguler' ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-brand-100 hover:bg-brand-200 text-brand-900' }} transition-colors cursor-pointer"
+                            >
+                                <x-phosphor-x-bold class="size-4" aria-hidden="true" />
+                            </button>
+
+                            <!-- Scheme Header -->
+                            <div class="flex items-start justify-between gap-3 pr-10">
+                                <div>
+                                    <p class="text-xs font-extrabold tracking-[0.14em] uppercase {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }}">
+                                        {{ $scheme['badge'] }}
+                                    </p>
+                                    <h3 class="mt-1 text-xl sm:text-2xl font-extrabold {{ $sKey === 'reguler' ? 'text-white' : 'text-brand-900' }} leading-tight">
+                                        {{ $scheme['title'] }}
+                                    </h3>
+                                </div>
+                                <div class="shrink-0">
+                                    @if (($scheme['icon'] ?? '') === 'buildings')
+                                        <x-icon-morph name="buildings" size-class="size-9 sm:size-10" duotone-class="text-brand-200" fill-class="text-white" />
+                                    @elseif (($scheme['icon'] ?? '') === 'user-check')
+                                        <x-icon-morph name="user-check" size-class="size-9 sm:size-10" />
+                                    @else
+                                        <x-icon-morph name="hand-coins" size-class="size-9 sm:size-10" />
+                                    @endif
+                                </div>
+                            </div>
+
+                            <!-- Official Definition Paragraph -->
+                            <div class="mt-4 pt-3.5 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }}">
+                                <p class="text-[0.72rem] sm:text-xs font-extrabold tracking-wider uppercase {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }}">
+                                    Definisi & Prosedur Resmi
+                                </p>
+                                <p class="mt-1.5 text-xs sm:text-sm {{ $sKey === 'reguler' ? 'text-white/90' : 'text-brand-900/85' }} leading-relaxed">
+                                    {{ $scheme['definition'] }}
+                                </p>
+                            </div>
+
+                            <!-- Short Criteria Checklist -->
+                            <div class="mt-4 pt-3.5 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }} space-y-2">
+                                <p class="text-[0.72rem] sm:text-xs font-extrabold tracking-wider uppercase {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }}">
+                                    {{ $scheme['criteria_label'] ?? 'Kriteria Utama:' }}
+                                </p>
+                                <ul class="space-y-2 text-xs sm:text-sm {{ $sKey === 'reguler' ? 'text-white/95' : 'text-brand-900/90' }}">
+                                    @foreach ($scheme['criteria'] as $criterion)
+                                        <li class="flex items-start gap-2.5">
+                                            <x-phosphor-check-circle-fill class="size-4.5 {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }} shrink-0 mt-0.5" aria-hidden="true" />
+                                            <span class="leading-snug">{{ $criterion }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+
+                            <!-- Footer with Pill Button "Selengkapnya" -->
+                            <div class="mt-6 pt-4 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }} flex items-center justify-between gap-3">
+                                <button
+                                    type="button"
+                                    @click="closeModal()"
+                                    class="text-xs sm:text-sm font-semibold {{ $sKey === 'reguler' ? 'text-white/70 hover:text-white' : 'text-brand-900/70 hover:text-brand-900' }} cursor-pointer"
+                                >
+                                    Tutup
+                                </button>
+
+                                <a
+                                    href="{{ route('services') }}#skema-{{ str_replace('_', '-', $sKey) }}"
+                                    class="{{ $sKey === 'reguler' ? 'btn-outline-light' : 'btn-primary' }} rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-sm hover:scale-105 active:scale-95 transition-transform"
+                                >
+                                    <span>Selengkapnya</span>
+                                    <x-phosphor-arrow-right-bold class="size-3.5 btn-arrow shrink-0" aria-hidden="true" />
+                                </a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </template>
         </div>
 
         <!-- Bottom Row Bento Cards: Unified Kewajiban & Pendampingan (8 cols, width of two former cards) + Aktivitas Terbaru Carousel (4 cols) -->

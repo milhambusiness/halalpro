@@ -23,7 +23,7 @@ class LandingAndSeoTest extends TestCase
         $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
 
         // Disclaimer & Company Data
-        $response->assertSee('Kami penyedia jasa pendampingan swasta, bukan instansi pemerintah dan bukan penerbit sertifikat halal.');
+        $response->assertSee('Kami penyedia layanan jasa konsultasi dan pendampingan pengajuan sertifikasi produk halal, bukan instansi pemerintah dan bukan penerbit sertifikat.');
         $response->assertSee('PT. Halal Pro Indonesia');
         $response->assertSee('AHU-012781.AH.01.30.Tahun 2026');
         $response->assertSee('1104260071054');
@@ -64,6 +64,8 @@ class LandingAndSeoTest extends TestCase
             ->assertSee('Persiapan dan Penyusunan Dokumen')
             ->assertSee('Sidang Fatwa (MUI) & Penerbitan Sertifikat Halal (BPJPH)')
             ->assertSee('id="skema-self-declare"', false)
+            ->assertSee('id="skema-self-declare-mandiri"', false)
+            ->assertSee('id="skema-self-declare-fasilitasi"', false)
             ->assertSee('id="skema-reguler"', false)
             ->assertSee('id="sertifikasi-barang"', false)
             ->assertSee('id="sertifikasi-jasa"', false)

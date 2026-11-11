@@ -96,11 +96,24 @@ export function registerNavigationAndForm(Alpine) {
     }));
 
     Alpine.data('schemeExplorer', () => ({
+        activeModal: null,
         openSelf: false,
         openReguler: false,
         pulseSelf: false,
         pulseReguler: false,
+        pulseSelfMandiri: false,
+        pulseSelfFasilitasi: false,
         timers: [],
+
+        openModal(schemeKey) {
+            this.activeModal = schemeKey;
+            document.body.classList.add('overflow-hidden');
+        },
+
+        closeModal() {
+            this.activeModal = null;
+            document.body.classList.remove('overflow-hidden');
+        },
 
         clearTimers() {
             this.timers.forEach((id) => clearTimeout(id));
@@ -126,18 +139,24 @@ export function registerNavigationAndForm(Alpine) {
 
             this.pulseSelf = false;
             this.pulseReguler = false;
+            this.pulseSelfMandiri = false;
+            this.pulseSelfFasilitasi = false;
 
             if (reducedMotion) {
                 this.timers.push(
                     setTimeout(() => {
-                        this.pulseSelf = true;
                         this.pulseReguler = true;
+                        this.pulseSelfMandiri = true;
+                        this.pulseSelfFasilitasi = true;
+                        this.pulseSelf = true;
                     }, 30),
                 );
                 this.timers.push(
                     setTimeout(() => {
-                        this.pulseSelf = false;
                         this.pulseReguler = false;
+                        this.pulseSelfMandiri = false;
+                        this.pulseSelfFasilitasi = false;
+                        this.pulseSelf = false;
                     }, 1200),
                 );
                 return;
@@ -148,25 +167,29 @@ export function registerNavigationAndForm(Alpine) {
 
             this.timers.push(
                 setTimeout(() => {
-                    this.pulseSelf = true;
+                    this.pulseReguler = true;
                 }, startDelay),
             );
 
             this.timers.push(
                 setTimeout(() => {
-                    this.pulseReguler = true;
+                    this.pulseSelfMandiri = true;
+                    this.pulseSelfFasilitasi = true;
+                    this.pulseSelf = true;
                 }, startDelay + 160),
             );
 
             this.timers.push(
                 setTimeout(() => {
-                    this.pulseSelf = false;
+                    this.pulseReguler = false;
                 }, startDelay + 2250),
             );
 
             this.timers.push(
                 setTimeout(() => {
-                    this.pulseReguler = false;
+                    this.pulseSelfMandiri = false;
+                    this.pulseSelfFasilitasi = false;
+                    this.pulseSelf = false;
                 }, startDelay + 2410),
             );
         },

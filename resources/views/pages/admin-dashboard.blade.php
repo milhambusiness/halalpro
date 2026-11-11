@@ -177,7 +177,17 @@
                                                 </span>
                                             @endif
 
-                                            @if (strcasecmp($schemeNorm, 'Self Declare') === 0)
+                                            @if (strcasecmp($schemeNorm, 'Self Declare Mandiri') === 0)
+                                                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                                                    <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                                                    <span>SD Mandiri</span>
+                                                </span>
+                                            @elseif (strcasecmp($schemeNorm, 'Self Declare Fasilitasi') === 0)
+                                                <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-bold text-teal-700">
+                                                    <span class="size-1.5 rounded-full bg-teal-500"></span>
+                                                    <span>SD Fasilitasi</span>
+                                                </span>
+                                            @elseif (stripos($schemeNorm, 'Self Declare') !== false)
                                                 <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
                                                     <span class="size-1.5 rounded-full bg-emerald-500"></span>
                                                     <span>Self Declare</span>

@@ -1,7 +1,6 @@
 @php
     $productGroups = (array) __('landing.form.product_groups');
     $schemeOptions = (array) __('landing.form.scheme_options');
-    $calloutPoints = (array) __('landing.form.callout_points');
     $utm = request()->only(['utm_source', 'utm_medium', 'utm_campaign']);
 @endphp
 
@@ -29,7 +28,7 @@
         </button>
     </div>
 
-    <!-- Popup Modal Backdrop & Dialog (Exact Same 2-Column Bento Layout) -->
+    <!-- Popup Modal Backdrop & Dialog (Focused Single-Card Form Dialog) -->
     <template x-teleport="body">
         <div
             x-show="isOpen"
@@ -53,7 +52,7 @@
                 aria-hidden="true"
             ></div>
 
-            <!-- Modal Content (Centered, Max Width, Smooth Zoom/Scale In) -->
+            <!-- Modal Content (Focused Single-Card Form Dialog) -->
             <div
                 x-show="isOpen"
                 x-transition:enter="transition ease-out duration-300"
@@ -63,24 +62,24 @@
                 x-transition:leave-start="opacity-100 scale-100 translate-y-0"
                 x-transition:leave-end="opacity-0 scale-95 translate-y-2"
                 @click.stop
-                class="relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-brand-50 p-4 sm:p-7 shadow-2xl border border-brand-200/80 my-auto"
+                class="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white p-5 sm:p-8 shadow-2xl border border-brand-200/80 my-auto"
             >
                 <!-- Close Button -->
                 <button
                     type="button"
                     @click="close()"
                     aria-label="Tutup formulir"
-                    class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex size-10 items-center justify-center rounded-full bg-white/90 text-brand-900 hover:bg-white hover:text-brand-700 shadow-md transition-all hover:scale-105 active:scale-95 cursor-pointer border border-brand-200"
+                    class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex size-9 sm:size-10 items-center justify-center rounded-full bg-brand-50 hover:bg-brand-100 text-brand-900 shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer border border-brand-200"
                 >
                     <x-phosphor-x-bold class="size-4" aria-hidden="true" />
                 </button>
 
-                <!-- Section Header (Same as lead-form) -->
-                <div class="max-w-2xl space-y-1.5 mb-5 sm:mb-7 pr-10">
+                <!-- Section Header -->
+                <div class="space-y-1.5 mb-5 pr-10">
                     <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
                         {{ __('landing.form.eyebrow') }}
                     </p>
-                    <h2 id="modal-lead-form-heading" class="text-xl sm:text-3xl font-extrabold tracking-tight text-brand-900 leading-tight">
+                    <h2 id="modal-lead-form-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-900 leading-tight">
                         {{ __('landing.form.card_title') }}
                     </h2>
                     <p class="text-xs sm:text-sm text-brand-900/75 leading-relaxed">
@@ -88,308 +87,271 @@
                     </p>
                 </div>
 
-                <!-- 2-Column Bento Layout (Exactly matching lead-form) -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                    <!-- Left: Purple Value & Motivation Card (5 columns) -->
-                    <div class="lg:col-span-5 bento-card-purple spotlight-surface p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-xl">
-                        <div class="relative z-10 space-y-2.5">
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">
-                                {{ __('landing.form.callout_title') }}
-                            </h3>
-                            <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
-                                {{ __('landing.form.callout_subtitle') }}
-                            </p>
-                        </div>
-
-                        <!-- 3 Highlights -->
-                        <ul class="relative z-10 space-y-2.5">
-                            @foreach ($calloutPoints as $point)
-                                <li class="flex items-center gap-2.5">
-                                    <x-phosphor-check-circle-fill class="size-4 sm:size-5 text-brand-200 shrink-0" aria-hidden="true" />
-                                    <span class="text-xs sm:text-sm font-bold text-white leading-snug">
-                                        {{ $point }}
-                                    </span>
-                                </li>
-                            @endforeach
-                        </ul>
-
-                        <!-- Bottom Note -->
-                        <div class="relative z-10 pt-3 border-t border-white/20">
-                            <p class="text-xs text-brand-200/90 leading-relaxed">
-                                {{ __('landing.form.callout_footer') }}
-                            </p>
+                @if ($errors->any())
+                    <div role="alert" class="mb-4 rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs sm:text-sm text-red-900">
+                        <div class="flex items-start gap-2">
+                            <x-phosphor-warning-circle-fill class="size-4 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
+                            <div>
+                                <p class="font-bold">Mohon periksa kembali isian formulir Anda:</p>
+                                <ul class="mt-1 list-disc pl-4 space-y-0.5 text-xs">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
                         </div>
                     </div>
+                @endif
 
-                    <!-- Right: Lead Form Card (7 columns) -->
-                    <div class="lg:col-span-7 bento-card p-5 sm:p-7 shadow-xl border border-brand-200/70">
-                        @if ($errors->any())
-                            <div role="alert" class="mb-4 rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs sm:text-sm text-red-900">
-                                <div class="flex items-start gap-2">
-                                    <x-phosphor-warning-circle-fill class="size-4 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
-                                    <div>
-                                        <p class="font-bold">Mohon periksa kembali isian formulir Anda:</p>
-                                        <ul class="mt-1 list-disc pl-4 space-y-0.5 text-xs">
-                                            @foreach ($errors->all() as $error)
-                                                <li>{{ $error }}</li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
+                <form
+                    method="POST"
+                    action="{{ route('lead.store') }}"
+                    novalidate
+                    x-data="leadFormState({
+                        name: @js(old('name', '')),
+                        whatsapp: @js(old('whatsapp', '')),
+                    })"
+                    class="space-y-3.5"
+                >
+                    @csrf
 
-                        <form
-                            method="POST"
-                            action="{{ route('lead.store') }}"
-                            novalidate
-                            x-data="leadFormState({
-                                name: @js(old('name', '')),
-                                whatsapp: @js(old('whatsapp', '')),
-                            })"
-                            class="space-y-3.5"
-                        >
-                            @csrf
+                    <!-- Honeypot Anti-Spam Field -->
+                    <div class="hp-trap-wrap" aria-hidden="true">
+                        <label for="modal_website_url">Jangan isi kolom ini</label>
+                        <input
+                            type="text"
+                            id="modal_website_url"
+                            name="website_url"
+                            value=""
+                            tabindex="-1"
+                            autocomplete="off"
+                        />
+                    </div>
 
-                            <!-- Honeypot Anti-Spam Field -->
-                            <div class="hp-trap-wrap" aria-hidden="true">
-                                <label for="modal_website_url">Jangan isi kolom ini</label>
+                    <!-- UTM Hidden Fields -->
+                    <input type="hidden" name="utm_source" value="{{ old('utm_source', $utm['utm_source'] ?? '') }}">
+                    <input type="hidden" name="utm_medium" value="{{ old('utm_medium', $utm['utm_medium'] ?? '') }}">
+                    <input type="hidden" name="utm_campaign" value="{{ old('utm_campaign', $utm['utm_campaign'] ?? '') }}">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Name -->
+                        <div>
+                            <div class="floating-group">
                                 <input
                                     type="text"
-                                    id="modal_website_url"
-                                    name="website_url"
-                                    value=""
-                                    tabindex="-1"
-                                    autocomplete="off"
+                                    id="modal-lead-name"
+                                    name="name"
+                                    value="{{ old('name') }}"
+                                    x-model="name"
+                                    @blur="touched.name = true"
+                                    placeholder=" "
+                                    required
+                                    autocomplete="name"
+                                    :class="{
+                                        'is-valid': nameStatus === 'valid',
+                                        'is-invalid': nameStatus === 'invalid' || {{ $errors->has('name') ? 'true' : 'false' }}
+                                    }"
+                                    class="floating-input {{ $errors->has('name') ? 'is-invalid' : '' }}"
                                 />
-                            </div>
-
-                            <!-- UTM Hidden Fields -->
-                            <input type="hidden" name="utm_source" value="{{ old('utm_source', $utm['utm_source'] ?? '') }}">
-                            <input type="hidden" name="utm_medium" value="{{ old('utm_medium', $utm['utm_medium'] ?? '') }}">
-                            <input type="hidden" name="utm_campaign" value="{{ old('utm_campaign', $utm['utm_campaign'] ?? '') }}">
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                <!-- Name -->
-                                <div>
-                                    <div class="floating-group">
-                                        <input
-                                            type="text"
-                                            id="modal-lead-name"
-                                            name="name"
-                                            value="{{ old('name') }}"
-                                            x-model="name"
-                                            @blur="touched.name = true"
-                                            placeholder=" "
-                                            required
-                                            autocomplete="name"
-                                            :class="{
-                                                'is-valid': nameStatus === 'valid',
-                                                'is-invalid': nameStatus === 'invalid' || {{ $errors->has('name') ? 'true' : 'false' }}
-                                            }"
-                                            class="floating-input {{ $errors->has('name') ? 'is-invalid' : '' }}"
-                                        />
-                                        <label for="modal-lead-name" class="floating-label">
-                                            {{ __('landing.form.fields.name') }}
-                                        </label>
-                                        <span class="pointer-events-none absolute right-3 top-4">
-                                            <x-phosphor-check-circle-fill
-                                                x-show="nameStatus === 'valid'"
-                                                x-cloak
-                                                class="size-5 text-green-600"
-                                                aria-hidden="true"
-                                            />
-                                            <x-phosphor-warning-circle-fill
-                                                x-show="nameStatus === 'invalid'"
-                                                x-cloak
-                                                class="size-5 text-red-600"
-                                                aria-hidden="true"
-                                            />
-                                        </span>
-                                    </div>
-                                    @error('name')
-                                        <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                <!-- Business Name -->
-                                <div>
-                                    <div class="floating-group">
-                                        <input
-                                            type="text"
-                                            id="modal-lead-business"
-                                            name="business_name"
-                                            value="{{ old('business_name') }}"
-                                            placeholder=" "
-                                            autocomplete="organization"
-                                            class="floating-input {{ $errors->has('business_name') ? 'is-invalid' : '' }}"
-                                        />
-                                        <label for="modal-lead-business" class="floating-label">
-                                            {{ __('landing.form.fields.business_name') }}
-                                        </label>
-                                    </div>
-                                    @error('business_name')
-                                        <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                <!-- WhatsApp -->
-                                <div>
-                                    <div class="floating-group">
-                                        <input
-                                            type="tel"
-                                            id="modal-lead-whatsapp"
-                                            name="whatsapp"
-                                            value="{{ old('whatsapp') }}"
-                                            x-model="whatsapp"
-                                            @blur="touched.whatsapp = true"
-                                            placeholder=" "
-                                            required
-                                            inputmode="tel"
-                                            autocomplete="tel"
-                                            :class="{
-                                                'is-valid': whatsappStatus === 'valid',
-                                                'is-invalid': whatsappStatus === 'invalid' || {{ $errors->has('whatsapp') ? 'true' : 'false' }}
-                                            }"
-                                            class="floating-input {{ $errors->has('whatsapp') ? 'is-invalid' : '' }}"
-                                        />
-                                        <label for="modal-lead-whatsapp" class="floating-label">
-                                            {{ __('landing.form.fields.whatsapp') }}
-                                        </label>
-                                        <span class="pointer-events-none absolute right-3 top-4">
-                                            <x-phosphor-check-circle-fill
-                                                x-show="whatsappStatus === 'valid'"
-                                                x-cloak
-                                                class="size-5 text-green-600"
-                                                aria-hidden="true"
-                                            />
-                                            <x-phosphor-warning-circle-fill
-                                                x-show="whatsappStatus === 'invalid'"
-                                                x-cloak
-                                                class="size-5 text-red-600"
-                                                aria-hidden="true"
-                                            />
-                                        </span>
-                                    </div>
-                                    @error('whatsapp')
-                                        <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                <!-- Product Type -->
-                                <div>
-                                    <div class="floating-group">
-                                        <select
-                                            id="modal-lead-product-type"
-                                            name="product_type"
-                                            required
-                                            class="floating-select appearance-none {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
-                                        >
-                                            @foreach ($productGroups as $groupLabel => $groupItems)
-                                                <optgroup label="{{ $groupLabel }}">
-                                                    @foreach ($groupItems as $val => $label)
-                                                        <option value="{{ $val }}" @selected(old('product_type', 'Makanan dan minuman') === $val)>
-                                                            {{ $label }}
-                                                        </option>
-                                                    @endforeach
-                                                </optgroup>
-                                            @endforeach
-                                        </select>
-                                        <label for="modal-lead-product-type" class="floating-label">
-                                            {{ __('landing.form.fields.product_type') }}
-                                        </label>
-                                        <span class="pointer-events-none absolute right-3 top-4 text-brand-700">
-                                            <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
-                                        </span>
-                                    </div>
-                                    @error('product_type')
-                                        <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            <!-- Scheme Interest -->
-                            <div>
-                                <div class="floating-group">
-                                    <select
-                                        id="modal-lead-scheme"
-                                        name="scheme_interest"
-                                        required
-                                        class="floating-select appearance-none {{ $errors->has('scheme_interest') ? 'is-invalid' : '' }}"
-                                    >
-                                        @foreach ($schemeOptions as $val => $label)
-                                            <option value="{{ $val }}" @selected(old('scheme_interest', 'Belum tahu') === $val)>
-                                                {{ $label }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    <label for="modal-lead-scheme" class="floating-label">
-                                        {{ __('landing.form.fields.scheme_interest') }}
-                                    </label>
-                                    <span class="pointer-events-none absolute right-3 top-4 text-brand-700">
-                                        <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
-                                    </span>
-                                </div>
-                                @error('scheme_interest')
-                                    <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <!-- Message -->
-                            <div>
-                                <div class="floating-group">
-                                    <textarea
-                                        id="modal-lead-message"
-                                        name="message"
-                                        rows="2"
-                                        placeholder=" "
-                                        class="floating-input min-h-16 {{ $errors->has('message') ? 'is-invalid' : '' }}"
-                                    >{{ old('message') }}</textarea>
-                                    <label for="modal-lead-message" class="floating-label">
-                                        {{ __('landing.form.fields.message') }}
-                                    </label>
-                                </div>
-                                @error('message')
-                                    <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <!-- Privacy Consent -->
-                            <div class="pt-0.5">
-                                <label for="modal-lead-consent" class="flex items-start gap-2.5 cursor-pointer min-h-10 py-1">
-                                    <input
-                                        type="checkbox"
-                                        id="modal-lead-consent"
-                                        name="consent"
-                                        value="1"
-                                        @checked(old('consent'))
-                                        required
-                                        class="mt-1 size-4 sm:size-5 rounded border-brand-300 text-brand-700 focus:ring-brand-500"
-                                    />
-                                    <span class="text-xs text-brand-900/85 leading-relaxed">
-                                        {{ __('landing.form.fields.consent') }}
-                                        <a
-                                            href="{{ route('privacy') }}"
-                                            class="font-bold text-brand-700 hover:text-brand-500 underline decoration-brand-300 underline-offset-4"
-                                        >
-                                            {{ __('landing.form.fields.privacy_link') }}
-                                        </a>.*
-                                    </span>
+                                <label for="modal-lead-name" class="floating-label">
+                                    {{ __('landing.form.fields.name') }}
                                 </label>
-                                @error('consent')
-                                    <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-                                @enderror
+                                <span class="pointer-events-none absolute right-3 top-4">
+                                    <x-phosphor-check-circle-fill
+                                        x-show="nameStatus === 'valid'"
+                                        x-cloak
+                                        class="size-5 text-green-600"
+                                        aria-hidden="true"
+                                    />
+                                    <x-phosphor-warning-circle-fill
+                                        x-show="nameStatus === 'invalid'"
+                                        x-cloak
+                                        class="size-5 text-red-600"
+                                        aria-hidden="true"
+                                    />
+                                </span>
                             </div>
+                            @error('name')
+                                <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                            <!-- Submit Button -->
-                            <button type="submit" class="btn-wa w-full py-3.5 text-sm sm:text-base cursor-pointer">
-                                <x-phosphor-whatsapp-logo-fill class="size-5 shrink-0" aria-hidden="true" />
-                                <span>{{ __('landing.form.submit') }}</span>
-                                <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                            </button>
-                        </form>
+                        <!-- Business Name -->
+                        <div>
+                            <div class="floating-group">
+                                <input
+                                    type="text"
+                                    id="modal-lead-business"
+                                    name="business_name"
+                                    value="{{ old('business_name') }}"
+                                    placeholder=" "
+                                    autocomplete="organization"
+                                    class="floating-input {{ $errors->has('business_name') ? 'is-invalid' : '' }}"
+                                />
+                                <label for="modal-lead-business" class="floating-label">
+                                    {{ __('landing.form.fields.business_name') }}
+                                </label>
+                            </div>
+                            @error('business_name')
+                                <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div>
+                            <div class="floating-group">
+                                <input
+                                    type="tel"
+                                    id="modal-lead-whatsapp"
+                                    name="whatsapp"
+                                    value="{{ old('whatsapp') }}"
+                                    x-model="whatsapp"
+                                    @blur="touched.whatsapp = true"
+                                    placeholder=" "
+                                    required
+                                    inputmode="tel"
+                                    autocomplete="tel"
+                                    :class="{
+                                        'is-valid': whatsappStatus === 'valid',
+                                        'is-invalid': whatsappStatus === 'invalid' || {{ $errors->has('whatsapp') ? 'true' : 'false' }}
+                                    }"
+                                    class="floating-input {{ $errors->has('whatsapp') ? 'is-invalid' : '' }}"
+                                />
+                                <label for="modal-lead-whatsapp" class="floating-label">
+                                    {{ __('landing.form.fields.whatsapp') }}
+                                </label>
+                                <span class="pointer-events-none absolute right-3 top-4">
+                                    <x-phosphor-check-circle-fill
+                                        x-show="whatsappStatus === 'valid'"
+                                        x-cloak
+                                        class="size-5 text-green-600"
+                                        aria-hidden="true"
+                                    />
+                                    <x-phosphor-warning-circle-fill
+                                        x-show="whatsappStatus === 'invalid'"
+                                        x-cloak
+                                        class="size-5 text-red-600"
+                                        aria-hidden="true"
+                                    />
+                                </span>
+                            </div>
+                            @error('whatsapp')
+                                <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- Product Type -->
+                        <div>
+                            <div class="floating-group">
+                                <select
+                                    id="modal-lead-product-type"
+                                    name="product_type"
+                                    required
+                                    class="floating-select appearance-none {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
+                                >
+                                    @foreach ($productGroups as $groupLabel => $groupItems)
+                                        <optgroup label="{{ $groupLabel }}">
+                                            @foreach ($groupItems as $val => $label)
+                                                <option value="{{ $val }}" @selected(old('product_type', 'Makanan dan minuman') === $val)>
+                                                    {{ $label }}
+                                                </option>
+                                            @endforeach
+                                        </optgroup>
+                                    @endforeach
+                                </select>
+                                <label for="modal-lead-product-type" class="floating-label">
+                                    {{ __('landing.form.fields.product_type') }}
+                                </label>
+                                <span class="pointer-events-none absolute right-3 top-4 text-brand-700">
+                                    <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
+                                </span>
+                            </div>
+                            @error('product_type')
+                                <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
                     </div>
-                </div>
+
+                    <!-- Scheme Interest -->
+                    <div>
+                        <div class="floating-group">
+                            <select
+                                id="modal-lead-scheme"
+                                name="scheme_interest"
+                                required
+                                class="floating-select appearance-none {{ $errors->has('scheme_interest') ? 'is-invalid' : '' }}"
+                            >
+                                @foreach ($schemeOptions as $val => $label)
+                                    <option value="{{ $val }}" @selected(old('scheme_interest', 'Belum tahu') === $val)>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <label for="modal-lead-scheme" class="floating-label">
+                                {{ __('landing.form.fields.scheme_interest') }}
+                            </label>
+                            <span class="pointer-events-none absolute right-3 top-4 text-brand-700">
+                                <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
+                            </span>
+                        </div>
+                        @error('scheme_interest')
+                            <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Message -->
+                    <div>
+                        <div class="floating-group">
+                            <textarea
+                                id="modal-lead-message"
+                                name="message"
+                                rows="2"
+                                placeholder=" "
+                                class="floating-input min-h-16 {{ $errors->has('message') ? 'is-invalid' : '' }}"
+                            >{{ old('message') }}</textarea>
+                            <label for="modal-lead-message" class="floating-label">
+                                {{ __('landing.form.fields.message') }}
+                            </label>
+                        </div>
+                        @error('message')
+                            <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Privacy Consent -->
+                    <div class="pt-0.5">
+                        <label for="modal-lead-consent" class="flex items-start gap-2.5 cursor-pointer min-h-10 py-1">
+                            <input
+                                type="checkbox"
+                                id="modal-lead-consent"
+                                name="consent"
+                                value="1"
+                                @checked(old('consent'))
+                                required
+                                class="mt-1 size-4 sm:size-5 rounded border-brand-300 text-brand-700 focus:ring-brand-500"
+                            />
+                            <span class="text-xs text-brand-900/85 leading-relaxed">
+                                {{ __('landing.form.fields.consent') }}
+                                <a
+                                    href="{{ route('privacy') }}"
+                                    class="font-bold text-brand-700 hover:text-brand-500 underline decoration-brand-300 underline-offset-4"
+                                >
+                                    {{ __('landing.form.fields.privacy_link') }}
+                                </a>.*
+                            </span>
+                        </label>
+                        @error('consent')
+                            <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-wa w-full py-3.5 text-sm sm:text-base cursor-pointer">
+                        <x-phosphor-whatsapp-logo-fill class="size-5 shrink-0" aria-hidden="true" />
+                        <span>{{ __('landing.form.submit') }}</span>
+                        <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
+                    </button>
+                </form>
             </div>
         </div>
     </template>
