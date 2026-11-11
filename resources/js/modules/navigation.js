@@ -234,4 +234,18 @@ export function registerNavigationAndForm(Alpine) {
             return /^(\+?62|0)8[1-9][0-9]{6,12}$/.test(cleaned) ? 'valid' : 'invalid';
         },
     }));
+
+    Alpine.data('leadModal', () => ({
+        isOpen: false,
+
+        open() {
+            this.isOpen = true;
+            document.body.classList.add('overflow-hidden');
+        },
+
+        close() {
+            this.isOpen = false;
+            document.body.classList.remove('overflow-hidden');
+        },
+    }));
 }

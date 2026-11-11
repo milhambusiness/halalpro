@@ -133,13 +133,14 @@
                     </div>
 
                     <div class="relative z-10 pt-4 border-t border-white/20">
-                        <a
-                            href="{{ route('home') }}#penawaran"
-                            class="btn-outline-light w-full sm:w-auto px-5 py-2.5 text-sm"
+                        <button
+                            type="button"
+                            @click="$dispatch('open-lead-modal')"
+                            class="btn-outline-light w-full sm:w-auto px-5 py-2.5 text-sm cursor-pointer"
                         >
                             <span>Ajukan Pendampingan Reguler</span>
                             <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                        </a>
+                        </button>
                     </div>
                 </article>
 
@@ -196,13 +197,14 @@
                     </div>
 
                     <div class="relative z-10 pt-4 border-t border-brand-200/70">
-                        <a
-                            href="{{ route('home') }}#penawaran"
-                            class="btn-outline-brand w-full sm:w-auto px-5 py-2.5 text-sm"
+                        <button
+                            type="button"
+                            @click="$dispatch('open-lead-modal')"
+                            class="btn-outline-brand w-full sm:w-auto px-5 py-2.5 text-sm cursor-pointer"
                         >
                             <span>Ajukan Pendampingan Self Declare</span>
                             <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                        </a>
+                        </button>
                     </div>
                 </article>
             </div>
@@ -473,13 +475,14 @@
             </div>
 
             <div class="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <a
-                    href="{{ route('home') }}#penawaran"
-                    class="btn-outline-light px-5 py-3 text-sm sm:text-base"
+                <button
+                    type="button"
+                    @click="$dispatch('open-lead-modal')"
+                    class="btn-outline-light px-5 py-3 text-sm sm:text-base cursor-pointer"
                 >
                     <span>{{ $servicesPage['cta_form'] }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                </a>
+                </button>
                 <a
                     href="{{ route('wa.redirect', ['source' => 'layanan']) }}"
                     class="btn-wa px-5 py-3 text-sm sm:text-base"

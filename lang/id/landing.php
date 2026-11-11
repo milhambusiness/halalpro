@@ -292,10 +292,10 @@ return [
             ],
             [
                 'slug' => 'dokumen-sjph',
-                'title' => 'Penyusunan Dokumen SJPH',
-                'short_title' => 'Penyusunan Dokumen SJPH',
+                'title' => 'Persiapan dan Penyusunan Dokumen',
+                'short_title' => 'Persiapan dan Penyusunan Dokumen',
                 'summary' => 'Penyusunan Manual SJPH, prosedur dan form pendukung, serta Kebijakan Halal Perusahaan.',
-                'description' => 'Penyusunan dokumen Sistem Jaminan Produk Halal (SJPH) yang sistematis dan aplikatif sesuai profil operasional usaha Anda.',
+                'description' => 'Persiapan serta penyusunan dokumen Sistem Jaminan Produk Halal (SJPH) yang sistematis dan aplikatif sesuai profil operasional usaha Anda.',
                 'icon' => 'file-text',
                 'featured' => false,
                 'deliverables' => [
@@ -337,8 +337,8 @@ return [
             ],
             [
                 'slug' => 'sidang-fatwa',
-                'title' => 'Sidang Fatwa & Penerbitan Sertifikat Halal',
-                'short_title' => 'Sidang Fatwa & Sertifikat',
+                'title' => 'Sidang Fatwa (MUI) & Penerbitan Sertifikat Halal (BPJPH)',
+                'short_title' => 'Sidang Fatwa (MUI) & Sertifikat (BPJPH)',
                 'summary' => 'Monitoring proses sidang fatwa dan pengawalan hingga sertifikat halal resmi terbit.',
                 'description' => 'Pemantauan tahapan sidang fatwa penetapan kehalalan serta pengawalan administrasi akhir hingga sertifikat halal diterbitkan oleh BPJPH.',
                 'icon' => 'seal-check',
@@ -491,7 +491,7 @@ return [
             ],
             [
                 'question' => 'Apa saja ruang lingkup pendampingan yang diberikan PT. Halal Pro Indonesia?',
-                'answer' => 'Ruang lingkup layanan kami berfokus pada 5 tahapan terarah hingga sertifikat halal resmi terbit: (1) Konsultasi Awal & Gap Analysis, (2) Penyusunan Dokumen SJPH, (3) Pendaftaran Sertifikasi Halal di SIHALAL, (4) Pendampingan Audit Halal LPH, serta (5) Sidang Fatwa & Penerbitan Sertifikat Halal.',
+                'answer' => 'Ruang lingkup layanan kami berfokus pada 5 tahapan terarah hingga sertifikat halal resmi terbit: (1) Konsultasi Awal & Gap Analysis, (2) Persiapan dan Penyusunan Dokumen, (3) Pendaftaran Sertifikasi Halal di SIHALAL, (4) Pendampingan Audit Halal LPH, serta (5) Sidang Fatwa (MUI) & Penerbitan Sertifikat Halal (BPJPH).',
             ],
             [
                 'question' => 'Berapa lama estimasi waktu dan biaya jasa konsultasi sertifikasi halal?',
@@ -772,7 +772,7 @@ return [
         'overview_title' => 'Peran & Komitmen Pendampingan Kami',
         'overview_paragraphs' => [
             'Berdasarkan regulasi pemerintah melalui Badan Penyelenggara Jaminan Produk Halal (BPJPH) sesuai ketentuan Pasal 4 UU No. 33 Tahun 2014 dan PP No. 42 Tahun 2024 tentang Jaminan Produk Halal, produk barang dan jasa yang beredar serta diperdagangkan di Indonesia wajib bersertifikat halal.',
-            'Sebagai perusahaan konsultan profesional, PT. Halal Pro Indonesia mendampingi pelaku usaha pada jalur Reguler maupun Self Declare melalui ruang lingkup kerja yang terarah: mulai dari konsultasi awal & gap analysis, penyusunan dokumen SJPH, pendaftaran SIHALAL, pendampingan audit LPH, hingga monitoring sidang fatwa dan penerbitan sertifikat.',
+            'Sebagai perusahaan konsultan profesional, PT. Halal Pro Indonesia mendampingi pelaku usaha pada jalur Reguler maupun Self Declare melalui ruang lingkup kerja yang terarah: mulai dari konsultasi awal & gap analysis, persiapan dan penyusunan dokumen, pendaftaran SIHALAL, pendampingan audit LPH, hingga monitoring sidang fatwa dan penerbitan sertifikat.',
         ],
         'principles_eyebrow' => 'NILAI LAYANAN',
         'principles_title' => 'Prinsip kerja dalam mendampingi pelaku usaha',

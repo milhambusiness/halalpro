@@ -294,13 +294,14 @@
                         <span>Lihat Rincian Layanan</span>
                         <x-phosphor-arrow-right-bold class="size-3.5 btn-arrow shrink-0" aria-hidden="true" />
                     </a>
-                    <a
-                        href="{{ route('home') }}#penawaran"
-                        class="btn-wa min-h-9 px-4 py-1.5 text-xs sm:text-sm rounded-full inline-flex items-center gap-1.5"
+                    <button
+                        type="button"
+                        @click="$dispatch('open-lead-modal')"
+                        class="btn-wa min-h-9 px-4 py-1.5 text-xs sm:text-sm rounded-full inline-flex items-center gap-1.5 cursor-pointer"
                     >
                         <x-phosphor-whatsapp-logo-fill class="size-4 shrink-0" aria-hidden="true" />
                         <span>Isi Formulir Penawaran</span>
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>

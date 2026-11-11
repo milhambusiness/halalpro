@@ -362,14 +362,14 @@
             </a>
 
             <div class="pt-2 border-t border-brand-200/70">
-                <a
-                    href="{{ $prefix }}#penawaran"
-                    @click="closeMobile()"
-                    class="btn-outline-brand w-full"
+                <button
+                    type="button"
+                    @click="closeMobile(); $dispatch('open-lead-modal')"
+                    class="btn-outline-brand w-full justify-center cursor-pointer"
                 >
                     <span>{{ __('landing.form.submit_mobile_cta') }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow" aria-hidden="true" />
-                </a>
+                </button>
             </div>
         </nav>
     </div>

@@ -90,5 +90,9 @@
     </main>
 
     @include('partials.footer')
+
+    @if (! ($hideFloatingWa ?? false))
+        @include('partials.lead-modal')
+    @endif
 </body>
 </html>

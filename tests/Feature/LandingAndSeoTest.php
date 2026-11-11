@@ -45,6 +45,11 @@ class LandingAndSeoTest extends TestCase
         // Floating WhatsApp button is removed in favor of sticky header CTA
         $response->assertDontSee('floating-wa-anchor', false);
 
+        // Floating pill WhatsApp consultation button & modal popup
+        $response->assertSee('id="floating-lead-btn"', false);
+        $response->assertSee('Konsultasi WhatsApp');
+        $response->assertSee('id="modal-lead-form-heading"', false);
+
         // Preloader branding verification
         $response->assertSee('id="site-preloader"', false);
         $response->assertSee('Memuat HalalPro Indonesia');
@@ -56,6 +61,8 @@ class LandingAndSeoTest extends TestCase
         $this->get('/layanan')
             ->assertOk()
             ->assertSee('Panduan lengkap pendampingan')
+            ->assertSee('Persiapan dan Penyusunan Dokumen')
+            ->assertSee('Sidang Fatwa (MUI) & Penerbitan Sertifikat Halal (BPJPH)')
             ->assertSee('id="skema-self-declare"', false)
             ->assertSee('id="skema-reguler"', false)
             ->assertSee('id="sertifikasi-barang"', false)
