@@ -20,7 +20,10 @@ class StoreLeadRequest extends FormRequest
     public function rules(): array
     {
         $productOptions = array_keys((array) __('landing.form.product_options'));
-        $schemeOptions = array_keys((array) __('landing.form.scheme_options'));
+        $schemeOptions = array_unique(array_merge(
+            array_keys((array) __('landing.form.scheme_options')),
+            ['Self Declare', 'Self Declare Mandiri', 'Self Declare Fasilitasi']
+        ));
 
         return [
             'name' => ['required', 'string', 'min:2', 'max:120'],

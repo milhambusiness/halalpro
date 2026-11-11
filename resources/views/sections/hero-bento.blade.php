@@ -106,14 +106,9 @@
                             />
                         </div>
 
-                        <p class="mt-2 text-xs sm:text-sm text-white/90 leading-relaxed">
+                        <p class="mt-2.5 text-xs sm:text-sm text-white/90 leading-relaxed">
                             {{ $reguler['summary'] }}
                         </p>
-                    </div>
-
-                    <div class="relative z-10 mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-xs font-bold text-brand-200 group-hover:text-white transition-colors">
-                        <span>Lihat detail skema & syarat</span>
-                        <x-phosphor-arrow-up-right-bold class="size-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
                     </div>
                 </article>
             </div>
@@ -156,11 +151,6 @@
                                 {{ $sdMandiri['summary'] }}
                             </p>
                         </div>
-
-                        <div class="relative z-10 mt-3 pt-2.5 border-t border-brand-200/60 flex items-center justify-between text-xs font-bold text-brand-700 group-hover:text-brand-900 transition-colors">
-                            <span>Detail skema</span>
-                            <x-phosphor-arrow-up-right-bold class="size-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
-                        </div>
                     </article>
                 </div>
 
@@ -199,11 +189,6 @@
                             <p class="mt-2 text-xs text-brand-900/80 leading-relaxed">
                                 {{ $sdFasilitasi['summary'] }}
                             </p>
-                        </div>
-
-                        <div class="relative z-10 mt-3 pt-2.5 border-t border-brand-200/60 flex items-center justify-between text-xs font-bold text-brand-700 group-hover:text-brand-900 transition-colors">
-                            <span>Detail skema</span>
-                            <x-phosphor-arrow-up-right-bold class="size-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
                         </div>
                     </article>
                 </div>
@@ -244,20 +229,20 @@
                             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
                             x-transition:leave-end="opacity-0 scale-95 translate-y-2"
                             @click.stop
-                            class="relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl {{ $sKey === 'reguler' ? 'bento-card-purple text-white shadow-2xl' : 'bento-card bg-white text-brand-900 shadow-2xl border border-brand-200/80' }} p-5 sm:p-8 my-auto"
+                            class="relative z-10 w-full max-w-lg max-h-[88vh] flex flex-col rounded-3xl {{ $sKey === 'reguler' ? 'bento-card-purple text-white shadow-2xl' : 'bento-card bg-white text-brand-900 shadow-2xl border border-brand-200/80' }} p-5 sm:p-7 my-auto"
                         >
                             <!-- Close Button -->
                             <button
                                 type="button"
                                 @click="closeModal()"
                                 aria-label="Tutup detail skema"
-                                class="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex size-9 sm:size-10 items-center justify-center rounded-full {{ $sKey === 'reguler' ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-brand-100 hover:bg-brand-200 text-brand-900' }} transition-colors cursor-pointer"
+                                class="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 inline-flex size-9 sm:size-10 items-center justify-center rounded-full {{ $sKey === 'reguler' ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-brand-100 hover:bg-brand-200 text-brand-900' }} transition-colors cursor-pointer"
                             >
                                 <x-phosphor-x-bold class="size-4" aria-hidden="true" />
                             </button>
 
-                            <!-- Scheme Header -->
-                            <div class="flex items-start justify-between gap-3 pr-10">
+                            <!-- Scheme Header (shrink-0) -->
+                            <div class="shrink-0 flex items-start justify-between gap-3 pr-10">
                                 <div>
                                     <p class="text-xs font-extrabold tracking-[0.14em] uppercase {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }}">
                                         {{ $scheme['badge'] }}
@@ -277,44 +262,39 @@
                                 </div>
                             </div>
 
-                            <!-- Official Definition Paragraph -->
-                            <div class="mt-4 pt-3.5 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }}">
-                                <p class="text-[0.72rem] sm:text-xs font-extrabold tracking-wider uppercase {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }}">
-                                    Definisi & Prosedur Resmi
-                                </p>
-                                <p class="mt-1.5 text-xs sm:text-sm {{ $sKey === 'reguler' ? 'text-white/90' : 'text-brand-900/85' }} leading-relaxed">
-                                    {{ $scheme['definition'] }}
-                                </p>
+                            <!-- Scrollable Body for Definition & Criteria -->
+                            <div class="overflow-y-auto flex-1 space-y-3.5 mt-3.5 pt-3 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }}">
+                                <!-- Definition Paragraph -->
+                                <div>
+                                    <p class="text-[0.72rem] sm:text-xs font-extrabold tracking-wider uppercase {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }}">
+                                        Definisi Prosedur
+                                    </p>
+                                    <p class="mt-1 text-xs sm:text-sm {{ $sKey === 'reguler' ? 'text-white/90' : 'text-brand-900/85' }} leading-relaxed">
+                                        {{ $scheme['definition'] }}
+                                    </p>
+                                </div>
+
+                                <!-- Short Criteria Checklist -->
+                                <div class="space-y-2 pt-2 border-t {{ $sKey === 'reguler' ? 'border-white/15' : 'border-brand-200/50' }}">
+                                    <p class="text-[0.72rem] sm:text-xs font-extrabold tracking-wider uppercase {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }}">
+                                        {{ $scheme['criteria_label'] ?? 'Kriteria Utama:' }}
+                                    </p>
+                                    <ul class="space-y-1.5 text-xs sm:text-sm {{ $sKey === 'reguler' ? 'text-white/95' : 'text-brand-900/90' }}">
+                                        @foreach ($scheme['criteria'] as $criterion)
+                                            <li class="flex items-start gap-2">
+                                                <x-phosphor-check-circle-fill class="size-4 {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }} shrink-0 mt-0.5" aria-hidden="true" />
+                                                <span class="leading-snug">{{ $criterion }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
                             </div>
 
-                            <!-- Short Criteria Checklist -->
-                            <div class="mt-4 pt-3.5 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }} space-y-2">
-                                <p class="text-[0.72rem] sm:text-xs font-extrabold tracking-wider uppercase {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }}">
-                                    {{ $scheme['criteria_label'] ?? 'Kriteria Utama:' }}
-                                </p>
-                                <ul class="space-y-2 text-xs sm:text-sm {{ $sKey === 'reguler' ? 'text-white/95' : 'text-brand-900/90' }}">
-                                    @foreach ($scheme['criteria'] as $criterion)
-                                        <li class="flex items-start gap-2.5">
-                                            <x-phosphor-check-circle-fill class="size-4.5 {{ $sKey === 'reguler' ? 'text-brand-200' : 'text-brand-700' }} shrink-0 mt-0.5" aria-hidden="true" />
-                                            <span class="leading-snug">{{ $criterion }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-
-                            <!-- Footer with Pill Button "Selengkapnya" -->
-                            <div class="mt-6 pt-4 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }} flex items-center justify-between gap-3">
-                                <button
-                                    type="button"
-                                    @click="closeModal()"
-                                    class="text-xs sm:text-sm font-semibold {{ $sKey === 'reguler' ? 'text-white/70 hover:text-white' : 'text-brand-900/70 hover:text-brand-900' }} cursor-pointer"
-                                >
-                                    Tutup
-                                </button>
-
+                            <!-- Footer with Pill Button "Selengkapnya" (shrink-0) -->
+                            <div class="shrink-0 mt-4 pt-3.5 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }} flex items-center justify-end">
                                 <a
                                     href="{{ route('services') }}#skema-{{ str_replace('_', '-', $sKey) }}"
-                                    class="{{ $sKey === 'reguler' ? 'btn-outline-light' : 'btn-primary' }} rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-sm hover:scale-105 active:scale-95 transition-transform"
+                                    class="{{ $sKey === 'reguler' ? 'btn-outline-light' : 'btn-primary' }} rounded-full px-5 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm hover:scale-105 active:scale-95 transition-transform"
                                 >
                                     <span>Selengkapnya</span>
                                     <x-phosphor-arrow-right-bold class="size-3.5 btn-arrow shrink-0" aria-hidden="true" />

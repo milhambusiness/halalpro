@@ -133,17 +133,6 @@
                             </ul>
                         </div>
                     </div>
-
-                    <div class="relative z-10 pt-4 border-t border-white/20">
-                        <button
-                            type="button"
-                            @click="$dispatch('open-lead-modal')"
-                            class="btn-outline-light w-full px-4 py-2.5 text-xs sm:text-sm cursor-pointer justify-center"
-                        >
-                            <span>Ajukan Reguler</span>
-                            <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                        </button>
-                    </div>
                 </article>
 
                 <!-- JALUR 2: Self Declare Mandiri -->
@@ -198,17 +187,6 @@
                             </ul>
                         </div>
                     </div>
-
-                    <div class="relative z-10 pt-4 border-t border-brand-200/70">
-                        <button
-                            type="button"
-                            @click="$dispatch('open-lead-modal')"
-                            class="btn-outline-brand w-full px-4 py-2.5 text-xs sm:text-sm cursor-pointer justify-center"
-                        >
-                            <span>Ajukan SD Mandiri</span>
-                            <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                        </button>
-                    </div>
                 </article>
 
                 <!-- JALUR 3: Self Declare Fasilitasi -->
@@ -262,17 +240,7 @@
                             </ul>
                         </div>
                     </div>
-
-                    <div class="relative z-10 pt-4 border-t border-brand-200/70">
-                        <button
-                            type="button"
-                            @click="$dispatch('open-lead-modal')"
-                            class="btn-outline-brand w-full px-4 py-2.5 text-xs sm:text-sm cursor-pointer justify-center"
-                        >
-                            <span>Ajukan SD Fasilitasi</span>
-                            <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                        </button>
-                    </div>
+                </article>
                 </article>
             </div>
         </section>

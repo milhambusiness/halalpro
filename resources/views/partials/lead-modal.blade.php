@@ -62,7 +62,7 @@
                 x-transition:leave-start="opacity-100 scale-100 translate-y-0"
                 x-transition:leave-end="opacity-0 scale-95 translate-y-2"
                 @click.stop
-                class="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white p-5 sm:p-8 shadow-2xl border border-brand-200/80 my-auto"
+                class="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto overflow-x-hidden rounded-3xl bg-white p-5 sm:p-8 shadow-2xl border border-brand-200/80 my-auto"
             >
                 <!-- Close Button -->
                 <button
@@ -135,7 +135,7 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <!-- Name -->
-                        <div>
+                        <div class="min-w-0">
                             <div class="floating-group">
                                 <input
                                     type="text"
@@ -177,7 +177,7 @@
                         </div>
 
                         <!-- Business Name -->
-                        <div>
+                        <div class="min-w-0">
                             <div class="floating-group">
                                 <input
                                     type="text"
@@ -198,7 +198,7 @@
                         </div>
 
                         <!-- WhatsApp -->
-                        <div>
+                        <div class="min-w-0">
                             <div class="floating-group">
                                 <input
                                     type="tel"
@@ -241,13 +241,13 @@
                         </div>
 
                         <!-- Product Type -->
-                        <div>
+                        <div class="min-w-0">
                             <div class="floating-group">
                                 <select
                                     id="modal-lead-product-type"
                                     name="product_type"
                                     required
-                                    class="floating-select appearance-none {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
+                                    class="floating-select w-full max-w-full truncate appearance-none {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
                                 >
                                     @foreach ($productGroups as $groupLabel => $groupItems)
                                         <optgroup label="{{ $groupLabel }}">
@@ -273,13 +273,13 @@
                     </div>
 
                     <!-- Scheme Interest -->
-                    <div>
+                    <div class="min-w-0">
                         <div class="floating-group">
                             <select
                                 id="modal-lead-scheme"
                                 name="scheme_interest"
                                 required
-                                class="floating-select appearance-none {{ $errors->has('scheme_interest') ? 'is-invalid' : '' }}"
+                                class="floating-select w-full max-w-full truncate appearance-none {{ $errors->has('scheme_interest') ? 'is-invalid' : '' }}"
                             >
                                 @foreach ($schemeOptions as $val => $label)
                                     <option value="{{ $val }}" @selected(old('scheme_interest', 'Belum tahu') === $val)>

@@ -1040,10 +1040,15 @@ html.js-ready .reveal-card:not(.is-revealed) {
 /* Floating Label Form Inputs */
 .floating-group {
     position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .floating-input {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     min-height: 54px;
     padding: 1.35rem 2.5rem 0.45rem 0.95rem;
     border-radius: 0.9rem;
@@ -1057,6 +1062,8 @@ html.js-ready .reveal-card:not(.is-revealed) {
 
 .floating-select {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     min-height: 54px;
     padding: 1.35rem 2.4rem 0.45rem 0.95rem;
     border-radius: 0.9rem;
@@ -1065,7 +1072,17 @@ html.js-ready .reveal-card:not(.is-revealed) {
     color: var(--purple-900);
     font-size: 0.95rem;
     line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
     transition: border-color var(--dur-fast) var(--ease);
+}
+
+.floating-select option,
+.floating-select optgroup {
+    max-width: 100%;
+    color: var(--purple-900);
+    background-color: var(--white);
 }
 
 .floating-input:focus,
@@ -1088,6 +1105,10 @@ html.js-ready .reveal-card:not(.is-revealed) {
     position: absolute;
     left: 0.95rem;
     top: 1rem;
+    max-width: calc(100% - 2.5rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: #6E4A78;
     font-size: 0.9375rem;
     font-weight: 500;

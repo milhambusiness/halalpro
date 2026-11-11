@@ -55,7 +55,7 @@
         </div>
 
         <!-- Right Lead Form Bento Card (7 columns, FR-03..FR-08, FR-18) -->
-        <div class="lg:col-span-7 bento-card p-6 sm:p-8 shadow-xl border border-brand-200/70 reveal-item reveal-slide-right stagger-1">
+        <div class="lg:col-span-7 bento-card p-6 sm:p-8 shadow-xl border border-brand-200/70 reveal-item reveal-slide-right stagger-1 overflow-hidden">
             @if ($errors->any())
                 <div role="alert" class="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
                     <div class="flex items-start gap-2.5">
@@ -104,7 +104,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <!-- Name (Required) -->
-                    <div>
+                    <div class="min-w-0">
                         <div class="floating-group">
                             <input
                                 type="text"
@@ -146,7 +146,7 @@
                     </div>
 
                     <!-- Business Name (Optional) -->
-                    <div>
+                    <div class="min-w-0">
                         <div class="floating-group">
                             <input
                                 type="text"
@@ -167,7 +167,7 @@
                     </div>
 
                     <!-- WhatsApp Number (Required) -->
-                    <div>
+                    <div class="min-w-0">
                         <div class="floating-group">
                             <input
                                 type="tel"
@@ -191,13 +191,13 @@
                             </label>
                             <span class="pointer-events-none absolute right-3 top-4">
                                 <x-phosphor-check-circle-fill
-                                    x-show="whatsappStatus === 'valid'"
+                                    x-show="nameStatus === 'valid'"
                                     x-cloak
                                     class="size-5 text-green-600"
                                     aria-hidden="true"
                                 />
                                 <x-phosphor-warning-circle-fill
-                                    x-show="whatsappStatus === 'invalid'"
+                                    x-show="nameStatus === 'invalid'"
                                     x-cloak
                                     class="size-5 text-red-600"
                                     aria-hidden="true"
@@ -210,13 +210,13 @@
                     </div>
 
                     <!-- Category / Service Type (Grouped: Barang, Jasa, Legalitas Pendukung) -->
-                    <div>
+                    <div class="min-w-0">
                         <div class="floating-group">
                             <select
                                 id="lead-product-type"
                                 name="product_type"
                                 required
-                                class="floating-select appearance-none {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
+                                class="floating-select w-full max-w-full truncate appearance-none {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
                             >
                                 @foreach ($productGroups as $groupLabel => $groupItems)
                                     <optgroup label="{{ $groupLabel }}">
@@ -242,13 +242,13 @@
                 </div>
 
                 <!-- Scheme Interest (Required) -->
-                <div>
+                <div class="min-w-0">
                     <div class="floating-group">
                         <select
                             id="lead-scheme"
                             name="scheme_interest"
                             required
-                            class="floating-select appearance-none {{ $errors->has('scheme_interest') ? 'is-invalid' : '' }}"
+                            class="floating-select w-full max-w-full truncate appearance-none {{ $errors->has('scheme_interest') ? 'is-invalid' : '' }}"
                         >
                             @foreach ($schemeOptions as $val => $label)
                                 <option value="{{ $val }}" @selected(old('scheme_interest', 'Belum tahu') === $val)>
