@@ -50,6 +50,13 @@ class LandingAndSeoTest extends TestCase
         $response->assertSee('Konsultasi WhatsApp');
         $response->assertSee('id="modal-lead-form-heading"', false);
 
+        // Open Graph & Social Share Preview (WhatsApp, Facebook, Twitter/X)
+        $response->assertSee('property="og:image"', false);
+        $response->assertSee('images/og-cover.jpg', false);
+        $response->assertSee('property="og:image:secure_url"', false);
+        $response->assertSee('property="og:image:type" content="image/jpeg"', false);
+        $response->assertSee('name="twitter:card" content="summary_large_image"', false);
+
         // Custom in-DOM select components to prevent mobile viewport overflow
         $response->assertSee('id="lead-product-type"', false);
         $response->assertSee('id="lead-product-type-btn"', false);
