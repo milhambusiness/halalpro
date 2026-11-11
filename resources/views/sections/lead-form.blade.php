@@ -55,7 +55,7 @@
         </div>
 
         <!-- Right Lead Form Bento Card (7 columns, FR-03..FR-08, FR-18) -->
-        <div class="lg:col-span-7 bento-card p-6 sm:p-8 shadow-xl border border-brand-200/70 reveal-item reveal-slide-right stagger-1 overflow-hidden">
+        <div class="lg:col-span-7 bento-card p-6 sm:p-8 shadow-xl border border-brand-200/70 reveal-item reveal-slide-right stagger-1 !overflow-visible">
             @if ($errors->any())
                 <div role="alert" class="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
                     <div class="flex items-start gap-2.5">
@@ -211,29 +211,86 @@
 
                     <!-- Category / Service Type (Grouped: Barang, Jasa, Legalitas Pendukung) -->
                     <div class="min-w-0">
-                        <div class="floating-group">
-                            <select
+                        <div
+                            class="floating-group relative"
+                            :class="{ 'z-50': openCategory, 'z-20': !openCategory }"
+                            x-data="{
+                                openCategory: false,
+                                selectedCategory: @js(old('product_type', 'Makanan dan minuman')),
+                                selectCategory(val) {
+                                    this.selectedCategory = val;
+                                    this.openCategory = false;
+                                }
+                            }"
+                            @click.outside="openCategory = false"
+                            @keydown.escape.stop="openCategory = false"
+                        >
+                            <input
+                                type="hidden"
                                 id="lead-product-type"
                                 name="product_type"
-                                required
-                                class="floating-select w-full max-w-full truncate appearance-none {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
+                                :value="selectedCategory"
+                                value="{{ old('product_type', 'Makanan dan minuman') }}"
+                            />
+
+                            <button
+                                type="button"
+                                id="lead-product-type-btn"
+                                @click="openCategory = !openCategory"
+                                :aria-expanded="openCategory.toString()"
+                                aria-haspopup="listbox"
+                                aria-label="{{ __('landing.form.fields.product_type') }}"
+                                class="floating-input custom-select-trigger w-full text-left flex items-center justify-between cursor-pointer {{ $errors->has('product_type') ? 'is-invalid' : '' }}"
+                                :class="{ 'is-open': openCategory }"
                             >
-                                @foreach ($productGroups as $groupLabel => $groupItems)
-                                    <optgroup label="{{ $groupLabel }}">
-                                        @foreach ($groupItems as $val => $label)
-                                            <option value="{{ $val }}" @selected(old('product_type', 'Makanan dan minuman') === $val)>
-                                                {{ $label }}
-                                            </option>
-                                        @endforeach
-                                    </optgroup>
-                                @endforeach
-                            </select>
-                            <label for="lead-product-type" class="floating-label">
+                                <span class="truncate block w-full pr-4 text-brand-900 font-medium" x-text="selectedCategory">{{ old('product_type', 'Makanan dan minuman') }}</span>
+                            </button>
+
+                            <label for="lead-product-type-btn" class="floating-label">
                                 {{ __('landing.form.fields.product_type') }}
                             </label>
-                            <span class="pointer-events-none absolute right-3 top-4 text-brand-700">
-                                <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
+
+                            <span
+                                class="pointer-events-none absolute right-3 top-4 text-brand-700 transition-transform duration-200"
+                                :class="{ 'rotate-180': openCategory }"
+                                aria-hidden="true"
+                            >
+                                <x-phosphor-caret-down-bold class="size-4" />
                             </span>
+
+                            <div
+                                x-show="openCategory"
+                                x-cloak
+                                x-transition:enter="transition ease-out duration-150"
+                                x-transition:enter-start="opacity-0 -translate-y-1"
+                                x-transition:enter-end="opacity-100 translate-y-0"
+                                x-transition:leave="transition ease-in duration-100"
+                                x-transition:leave-start="opacity-100 translate-y-0"
+                                x-transition:leave-end="opacity-0 -translate-y-1"
+                                role="listbox"
+                                class="custom-select-menu absolute left-0 right-0 top-full mt-1.5 z-50 w-full max-w-full rounded-2xl bg-white border border-brand-200/90 shadow-2xl p-1.5 max-h-60 overflow-y-auto overscroll-contain focus:outline-none"
+                            >
+                                @foreach ($productGroups as $groupLabel => $groupItems)
+                                    <div class="px-2.5 pt-2 pb-1 text-[11px] font-extrabold tracking-wider uppercase text-brand-700/80 sticky top-0 bg-white/95 backdrop-blur-xs">
+                                        {{ $groupLabel }}
+                                    </div>
+                                    @foreach ($groupItems as $val => $label)
+                                        <button
+                                            type="button"
+                                            role="option"
+                                            :aria-selected="selectedCategory === @js($val) ? 'true' : 'false'"
+                                            @click="selectCategory(@js($val))"
+                                            class="w-full text-left px-3 py-2 text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center justify-between hover:bg-brand-50 hover:text-brand-900 focus:bg-brand-50 focus:text-brand-900 focus:outline-none cursor-pointer"
+                                            :class="selectedCategory === @js($val) ? 'bg-brand-100/70 text-brand-900 font-semibold' : 'text-brand-900/85'"
+                                        >
+                                            <span class="truncate">{{ $label }}</span>
+                                            <span x-show="selectedCategory === @js($val)" class="text-brand-700 shrink-0 ml-2" aria-hidden="true">
+                                                <x-phosphor-check-bold class="size-3.5" />
+                                            </span>
+                                        </button>
+                                    @endforeach
+                                @endforeach
+                            </div>
                         </div>
                         @error('product_type')
                             <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
@@ -243,25 +300,81 @@
 
                 <!-- Scheme Interest (Required) -->
                 <div class="min-w-0">
-                    <div class="floating-group">
-                        <select
+                    <div
+                        class="floating-group relative"
+                        :class="{ 'z-40': openScheme, 'z-10': !openScheme }"
+                        x-data="{
+                            openScheme: false,
+                            selectedScheme: @js(old('scheme_interest', 'Belum tahu')),
+                            selectScheme(val) {
+                                this.selectedScheme = val;
+                                this.openScheme = false;
+                            }
+                        }"
+                        @click.outside="openScheme = false"
+                        @keydown.escape.stop="openScheme = false"
+                    >
+                        <input
+                            type="hidden"
                             id="lead-scheme"
                             name="scheme_interest"
-                            required
-                            class="floating-select w-full max-w-full truncate appearance-none {{ $errors->has('scheme_interest') ? 'is-invalid' : '' }}"
+                            :value="selectedScheme"
+                            value="{{ old('scheme_interest', 'Belum tahu') }}"
+                        />
+
+                        <button
+                            type="button"
+                            id="lead-scheme-btn"
+                            @click="openScheme = !openScheme"
+                            :aria-expanded="openScheme.toString()"
+                            aria-haspopup="listbox"
+                            aria-label="{{ __('landing.form.fields.scheme_interest') }}"
+                            class="floating-input custom-select-trigger w-full text-left flex items-center justify-between cursor-pointer {{ $errors->has('scheme_interest') ? 'is-invalid' : '' }}"
+                            :class="{ 'is-open': openScheme }"
                         >
-                            @foreach ($schemeOptions as $val => $label)
-                                <option value="{{ $val }}" @selected(old('scheme_interest', 'Belum tahu') === $val)>
-                                    {{ $label }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <label for="lead-scheme" class="floating-label">
+                            <span class="truncate block w-full pr-4 text-brand-900 font-medium" x-text="selectedScheme">{{ old('scheme_interest', 'Belum tahu') }}</span>
+                        </button>
+
+                        <label for="lead-scheme-btn" class="floating-label">
                             {{ __('landing.form.fields.scheme_interest') }}
                         </label>
-                        <span class="pointer-events-none absolute right-3 top-4 text-brand-700">
-                            <x-phosphor-caret-down-bold class="size-4" aria-hidden="true" />
+
+                        <span
+                            class="pointer-events-none absolute right-3 top-4 text-brand-700 transition-transform duration-200"
+                            :class="{ 'rotate-180': openScheme }"
+                            aria-hidden="true"
+                        >
+                            <x-phosphor-caret-down-bold class="size-4" />
                         </span>
+
+                        <div
+                            x-show="openScheme"
+                            x-cloak
+                            x-transition:enter="transition ease-out duration-150"
+                            x-transition:enter-start="opacity-0 -translate-y-1"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-100"
+                            x-transition:leave-start="opacity-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 -translate-y-1"
+                            role="listbox"
+                            class="custom-select-menu absolute left-0 right-0 top-full mt-1.5 z-40 w-full max-w-full rounded-2xl bg-white border border-brand-200/90 shadow-2xl p-1.5 max-h-60 overflow-y-auto overscroll-contain focus:outline-none"
+                        >
+                            @foreach ($schemeOptions as $val => $label)
+                                <button
+                                    type="button"
+                                    role="option"
+                                    :aria-selected="selectedScheme === @js($val) ? 'true' : 'false'"
+                                    @click="selectScheme(@js($val))"
+                                    class="w-full text-left px-3 py-2 text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center justify-between hover:bg-brand-50 hover:text-brand-900 focus:bg-brand-50 focus:text-brand-900 focus:outline-none cursor-pointer"
+                                    :class="selectedScheme === @js($val) ? 'bg-brand-100/70 text-brand-900 font-semibold' : 'text-brand-900/85'"
+                                >
+                                    <span class="truncate">{{ $label }}</span>
+                                    <span x-show="selectedScheme === @js($val)" class="text-brand-700 shrink-0 ml-2" aria-hidden="true">
+                                        <x-phosphor-check-bold class="size-3.5" />
+                                    </span>
+                                </button>
+                            @endforeach
+                        </div>
                     </div>
                     @error('scheme_interest')
                         <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>

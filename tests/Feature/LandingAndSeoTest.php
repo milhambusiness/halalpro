@@ -50,6 +50,15 @@ class LandingAndSeoTest extends TestCase
         $response->assertSee('Konsultasi WhatsApp');
         $response->assertSee('id="modal-lead-form-heading"', false);
 
+        // Custom in-DOM select components to prevent mobile viewport overflow
+        $response->assertSee('id="lead-product-type"', false);
+        $response->assertSee('id="lead-product-type-btn"', false);
+        $response->assertSee('id="lead-scheme"', false);
+        $response->assertSee('id="lead-scheme-btn"', false);
+        $response->assertSee('id="modal-lead-product-type"', false);
+        $response->assertSee('id="modal-lead-scheme"', false);
+        $response->assertSee('custom-select-menu', false);
+
         // Preloader branding verification
         $response->assertSee('id="site-preloader"', false);
         $response->assertSee('Memuat HalalPro Indonesia');
