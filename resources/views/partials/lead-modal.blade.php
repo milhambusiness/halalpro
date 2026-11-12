@@ -10,24 +10,6 @@
     @close-lead-modal.window="close()"
     @keydown.escape.window="close()"
 >
-    <!-- Floating Pill Button: Opens Lead Form Popup (No page scroll) -->
-    <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40">
-        <button
-            type="button"
-            id="floating-lead-btn"
-            @click="open()"
-            class="group inline-flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-full bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border border-white/25 cursor-pointer ring-4 ring-brand-700/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500"
-            aria-haspopup="dialog"
-            :aria-expanded="isOpen ? 'true' : 'false'"
-            aria-label="Buka formulir pengajuan konsultasi WhatsApp"
-        >
-            <span class="inline-flex size-6 sm:size-7 items-center justify-center rounded-full bg-emerald-500 text-white shrink-0 group-hover:scale-110 transition-transform">
-                <x-phosphor-whatsapp-logo-fill class="size-3.5 sm:size-4" aria-hidden="true" />
-            </span>
-            <span class="tracking-wide">Konsultasi WhatsApp</span>
-        </button>
-    </div>
-
     <!-- Popup Modal Backdrop & Dialog (Focused Single-Card Form Dialog) -->
     <template x-teleport="body">
         <div
@@ -36,7 +18,7 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-lead-form-heading"
-            class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 lg:p-6 overflow-y-auto"
+            class="modal-overlay-scroll fixed inset-0 z-50 overflow-y-auto p-3 sm:p-5 lg:p-6"
         >
             <!-- Scrim / Backdrop -->
             <div
@@ -52,18 +34,20 @@
                 aria-hidden="true"
             ></div>
 
-            <!-- Modal Content (Focused Single-Card Form Dialog) -->
-            <div
-                x-show="isOpen"
-                x-transition:enter="transition ease-out duration-300"
-                x-transition:enter-start="opacity-0 scale-95 translate-y-2"
-                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-                x-transition:leave="transition ease-in duration-200"
-                x-transition:leave-start="opacity-100 scale-100 translate-y-0"
-                x-transition:leave-end="opacity-0 scale-95 translate-y-2"
-                @click.stop
-                class="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto overflow-x-hidden rounded-3xl bg-white p-5 sm:p-8 shadow-2xl border border-brand-200/80 my-auto"
-            >
+            <!-- Centering Flex Wrapper -->
+            <div class="flex min-h-full items-center justify-center py-2 sm:py-4">
+                <!-- Modal Content (Focused Single-Card Form Dialog) -->
+                <div
+                    x-show="isOpen"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                    x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                    x-transition:leave="transition ease-in duration-200"
+                    x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                    x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                    @click.stop
+                    class="relative z-10 w-full max-w-2xl rounded-3xl bg-white p-5 sm:p-7 lg:p-8 shadow-2xl border border-brand-200/80 my-auto"
+                >
                 <!-- Close Button -->
                 <button
                     type="button"
@@ -465,6 +449,7 @@
                         <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
                     </button>
                 </form>
+            </div>
             </div>
         </div>
     </template>

@@ -248,13 +248,17 @@
                                         <dd class="font-extrabold text-brand-900 text-xs sm:text-sm tracking-tight">+{{ substr(config('halalpro.whatsapp_number'), 0, 2) }} {{ substr(config('halalpro.whatsapp_number'), 2, 3) }}-{{ substr(config('halalpro.whatsapp_number'), 5, 4) }}-{{ substr(config('halalpro.whatsapp_number'), 9) }}</dd>
                                     </div>
                                 </div>
-                                <a
-                                    href="{{ route('wa.redirect', ['source' => 'tentang-kami']) }}"
-                                    class="text-xs font-bold text-brand-700 hover:text-brand-900 inline-flex items-center gap-1 shrink-0 px-2.5 py-1 rounded-full hover:bg-brand-100 transition-colors"
+                                <button
+                                    type="button"
+                                    x-data
+                                    data-open-lead-modal
+                                    @click="$dispatch('open-lead-modal')"
+                                    class="text-xs font-bold text-brand-700 hover:text-brand-900 inline-flex items-center gap-1 shrink-0 px-2.5 py-1 rounded-full hover:bg-brand-100 transition-colors trigger-lead-modal cursor-pointer"
+                                    aria-haspopup="dialog"
                                 >
                                     <span>Hubungi</span>
                                     <x-phosphor-arrow-right-bold class="size-3 shrink-0" aria-hidden="true" />
-                                </a>
+                                </button>
                             </div>
 
                             <!-- Email Channel Row -->
@@ -296,8 +300,11 @@
                     </a>
                     <button
                         type="button"
+                        x-data
+                        data-open-lead-modal
                         @click="$dispatch('open-lead-modal')"
-                        class="btn-wa min-h-9 px-4 py-1.5 text-xs sm:text-sm rounded-full inline-flex items-center gap-1.5 cursor-pointer"
+                        class="btn-wa trigger-lead-modal min-h-9 px-4 py-1.5 text-xs sm:text-sm rounded-full inline-flex items-center gap-1.5 cursor-pointer"
+                        aria-haspopup="dialog"
                     >
                         <x-phosphor-whatsapp-logo-fill class="size-4 shrink-0" aria-hidden="true" />
                         <span>Isi Formulir Penawaran</span>

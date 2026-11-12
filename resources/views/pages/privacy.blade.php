@@ -60,12 +60,16 @@
                                         {{ config('halalpro.contact_email') }}
                                     </a>
                                     <span class="text-brand-500" aria-hidden="true">·</span>
-                                    <a
-                                        href="{{ route('wa.redirect', ['source' => 'privasi']) }}"
-                                        class="text-brand-700 hover:text-brand-500 underline decoration-brand-300 underline-offset-4"
+                                    <button
+                                        type="button"
+                                        x-data
+                                        data-open-lead-modal
+                                        @click="$dispatch('open-lead-modal')"
+                                        class="text-brand-700 hover:text-brand-500 underline decoration-brand-300 underline-offset-4 trigger-lead-modal cursor-pointer"
+                                        aria-haspopup="dialog"
                                     >
                                         WhatsApp Layanan Resmi
-                                    </a>
+                                    </button>
                                 </div>
                             @endif
                         </section>

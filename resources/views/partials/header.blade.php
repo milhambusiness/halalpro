@@ -199,14 +199,19 @@
 
         <!-- Header Right Actions -->
         <div class="flex items-center gap-2">
-            <a
-                href="{{ route('wa.redirect', ['source' => 'header']) }}"
-                class="btn-wa px-4 sm:px-5 py-2.5 text-sm"
+            <button
+                type="button"
+                id="header-lead-btn"
+                data-open-lead-modal
+                @click="$dispatch('open-lead-modal')"
+                class="btn-wa trigger-lead-modal px-4 sm:px-5 py-2.5 text-sm cursor-pointer"
+                aria-haspopup="dialog"
+                aria-label="Buka formulir pengajuan konsultasi WhatsApp"
             >
                 <x-phosphor-whatsapp-logo-fill class="size-5 shrink-0" aria-hidden="true" />
                 <span class="hidden sm:inline">{{ __('landing.nav.cta_wa') }}</span>
                 <span class="sm:hidden">{{ __('landing.nav.cta_wa_mobile') }}</span>
-            </a>
+            </button>
 
             <!-- Mobile Hamburger Button (>= 44px touch target, FR-20) -->
             <button
@@ -364,8 +369,9 @@
             <div class="pt-2 border-t border-brand-200/70">
                 <button
                     type="button"
+                    data-open-lead-modal
                     @click="closeMobile(); $dispatch('open-lead-modal')"
-                    class="btn-outline-brand w-full justify-center cursor-pointer"
+                    class="btn-outline-brand trigger-lead-modal w-full justify-center cursor-pointer"
                 >
                     <span>{{ __('landing.form.submit_mobile_cta') }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow" aria-hidden="true" />

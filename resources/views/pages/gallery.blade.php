@@ -179,13 +179,17 @@
                     <span>{{ $galleryPage['cta_services'] }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
                 </a>
-                <a
-                    href="{{ route('wa.redirect', ['source' => 'gallery_bottom']) }}"
-                    class="btn-wa px-5 py-3 text-sm sm:text-base"
+                <button
+                    type="button"
+                    x-data
+                    data-open-lead-modal
+                    @click="$dispatch('open-lead-modal')"
+                    class="btn-wa trigger-lead-modal px-5 py-3 text-sm sm:text-base cursor-pointer"
+                    aria-haspopup="dialog"
                 >
                     <x-phosphor-whatsapp-logo-fill class="size-5 shrink-0" aria-hidden="true" />
                     <span>{{ $galleryPage['cta_wa'] }}</span>
-                </a>
+                </button>
             </div>
         </section>
 

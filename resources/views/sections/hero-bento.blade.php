@@ -40,14 +40,18 @@
             </div>
 
             <div class="relative z-10 mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                <a
-                    href="{{ route('wa.redirect', ['source' => 'hero']) }}"
-                    class="btn-wa px-6 py-3.5 text-base"
+                <button
+                    type="button"
+                    x-data
+                    data-open-lead-modal
+                    @click="$dispatch('open-lead-modal')"
+                    class="btn-wa trigger-lead-modal px-6 py-3.5 text-base cursor-pointer"
+                    aria-haspopup="dialog"
                 >
                     <x-phosphor-whatsapp-logo-fill class="size-5 shrink-0" aria-hidden="true" />
                     <span>{{ __('landing.hero.cta_primary') }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
-                </a>
+                </button>
 
                 <a
                     href="#jalur"
@@ -290,11 +294,21 @@
                                 </div>
                             </div>
 
-                            <!-- Footer with Pill Button "Selengkapnya" (shrink-0) -->
-                            <div class="shrink-0 mt-4 pt-3.5 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }} flex items-center justify-end">
+                            <!-- Footer with Pill Button "Selengkapnya" & "Konsultasi" (shrink-0) -->
+                            <div class="shrink-0 mt-4 pt-3.5 border-t {{ $sKey === 'reguler' ? 'border-white/20' : 'border-brand-200/70' }} flex flex-wrap items-center justify-between gap-2.5">
+                                <button
+                                    type="button"
+                                    data-open-lead-modal
+                                    @click="closeModal(); $dispatch('open-lead-modal')"
+                                    class="{{ $sKey === 'reguler' ? 'btn-outline-light' : 'btn-wa' }} trigger-lead-modal rounded-full px-4 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm hover:scale-105 active:scale-95 transition-transform"
+                                    aria-haspopup="dialog"
+                                >
+                                    <x-phosphor-whatsapp-logo-fill class="size-4 shrink-0" aria-hidden="true" />
+                                    <span>Konsultasi Jalur Ini</span>
+                                </button>
                                 <a
                                     href="{{ route('services') }}#skema-{{ str_replace('_', '-', $sKey) }}"
-                                    class="{{ $sKey === 'reguler' ? 'btn-outline-light' : 'btn-primary' }} rounded-full px-5 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm hover:scale-105 active:scale-95 transition-transform"
+                                    class="{{ $sKey === 'reguler' ? 'text-white/85 hover:text-white' : 'text-brand-700 hover:text-brand-900' }} text-xs sm:text-sm font-bold inline-flex items-center gap-1 hover:underline px-2 py-1"
                                 >
                                     <span>Selengkapnya</span>
                                     <x-phosphor-arrow-right-bold class="size-3.5 btn-arrow shrink-0" aria-hidden="true" />

@@ -271,4 +271,19 @@ export function registerNavigationAndForm(Alpine) {
             document.body.classList.remove('overflow-hidden');
         },
     }));
+
+    // Universal delegation to open the lead consultation modal from any button/link
+    if (typeof document !== 'undefined') {
+        document.addEventListener('click', (event) => {
+            const trigger = event.target.closest('[data-open-lead-modal], .trigger-lead-modal');
+            if (trigger) {
+                event.preventDefault();
+                window.dispatchEvent(new CustomEvent('open-lead-modal'));
+            }
+        });
+
+        window.openLeadModal = () => {
+            window.dispatchEvent(new CustomEvent('open-lead-modal'));
+        };
+    }
 }

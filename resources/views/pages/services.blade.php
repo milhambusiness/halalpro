@@ -512,19 +512,26 @@
             <div class="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
                 <button
                     type="button"
+                    x-data
+                    data-open-lead-modal
                     @click="$dispatch('open-lead-modal')"
-                    class="btn-outline-light px-5 py-3 text-sm sm:text-base cursor-pointer"
+                    class="btn-outline-light trigger-lead-modal px-5 py-3 text-sm sm:text-base cursor-pointer"
+                    aria-haspopup="dialog"
                 >
                     <span>{{ $servicesPage['cta_form'] }}</span>
                     <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
                 </button>
-                <a
-                    href="{{ route('wa.redirect', ['source' => 'layanan']) }}"
-                    class="btn-wa px-5 py-3 text-sm sm:text-base"
+                <button
+                    type="button"
+                    x-data
+                    data-open-lead-modal
+                    @click="$dispatch('open-lead-modal')"
+                    class="btn-wa trigger-lead-modal px-5 py-3 text-sm sm:text-base cursor-pointer"
+                    aria-haspopup="dialog"
                 >
                     <x-phosphor-whatsapp-logo-fill class="size-5 shrink-0" aria-hidden="true" />
                     <span>{{ $servicesPage['cta_wa'] }}</span>
-                </a>
+                </button>
             </div>
         </section>
     </div>

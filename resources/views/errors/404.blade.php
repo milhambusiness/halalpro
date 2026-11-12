@@ -25,13 +25,17 @@
                     <span>{{ __('landing.error_404.back_home') }}</span>
                 </a>
 
-                <a
-                    href="{{ route('wa.redirect', ['source' => 'error']) }}"
-                    class="btn-wa w-full sm:w-auto px-6 py-3.5 text-base"
+                <button
+                    type="button"
+                    x-data
+                    data-open-lead-modal
+                    @click="$dispatch('open-lead-modal')"
+                    class="btn-wa trigger-lead-modal w-full sm:w-auto px-6 py-3.5 text-base cursor-pointer"
+                    aria-haspopup="dialog"
                 >
                     <x-phosphor-whatsapp-logo-fill class="size-5 shrink-0" aria-hidden="true" />
                     <span>{{ __('landing.error_404.cta_wa') }}</span>
-                </a>
+                </button>
             </div>
         </div>
     </section>
