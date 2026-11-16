@@ -52,6 +52,7 @@ class LandingAndSeoTest extends TestCase
         $response->assertSee('id="modal-lead-form-heading"', false);
 
         // Open Graph & Social Share Preview (WhatsApp, Facebook, Twitter/X)
+        $response->assertSee('property="og:site_name" content="Halal Pro Indonesia"', false);
         $response->assertSee('property="og:image"', false);
         $response->assertSee('images/og-cover.jpg', false);
         $response->assertSee('property="og:image:secure_url"', false);

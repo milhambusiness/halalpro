@@ -1,5 +1,5 @@
 <x-layouts.app
-    :title="'404 Halaman Tidak Ditemukan — ' . config('halalpro.company_name')"
+    :title="'404 Halaman Tidak Ditemukan — ' . config('halalpro.brand_name')"
     :noindex="true"
 >
     <section class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-12">

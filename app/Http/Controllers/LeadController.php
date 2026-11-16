@@ -11,6 +11,7 @@ use App\Models\WaClick;
 use App\Services\WhatsAppLink;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class LeadController extends Controller
 {
@@ -50,7 +51,11 @@ class LeadController extends Controller
 
         $adminEmail = (string) config('halalpro.admin_email');
         if ($adminEmail !== '') {
-            Mail::to($adminEmail)->queue(new NewLeadSubmitted($lead));
+            try {
+                Mail::to($adminEmail)->queue(new NewLeadSubmitted($lead));
+            } catch (Throwable $e) {
+                report($e);
+            }
         }
 
         $messageText = WhatsAppLink::buildLeadMessage($validated);

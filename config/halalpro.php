@@ -9,6 +9,7 @@ return [
     |--------------------------------------------------------------------------
     */
     'company_name' => env('HALALPRO_COMPANY_NAME', 'PT. Halal Pro Indonesia'),
+    'brand_name' => env('HALALPRO_BRAND_NAME', 'Halal Pro Indonesia'),
     'brand_short' => 'HalalPro',
     'brand_country' => 'INDONESIA',
     'tagline' => 'Profesional dalam Pendampingan. Berintegritas dalam Pelayanan.',

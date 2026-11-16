@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 return [
     'meta' => [
-        'title' => 'PT. Halal Pro Indonesia — Pendampingan Sertifikasi Halal Reguler & Self Declare',
-        'description' => 'Fasilitasi dan pendampingan sertifikasi halal Barang dan Jasa jalur Reguler maupun Self Declare, serta pengurusan legalitas usaha pendukung mulai dari analisis awal, penyusunan dokumen SJPH, pendaftaran SIHALAL, hingga pengawalan sidang fatwa.',
-        'og_title' => 'PT. Halal Pro Indonesia — Fasilitasi Sertifikasi Halal Barang & Jasa',
-        'og_description' => 'Profesional dalam pendampingan. Berintegritas dalam pelayanan. Konsultasi sertifikasi halal Barang, Jasa, dan Legalitas Usaha bersama konsultan pendamping.',
+        'title' => 'Halal Pro Indonesia — Pendampingan Sertifikasi Halal Reguler & Self Declare',
+        'description' => 'Fasilitasi dan pendampingan sertifikasi halal Barang dan Jasa jalur Reguler dan Self Declare, serta pengurusan legalitas usaha pendukung mulai dari NIB, P-IRT, Pendaftaran Merek, dan Pembuatan PT Perorangan.',
+        'og_title' => 'Halal Pro Indonesia — Fasilitasi Sertifikasi Halal Barang & Jasa',
+        'og_description' => 'Fasilitasi dan pendampingan sertifikasi halal Barang dan Jasa jalur Reguler dan Self Declare, serta pengurusan legalitas usaha pendukung mulai dari NIB, P-IRT, Pendaftaran Merek, dan Pembuatan PT Perorangan.',
     ],
 
     'disclaimer' => 'Kami penyedia layanan jasa konsultasi dan pendampingan pengajuan sertifikasi produk halal, bukan instansi pemerintah dan bukan penerbit sertifikat.',
@@ -421,36 +421,6 @@ return [
         ],
     ],
 
-    'activities' => [
-        'eyebrow' => 'DOKUMENTASI KEGIATAN',
-        'title' => 'Dokumentasi sosialisasi & pendampingan SJPH',
-        'subtitle' => 'Rekam kegiatan literasi halal, bimbingan teknis dokumen SJPH, dan peninjauan fasilitas produksi bersama pelaku usaha.',
-        'view_all_cta' => 'Lihat halaman galeri dokumentasi',
-        'items' => [
-            [
-                'image' => 'images/activity-1.webp',
-                'title' => 'Sosialisasi Kewajiban Sertifikasi Halal UMK',
-                'caption' => 'Edukasi pemetaan bahan baku positif dan alur pengajuan SIHALAL bagi pelaku usaha makanan-minuman daerah.',
-                'place' => 'Parungkuda, Kab. Sukabumi',
-                'date' => '14 Agustus 2026',
-            ],
-            [
-                'image' => 'images/activity-2.webp',
-                'title' => 'Bimbingan Teknis Penyusunan Dokumen SJPH',
-                'caption' => 'Pendampingan praktik pengisian matriks bahan, prosedur pencucian fasilitas, dan pencatatan produksi harian.',
-                'place' => 'Cisaat, Kab. Sukabumi',
-                'date' => '28 September 2026',
-            ],
-            [
-                'image' => 'images/activity-3.webp',
-                'title' => 'Tinjauan Kesiapan Fasilitas & Dapur Produksi',
-                'caption' => 'Peninjauan tata letak area pengolahan, alur sanitasi peralatan, serta pemisahan penyimpanan bahan baku.',
-                'place' => 'Kota Sukabumi, Jawa Barat',
-                'date' => '19 Oktober 2026',
-            ],
-        ],
-    ],
-
     'legality' => [
         'eyebrow' => 'LEGALITAS & KREDIBILITAS RESMI',
         'profile_description' => 'Perusahaan penyedia jasa konsultasi dan pendampingan teknis sertifikasi halal Barang maupun Jasa berbadan hukum resmi yang berkomitmen membantu pelaku usaha memenuhi standar Sistem Jaminan Produk Halal (SJPH), pendaftaran SIHALAL, pendampingan audit LPH, hingga pengawalan sidang fatwa secara akuntabel dan transparan.',
@@ -694,7 +664,7 @@ return [
     ],
 
     'services_page' => [
-        'meta_title' => 'Panduan Lengkap Pendampingan Sertifikasi Halal — PT. Halal Pro Indonesia',
+        'meta_title' => 'Panduan Lengkap Pendampingan Sertifikasi Halal — Halal Pro Indonesia',
         'meta_description' => 'Panduan lengkap pendampingan sertifikasi halal Barang (8 kategori) dan Jasa (7 kategori), layanan legalitas usaha pendukung, perbandingan 3 skema (Reguler, Self Declare Mandiri, Self Declare Fasilitasi), serta 5 tahap ruang lingkup pendampingan hingga sertifikat terbit.',
         'eyebrow' => '',
         'title' => 'Panduan lengkap pendampingan',
@@ -757,7 +727,7 @@ return [
     ],
 
     'gallery_page' => [
-        'meta_title' => 'Galeri Dokumentasi Pendampingan Halal — PT. Halal Pro Indonesia',
+        'meta_title' => 'Galeri Dokumentasi Pendampingan Halal — Halal Pro Indonesia',
         'meta_description' => 'Dokumentasi rekam jejak kegiatan sosialisasi Sistem Jaminan Produk Halal (SJPH), bimbingan teknis SIHALAL, dan proses audit fasilitas produksi bersama pelaku usaha.',
         'eyebrow' => 'DOKUMENTASI KEGIATAN',
         'title' => 'Dokumentasi Lapangan & Pendampingan Sertifikasi Halal',
@@ -828,7 +798,7 @@ return [
     ],
 
     'about_page' => [
-        'meta_title' => 'Tentang Kami & Legalitas Resmi — PT. Halal Pro Indonesia',
+        'meta_title' => 'Tentang Kami & Legalitas Resmi — Halal Pro Indonesia',
         'meta_description' => 'Profil PT. Halal Pro Indonesia, mitra fasilitasi dan pendampingan sertifikasi halal Barang & Jasa jalur Reguler & Self Declare dengan No Reg BPJPH: 2507000255 di Sukabumi, Jawa Barat.',
         'eyebrow' => 'TENTANG PERUSAHAAN',
         'title' => 'Mitra pendampingan teknis sertifikasi halal yang profesional & berintegritas',

@@ -49,7 +49,7 @@ return new class extends Migration
                     'caption' => (string) ($item['caption'] ?? ''),
                     'place' => (string) ($item['place'] ?? 'Sukabumi, Jawa Barat'),
                     'activity_date' => (string) ($item['date'] ?? '2026'),
-                    'image_path' => (string) ($item['image'] ?? 'images/activity-1.webp'),
+                    'image_path' => (string) ($item['image'] ?? 'images/foto-8.webp'),
                     'sort_order' => $count - $index,
                     'is_active' => true,
                     'created_at' => $now->copy()->subMinutes($index),

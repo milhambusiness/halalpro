@@ -7,7 +7,7 @@
                 <a
                     href="{{ route('home') }}"
                     class="inline-flex items-center gap-3 group focus-visible:outline-2"
-                    aria-label="{{ config('halalpro.company_name') }} — Beranda"
+                    aria-label="{{ config('halalpro.brand_name') }} — Beranda"
                 >
                     <img
                         src="{{ asset('images/logo-mark.webp') }}?v={{ @filemtime(public_path('images/logo-mark.webp')) ?: 1 }}"
@@ -18,7 +18,7 @@
                         class="size-9 shrink-0 object-contain group-hover:scale-105 transition-transform"
                     />
                     <span class="text-lg sm:text-xl font-extrabold text-brand-900 tracking-tight leading-none">
-                        {{ config('halalpro.company_name') }}
+                        {{ config('halalpro.brand_name') }}
                     </span>
                 </a>
 
@@ -45,7 +45,7 @@
                     <a
                         href="#"
                         class="inline-flex size-9 items-center justify-center rounded-full border border-brand-200 bg-white text-brand-700 hover:bg-brand-700 hover:text-white hover:border-brand-700 shadow-2xs transition-all"
-                        aria-label="Facebook resmi PT. Halal Pro Indonesia"
+                        aria-label="Facebook resmi {{ config('halalpro.brand_name') }}"
                         title="Facebook (Segera hadir)"
                     >
                         <x-phosphor-facebook-logo-fill class="size-4" aria-hidden="true" />
@@ -53,7 +53,7 @@
                     <a
                         href="#"
                         class="inline-flex size-9 items-center justify-center rounded-full border border-brand-200 bg-white text-brand-700 hover:bg-brand-700 hover:text-white hover:border-brand-700 shadow-2xs transition-all"
-                        aria-label="Instagram resmi PT. Halal Pro Indonesia"
+                        aria-label="Instagram resmi {{ config('halalpro.brand_name') }}"
                         title="Instagram (Segera hadir)"
                     >
                         <x-phosphor-instagram-logo-fill class="size-4" aria-hidden="true" />
@@ -61,7 +61,7 @@
                     <a
                         href="#"
                         class="inline-flex size-9 items-center justify-center rounded-full border border-brand-200 bg-white text-brand-700 hover:bg-brand-700 hover:text-white hover:border-brand-700 shadow-2xs transition-all"
-                        aria-label="X resmi PT. Halal Pro Indonesia"
+                        aria-label="X resmi {{ config('halalpro.brand_name') }}"
                         title="X (Segera hadir)"
                     >
                         <x-phosphor-x-logo-fill class="size-4" aria-hidden="true" />

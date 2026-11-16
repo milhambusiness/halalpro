@@ -24,7 +24,7 @@
     <!-- Open Graph / WhatsApp / Facebook Preview -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
-    <meta property="og:site_name" content="{{ config('halalpro.company_name') }}">
+    <meta property="og:site_name" content="{{ config('halalpro.brand_name') }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ $canonical }}">
@@ -33,7 +33,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{{ config('halalpro.company_name') }} - Pendamping Sertifikasi Halal">
+    <meta property="og:image:alt" content="{{ config('halalpro.brand_name') }} - Pendamping Sertifikasi Halal">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">

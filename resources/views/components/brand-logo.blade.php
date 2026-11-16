@@ -5,7 +5,7 @@
 <a
     href="{{ route('home') }}"
     class="inline-flex items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-2"
-    aria-label="{{ config('halalpro.company_name') }} — Beranda"
+    aria-label="{{ config('halalpro.brand_name') }} — Beranda"
 >
     <img
         src="{{ asset('images/logo-mark.webp') }}?v={{ @filemtime(public_path('images/logo-mark.webp')) ?: 1 }}"
