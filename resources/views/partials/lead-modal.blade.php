@@ -18,7 +18,7 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-lead-form-heading"
-            class="modal-overlay-scroll fixed inset-0 z-50 overflow-y-auto p-3 sm:p-5 lg:p-6"
+            class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 lg:p-6"
         >
             <!-- Scrim / Backdrop -->
             <div
@@ -34,9 +34,7 @@
                 aria-hidden="true"
             ></div>
 
-            <!-- Centering Flex Wrapper -->
-            <div class="flex min-h-full items-center justify-center py-2 sm:py-4">
-                <!-- Modal Content (Focused Single-Card Form Dialog) -->
+            <!-- Modal Content (Focused Single-Card Form Dialog) -->
                 <div
                     x-show="isOpen"
                     x-transition:enter="transition ease-out duration-300"
@@ -46,20 +44,22 @@
                     x-transition:leave-start="opacity-100 scale-100 translate-y-0"
                     x-transition:leave-end="opacity-0 scale-95 translate-y-2"
                     @click.stop
-                    class="relative z-10 w-full max-w-2xl rounded-3xl bg-white p-5 sm:p-7 lg:p-8 shadow-2xl border border-brand-200/80 my-auto"
+                    class="relative z-10 flex max-h-full min-h-0 w-full max-w-2xl flex-col rounded-3xl bg-white p-5 sm:p-7 lg:p-8 shadow-2xl border border-brand-200/80"
                 >
                 <!-- Close Button -->
                 <button
                     type="button"
                     @click="close()"
                     aria-label="Tutup formulir"
-                    class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex size-9 sm:size-10 items-center justify-center rounded-full bg-brand-50 hover:bg-brand-100 text-brand-900 shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer border border-brand-200"
+                    class="absolute top-4 right-6 sm:top-6 sm:right-8 lg:right-9 z-20 inline-flex size-9 sm:size-10 items-center justify-center rounded-full bg-brand-50 hover:bg-brand-100 text-brand-900 shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer border border-brand-200"
                 >
                     <x-phosphor-x-bold class="size-4" aria-hidden="true" />
                 </button>
 
+                <!-- Scrollable body: scrollbar lives inside the card padding, never over the rounded corners -->
+                <div class="modal-overlay-scroll -mr-3.5 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-3.5 sm:-mr-5 sm:pr-5 lg:-mr-6 lg:pr-6">
                 <!-- Section Header -->
-                <div class="space-y-1.5 mb-5 pr-10">
+                <div class="space-y-1.5 mb-5 pr-12 sm:pr-14">
                     <p class="text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-brand-700">
                         {{ __('landing.form.eyebrow') }}
                     </p>
@@ -449,7 +449,7 @@
                         <x-phosphor-arrow-right-bold class="size-4 btn-arrow shrink-0" aria-hidden="true" />
                     </button>
                 </form>
-            </div>
+                </div>
             </div>
         </div>
     </template>

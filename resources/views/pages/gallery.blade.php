@@ -7,15 +7,7 @@
     :description="$galleryPage['meta_description']"
 >
     <div
-        x-data="{
-            activeItem: null,
-            openPopover(item) {
-                this.activeItem = item;
-            },
-            closePopover() {
-                this.activeItem = null;
-            }
-        }"
+        x-data="activityCarousel"
         @keydown.escape.window="closePopover()"
         class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-8 sm:space-y-10"
     >
@@ -67,20 +59,12 @@
                     @php
                         $imgPath = $item['image'] ?? 'images/activity-1.webp';
                         $imgUrl = asset($imgPath) . '?v=' . (@filemtime(public_path($imgPath)) ?: 1);
-                        $popoverPayload = [
-                            'src' => $imgUrl,
-                            'title' => $item['title'],
-                            'caption' => $item['caption'],
-                            'place' => $item['place'],
-                            'date' => $item['date'],
-                        ];
-                    @endphp
-                    @php
                         $staggerClass = 'stagger-' . (($loop->index % 6) + 1);
                     @endphp
                     <button
                         type="button"
-                        @click="openPopover(@js($popoverPayload))"
+                        @click="openPopover({{ $loop->index }})"
+                        aria-haspopup="dialog"
                         class="carousel-square-card aspect-square rounded-2xl relative overflow-hidden border border-brand-200/70 bg-brand-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-500 hover:border-brand-400 hover:shadow-md transition-all reveal-item reveal-scale {{ $staggerClass }}"
                     >
                         <img
@@ -195,67 +179,89 @@
 
         <!-- Detail popup (same layout as homepage carousel popover), teleported to body to sit above the sticky header -->
         <template x-teleport="body">
-        <div
-            x-show="activeItem !== null"
-            x-cloak
-            role="dialog"
-            aria-modal="true"
-            aria-label="Detail dokumentasi kegiatan"
-            @click="closePopover()"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0"
-            class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-brand-900/65 cursor-pointer"
-        >
             <div
-                x-show="activeItem !== null"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                x-transition:leave="transition ease-in duration-150"
-                x-transition:leave-start="opacity-100 scale-100"
-                x-transition:leave-end="opacity-0 scale-95"
-                class="glass-dropdown-panel rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl"
+                x-show="activeIndex !== null"
+                x-cloak
+                role="dialog"
+                aria-modal="true"
+                aria-label="Detail dokumentasi kegiatan"
+                class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
             >
-                <div class="relative aspect-[16/10] bg-brand-900">
-                    <img
-                        :src="activeItem ? activeItem.src : ''"
-                        :alt="activeItem ? activeItem.title : ''"
-                        class="size-full object-cover"
-                    />
-                    <span class="absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-full bg-white/90 text-brand-900 shadow-xs">
-                        <x-phosphor-x-bold class="size-4" aria-hidden="true" />
-                    </span>
-                </div>
+                <!-- Scrim / Backdrop -->
+                <div
+                    x-show="activeIndex !== null"
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-150"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    @click="closePopover()"
+                    class="fixed inset-0 bg-brand-900/65 backdrop-blur-xs cursor-pointer"
+                    aria-hidden="true"
+                ></div>
 
-                <div class="p-5 sm:p-6 space-y-3.5">
-                    <div class="space-y-1.5">
-                        <h3 class="min-h-[3.1rem] sm:min-h-[3.45rem] text-lg sm:text-xl font-extrabold text-brand-900 leading-snug" x-text="activeItem ? activeItem.title : ''"></h3>
-                        <p class="min-h-[3.7rem] sm:min-h-[4.3rem] text-xs sm:text-sm text-brand-900/80 leading-relaxed" x-text="activeItem ? activeItem.caption : ''"></p>
-                    </div>
+                @foreach ($photos as $item)
+                    @php
+                        $imgPath = $item['image'] ?? 'images/activity-1.webp';
+                        $imgUrl = asset($imgPath) . '?v=' . (@filemtime(public_path($imgPath)) ?: 1);
+                    @endphp
+                    <div
+                        x-show="activeIndex === {{ $loop->index }}"
+                        x-transition:enter="transition ease-out duration-200"
+                        x-transition:enter-start="opacity-0 scale-95"
+                        x-transition:enter-end="opacity-100 scale-100"
+                        x-transition:leave="transition ease-in duration-150"
+                        x-transition:leave-start="opacity-100 scale-100"
+                        x-transition:leave-end="opacity-0 scale-95"
+                        @click="closePopover()"
+                        class="relative z-10 w-full max-w-md rounded-3xl bg-white border border-brand-200/90 overflow-hidden shadow-2xl cursor-pointer"
+                    >
+                        <div class="relative aspect-[16/10] w-full overflow-hidden bg-brand-900">
+                            <img
+                                src="{{ $imgUrl }}"
+                                alt="{{ $item['title'] }}"
+                                width="800"
+                                height="500"
+                                loading="lazy"
+                                decoding="async"
+                                class="absolute inset-0 size-full object-cover"
+                            />
+                            <span aria-hidden="true" class="absolute top-3 right-3 z-10 inline-flex size-9 items-center justify-center rounded-full bg-white/90 text-brand-900 shadow-xs">
+                                <x-phosphor-x-bold class="size-4" aria-hidden="true" />
+                            </span>
+                        </div>
 
-                    <div class="pt-3 border-t border-brand-200/70 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-brand-900/80">
-                        <span class="inline-flex items-center gap-1.5">
-                            <x-phosphor-map-pin-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
-                            <span x-text="activeItem ? activeItem.place : ''"></span>
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <x-phosphor-calendar-blank-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
-                            <span x-text="activeItem ? activeItem.date : ''"></span>
-                        </span>
-                    </div>
+                        <div class="p-4 sm:p-5 space-y-3">
+                            <div class="space-y-1.5">
+                                <h3 class="min-h-[2.75rem] sm:min-h-[3.1rem] text-base sm:text-lg font-extrabold text-brand-900 leading-snug">
+                                    {{ $item['title'] }}
+                                </h3>
+                                <p class="min-h-[3.6rem] sm:min-h-[4rem] text-xs sm:text-sm text-brand-900/80 leading-relaxed">
+                                    {{ $item['caption'] }}
+                                </p>
+                            </div>
 
-                    <div class="pt-2.5 border-t border-brand-200/60 min-h-[3.25rem] flex items-center justify-center">
-                        <span class="text-[0.72rem] font-medium text-brand-900/60">
-                            {{ __('landing.highlights.activity_preview.close_hint') }}
-                        </span>
+                            <div class="pt-2.5 border-t border-brand-200/70 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-brand-900/80">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <x-phosphor-map-pin-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
+                                    <span>{{ $item['place'] }}</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5">
+                                    <x-phosphor-calendar-blank-duotone class="size-4 text-brand-700 shrink-0" aria-hidden="true" />
+                                    <span>{{ $item['date'] }}</span>
+                                </span>
+                            </div>
+
+                            <div class="pt-2 border-t border-brand-200/60 min-h-[2.75rem] flex items-center justify-center">
+                                <span class="text-[0.72rem] font-medium text-brand-900/60">
+                                    {{ __('landing.highlights.activity_preview.close_hint') }}
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                @endforeach
             </div>
-        </div>
         </template>
     </div>
 </x-layouts.app>

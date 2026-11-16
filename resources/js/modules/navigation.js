@@ -196,7 +196,7 @@ export function registerNavigationAndForm(Alpine) {
     }));
 
     Alpine.data('activityCarousel', () => ({
-        activeItem: null,
+        activeIndex: null,
         canScrollPrev: false,
         canScrollNext: true,
 
@@ -225,12 +225,12 @@ export function registerNavigationAndForm(Alpine) {
             });
         },
 
-        openPopover(item) {
-            this.activeItem = item;
+        openPopover(index) {
+            this.activeIndex = index;
         },
 
         closePopover() {
-            this.activeItem = null;
+            this.activeIndex = null;
         },
     }));
 
