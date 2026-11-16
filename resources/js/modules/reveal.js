@@ -1,4 +1,4 @@
-export function initRevealAndWorkflow() {
+export function initReveal() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const revealItems = document.querySelectorAll('.reveal-item');
 
@@ -23,35 +23,6 @@ export function initRevealAndWorkflow() {
         );
 
         revealItems.forEach((el) => revealObserver.observe(el));
-    }
-
-    // 5-Step Workflow Progress Bar & Active Step Highlight
-    const workflowSection = document.getElementById('alur');
-    const progressFill = document.querySelector('.workflow-progress-fill');
-    const stepCards = document.querySelectorAll('.workflow-step-card');
-
-    if (workflowSection && stepCards.length > 0 && 'IntersectionObserver' in window) {
-        const stepObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        const stepIndex = Number(entry.target.dataset.stepIndex || 0);
-                        stepCards.forEach((card, idx) => {
-                            card.classList.toggle('is-step-active', idx <= stepIndex);
-                        });
-                        if (progressFill) {
-                            const ratio = Math.min(1, Math.max(0.2, (stepIndex + 1) / stepCards.length));
-                            progressFill.style.setProperty('--wf-progress', String(ratio));
-                        }
-                    }
-                });
-            },
-            {
-                threshold: 0.45,
-            },
-        );
-
-        stepCards.forEach((card) => stepObserver.observe(card));
     }
 
     // Gentle desktop-only blob parallax (transform only, disabled on reduced-motion & mobile)

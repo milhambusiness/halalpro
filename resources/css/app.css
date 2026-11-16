@@ -110,12 +110,6 @@ body {
 }
 
 /* Glass surfaces (limited active backdrop-filter elements for mobile performance) */
-.glass-surface {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 12px 34px -12px rgba(63, 10, 74, 0.09), 0 2px 6px rgba(63, 10, 74, 0.03);
-}
-
 @supports (backdrop-filter: blur(1px)) {
     .glass-blur {
         background: rgba(255, 255, 255, 0.88);
@@ -341,13 +335,6 @@ body {
             #D49CE3 76%,
             #F5E8FA 100%
         ) border-box;
-}
-
-.activity-card.bento-interactive::after {
-    border: 0;
-    background: none;
-    box-shadow: inset 0 0 0 2px rgba(245, 232, 250, 0.75);
-    z-index: 20;
 }
 
 /* "Cek jalur saya" scroll & highlight: outer radiant glow ("bersinar") + travelling border light-line ("kilauan garis cahaya") */
@@ -626,12 +613,6 @@ body {
     transition: opacity var(--dur-fast) var(--ease);
 }
 
-.bento-corner-arrow {
-    opacity: 0;
-    transform: translate(-4px, 4px);
-    transition: transform var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease);
-}
-
 /* Keyboard focus parity for interactive bento cards */
 .bento-interactive:focus-visible,
 .bento-interactive:focus-within {
@@ -658,12 +639,6 @@ body {
     opacity: 1;
 }
 
-.bento-interactive:focus-visible .bento-corner-arrow,
-.bento-interactive:focus-within .bento-corner-arrow {
-    opacity: 1;
-    transform: translate(0, 0);
-}
-
 @media (hover: hover) and (pointer: fine) {
     .spotlight-surface:hover::before {
         opacity: 1;
@@ -687,11 +662,6 @@ body {
 
     .bento-interactive:hover .bento-icon-wrap .icon-fill {
         opacity: 1;
-    }
-
-    .bento-interactive:hover .bento-corner-arrow {
-        opacity: 1;
-        transform: translate(0, 0);
     }
 }
 
@@ -904,56 +874,6 @@ body {
     }
 }
 
-/* 5-step workflow progress bar (scaleX transform only) */
-.workflow-progress-track {
-    position: relative;
-    height: 4px;
-    border-radius: 9999px;
-    background-color: rgba(231, 204, 240, 0.7);
-    overflow: hidden;
-}
-
-.workflow-progress-fill {
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(90deg, var(--purple-700), var(--purple-500));
-    transform: scaleX(var(--wf-progress, 0.2));
-    transform-origin: left center;
-    transition: transform var(--dur-slow) var(--ease);
-}
-
-.workflow-step-card {
-    transition: transform var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease);
-}
-
-.workflow-step-card.is-step-active .step-badge {
-    background-color: var(--purple-700);
-    color: var(--white);
-}
-
-/* Activity gallery hover zoom & caption rise */
-.activity-card .activity-img {
-    transition: transform var(--dur-slow) var(--ease);
-}
-
-.activity-card .activity-caption {
-    transition: transform var(--dur-base) var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .activity-card:hover .activity-img {
-        transform: scale(1.05);
-    }
-
-    .activity-card:hover .activity-caption {
-        transform: translateY(-3px);
-    }
-}
-
-.activity-card:focus-within .activity-img {
-    transform: scale(1.05);
-}
-
 /* Kinetic Scroll-Reveal (Progressive enhancement: fully visible if JS disabled) */
 :root {
     --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1030,12 +950,6 @@ html.js-ready .reveal-card:not(.is-revealed) {
 .stagger-4 { --stagger-delay: 240ms; }
 .stagger-5 { --stagger-delay: 300ms; }
 .stagger-6 { --stagger-delay: 360ms; }
-.stagger-7 { --stagger-delay: 420ms; }
-.stagger-8 { --stagger-delay: 480ms; }
-.stagger-9 { --stagger-delay: 540ms; }
-.stagger-10 { --stagger-delay: 600ms; }
-.stagger-11 { --stagger-delay: 660ms; }
-.stagger-12 { --stagger-delay: 720ms; }
 
 /* Floating Label Form Inputs */
 .floating-group {
@@ -1060,33 +974,7 @@ html.js-ready .reveal-card:not(.is-revealed) {
     transition: border-color var(--dur-fast) var(--ease);
 }
 
-.floating-select {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    min-height: 54px;
-    padding: 1.35rem 2.4rem 0.45rem 0.95rem;
-    border-radius: 0.9rem;
-    border: 1.5px solid var(--purple-200);
-    background-color: var(--white);
-    color: var(--purple-900);
-    font-size: 0.95rem;
-    line-height: 1.35;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
-    transition: border-color var(--dur-fast) var(--ease);
-}
-
-.floating-select option,
-.floating-select optgroup {
-    max-width: 100%;
-    color: var(--purple-900);
-    background-color: var(--white);
-}
-
 .floating-input:focus,
-.floating-select:focus,
 .custom-select-trigger:focus,
 .custom-select-trigger.is-open {
     outline: none;
@@ -1099,7 +987,6 @@ html.js-ready .reveal-card:not(.is-revealed) {
 }
 
 .floating-input.is-invalid,
-.floating-select.is-invalid,
 .custom-select-trigger.is-invalid {
     border-color: #DC2626;
 }
@@ -1131,7 +1018,6 @@ html.js-ready .reveal-card:not(.is-revealed) {
 
 .floating-input:focus ~ .floating-label,
 .floating-input:not(:placeholder-shown) ~ .floating-label,
-.floating-select ~ .floating-label,
 .custom-select-trigger ~ .floating-label {
     transform: translateY(-0.58rem) scale(0.78);
     color: var(--purple-700);
@@ -1157,7 +1043,7 @@ html.js-ready .reveal-card:not(.is-revealed) {
 }
 
 .custom-select-menu::-webkit-scrollbar-thumb:hover {
-    background-color: var(--purple-300);
+    background-color: var(--color-brand-300);
 }
 
 .modal-overlay-scroll {
@@ -1189,51 +1075,6 @@ html.js-ready .reveal-card:not(.is-revealed) {
     width: 1px;
     height: 1px;
     overflow: hidden;
-}
-
-/* Floating WhatsApp button pulse (the single permitted periodic animation) */
-@keyframes waPulseRing {
-    0% {
-        transform: scale(1);
-        opacity: 0.55;
-    }
-    70% {
-        transform: scale(1.38);
-        opacity: 0;
-    }
-    100% {
-        transform: scale(1.38);
-        opacity: 0;
-    }
-}
-
-.floating-wa-pulse::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background-color: var(--wa-green);
-    z-index: -1;
-    animation: waPulseRing 3.2s var(--ease) infinite;
-}
-
-.floating-wa-tooltip {
-    opacity: 0;
-    transform: translateX(6px);
-    transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
-    pointer-events: none;
-}
-
-.floating-wa-anchor:focus-visible .floating-wa-tooltip {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .floating-wa-anchor:hover .floating-wa-tooltip {
-        opacity: 1;
-        transform: translateX(0);
-    }
 }
 
 /* Caret rotation helper */
@@ -1339,10 +1180,6 @@ html.js-ready .reveal-card:not(.is-revealed) {
     transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
-.gallery-page-btn-wide {
-    padding: 0 0.75rem;
-}
-
 a.gallery-page-btn:hover {
     background-color: var(--purple-50);
 }
@@ -1403,11 +1240,6 @@ a.gallery-page-btn:hover {
         animation-iteration-count: 1 !important;
         transition-duration: 80ms !important;
         transition-delay: 0ms !important;
-    }
-
-    .floating-wa-pulse::before {
-        animation: none !important;
-        display: none !important;
     }
 
     .btn-wa::after,
